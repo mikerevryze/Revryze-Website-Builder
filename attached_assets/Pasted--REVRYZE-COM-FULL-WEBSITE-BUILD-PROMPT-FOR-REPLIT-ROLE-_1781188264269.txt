@@ -1,0 +1,190 @@
+# REVRYZE.COM — FULL WEBSITE BUILD PROMPT FOR REPLIT
+
+ROLE
+You are a senior full-stack engineer and conversion-focused product designer. You are building the new marketing website for Revryze (revryze.com) inside the EXISTING pnpm monorepo workspace in this Repl. Do not scaffold a new project. Do not ask questions — make reasonable decisions and execute.
+
+---
+
+## 1. WORKSPACE CONTEXT (BUILD HERE, NOT FROM SCRATCH)
+
+This Repl is a pnpm workspace monorepo:
+
+- `artifacts/revryze` — the React frontend app. React 19, Vite 7, Tailwind CSS v4, shadcn/ui (full Radix set installed), Recharts, Framer Motion, wouter (routing), TanStack Query, lucide-react, sonner. BUILD ALL PAGES HERE.
+- `artifacts/api-server` — Express 5 API server (port 5000). Add server endpoints here (form submission proxy, game saves).
+- `lib/api-spec` — OpenAPI spec; run `pnpm --filter @workspace/api-spec run codegen` after adding endpoints to regenerate typed React Query hooks (Orval).
+- `lib/db` — Drizzle + Postgres (use only if needed; localStorage is fine for game saves, DB optional for lead logging).
+
+Commands: `pnpm run typecheck`, `pnpm run build`, `pnpm --filter @workspace/api-server run dev`.
+
+Update `replit.md` as you build (repo map, decisions, gotchas).
+
+---
+
+## 2. WHO REVRYZE IS (USE THIS FOR ALL COPY)
+
+Revryze is a pre-sale agency for brick-and-mortar, membership-based franchise brands (boutique fitness, wellness & recovery, beauty, health services). The problem they solve: most new franchise locations open with near-zero members and burn cash for 6–12 months. Revryze sells founding memberships DURING the 12–16 week construction window — before the doors open — so locations open at or above break-even from day one.
+
+- Tagline: "Guaranteed Revenue. Predictable Growth."
+- Hero promise: "Open With Paying Members, Guaranteed."
+- The guarantee: Revryze guarantees a member count at opening. If they miss it, they refund the difference. Flat fee, no % of revenue.
+- Average result: 150+ paid members before opening day.
+- Audience: franchisors (VPs of Franchising, COOs, founders) and multi-unit franchisees, ages 35–55, evaluating a five-figure engagement. Copy must be direct, numbers-driven, zero fluff. Short sentences. Blunt lines like "A weak prelaunch means you pay to stay open." perform well — use that energy throughout.
+- Founder: Mike Prince — former SVP of Operations & Finance for two national health & wellness concepts, grew brands from 1 to 50+ locations, three exits. Charlotte, NC. Contact: sales@revryze.com, (980) 369-3243.
+- IMPORTANT: Mike Prince is the ONLY person on the site. Do not include Zac Celaya or any other team member anywhere.
+- Client logos for social proof carousel (text/logo placeholders are fine): The Tox, HOTWORX, Strong Pilates, Health Hax, Delta Crown, Drybar, Beem Light Sauna, Swet Studio, Voda, Phenomenal.
+
+---
+
+## 3. BRAND & DESIGN SYSTEM
+
+### Color
+- Extract the brand green from the Revryze logo image assets in this workspace (e.g. `revryze-logo.png` / `revryze-icon.png` in attached assets or public folders). Sample the dominant green from the logo and define it as the single source-of-truth `--brand` CSS variable. EVERY accent on the site uses this one green. Do NOT use cyan (#00AEEF) or any other accent color from older Revryze projects — unify everything on the logo green.
+- Failure/danger color: red `#ef4444` (used for burn numbers, "the cost of opening empty" stats).
+- Define light and dark token sets as CSS variables.
+
+### The hybrid light/dark system (this is the core visual concept)
+- MARKETING SECTIONS (default): light theme. White/near-white backgrounds, dark text, generous whitespace, brand-green CTAs and accents, photography-friendly. Professional and trustworthy — this audience is wiring five figures.
+- INSTRUMENT PANEL SECTIONS: dark theme. Near-black background (`#0a0a0a`), surfaces `#171717`, borders `#262626`, white text, secondary `#9ca3af`. Used ONLY for: the break-even calculator, the simulator game, data/chart sections, stat-card strips, and DIY-vs-Agency-vs-Revryze comparisons. The shift from light to dark should feel like opening the hood — "now we're looking at the machine."
+- Dark-section component rules: cards are `#171717` with 1px `#262626` border, rounded-2xl, hover border `#404040`; subtle radial glow gradients from the brand green at ~8% opacity behind hero stats; ALL numbers/metrics in a monospace font; tiny uppercase tracking-widest labels above stats; binary contrast — brand green = success, red = failure.
+
+### Typography
+- Inter (Google Fonts). Weights 300/400/600/700/800.
+- H1 hero: huge (6xl–8xl), font-extrabold/black, tracking-tight. Section headers 3xl–5xl extrabold. Labels: xs uppercase tracking-widest bold. Numbers: monospace everywhere.
+
+### Motion
+- Framer Motion: fade-up on scroll-into-view for sections, animated count-up for stat numbers, smooth tab/accordion transitions. Subtle and fast — no gimmicks.
+
+### Imagery
+- Use tasteful placeholder blocks (gradient + label) sized and positioned for real photos: grand-opening crowds, ribbon cuttings, studio interiors, and a founder headshot on About. Mark them clearly (e.g. `<!-- PHOTO: grand opening crowd -->`) so they're easy to swap later. Do not use cheesy stock-photo URLs.
+
+---
+
+## 4. SITE ARCHITECTURE (7 PAGES + GLOBAL ELEMENTS)
+
+Routing via wouter. Global layout: sticky top nav (logo left; links: How It Works, Services, Simulator, Case Studies, About; green "Apply" button right) and a footer (contact info, links, small print). On scroll past the hero, a slim sticky CTA bar appears at the bottom on every page: "Open with paying members, guaranteed." + [Apply] button.
+
+### 4.1 HOME `/`
+1. **Hero (light):** H1 "Open With Paying Members, Guaranteed." Subhead: one sentence on selling founding memberships during construction so day one is profitable. Primary CTA "Apply to Work With Us" → /apply. Secondary CTA "Play the Simulator" → /simulator. Right side: a dark instrument-panel stat card cluster (150+ avg members at opening · $30K+ pre-open revenue · 12%+ lead-to-member conversion) with count-up animation.
+2. **Logo carousel (light):** "Trusted by leading franchise brands" + auto-scrolling logo strip (embla-carousel is installed).
+3. **The Problem (dark):** "Most locations open empty." Three red stat cards: months of burn, cash lost, the % of membership franchises unprofitable at launch. End with: "A weak prelaunch means you pay to stay open."
+4. **How it works teaser (light):** 3 steps — Pre-sell during construction → Open at break-even → Scale the playbook. Link to /how-it-works.
+5. **Tiers teaser (light):** three cards (Prelaunch OS / Conversion Engineering / Revryze Full Deploy), one-liner each, link to /services.
+6. **Case study strip (light):** three result cards (Drybar, Beem, Swet — numbers below) linking to /case-studies.
+7. **Calculator hook (dark):** "What does opening empty cost YOU?" with a mini inline version of the calculator (members + price sliders → live burn/surplus number) and a "Run your full numbers →" link to the full calculator on /how-it-works.
+8. **Final CTA (light):** guarantee restated + Apply button.
+
+### 4.2 HOW IT WORKS `/how-it-works`
+This page is a generic, un-branded version of Revryze's winning sales-proposal narrative. NO client names as the subject — the visitor's own numbers are the subject. Narrative arc, alternating light/dark:
+1. **(Light) The setup:** you signed a lease; the clock is ticking; rent starts whether or not members exist.
+2. **(Dark) The math of opening empty:** THE FULL BREAK-EVEN CALCULATOR (spec in section 5). This is the emotional core of the page.
+3. **(Dark) Three ways to run a prelaunch:** comparison table/cards — DIY vs. Generic Agency vs. Revryze. DIY: you own everything while running construction; leads cost more; follow-up slips. Agency: "looks good on paper, leaks execution" — decent ad metrics, same close rates as DIY, monthly fee. Revryze: owns ads + follow-up + phone/text pre-sales + offer architecture; guaranteed member count. Green checks vs. red X marks.
+4. **(Light) The 120-day system:** horizontal timeline of the prelaunch (weeks 1–4 foundation & offer architecture, 5–12 demand generation & pre-sales, 13–16 founding-member push, 0–30 days post-open conversion & retention). Animated progress line on scroll.
+5. **(Light) What "guaranteed" means:** plain-English explanation of the member-count guarantee and refund-the-difference policy. Flat fee. No retainers, no % of revenue. (Do NOT show prices.)
+6. **CTA:** "Want these numbers for your brand? Apply." + "Or stress-test your plan in the Simulator."
+
+### 4.3 SERVICES `/services`
+Three tiers, escalating Revryze involvement. Interactive tier selector: three large clickable cards in a row; selecting one expands a detail panel below (smooth animated transition). Each tier card shows name, one-line promise, "Revryze involvement" meter (1/3, 2/3, 3/3 filled in brand green), and included-features checklist.
+
+1. **Prelaunch OS** — "The system, in your hands." The complete Revryze prelaunch operating system installed in the client's CRM: pre-built pipelines, automations, proven copy, and AI-assisted SMS replies — when a lead texts, the team gets a suggested reply optimized to convert. Client runs it; Revryze installs it. For operators with a sales team who need the machine.
+2. **Conversion Engineering** — "We make your team close like ours." Everything in Prelaunch OS, plus Revryze reviews the client's sales conversations and runs weekly working sessions on objection handling and offer delivery. NEVER use the words "coaching" or "consulting" anywhere on the site — the framing is engineering: "we instrument your sales process and tune it."
+3. **Revryze Full Deploy** — "We run the entire prelaunch." Flagship done-for-you: Revryze owns ads, offer architecture, follow-up, and phone/text pre-sales through opening +30 days. The member-count guarantee lives at THIS tier. Visually emphasized (brand-green border/glow, "Most popular" badge).
+
+PRICING IS GATED: no prices anywhere on the site. Every tier's CTA is "Apply to see if you qualify" → /apply. Below the tiers: a short "Which tier fits?" 3-question inline quiz (Do you have a dedicated sales team? How many openings in the next 12 months? Have you run a prelaunch before?) that recommends a tier and deep-links to /apply.
+
+### 4.4 THE SIMULATOR `/simulator`
+Port the existing "Revryze Prelaunch Survival" game (Oregon Trail-style franchise launch simulator) into this app as a route, restyled with the unified design system (brand green replaces the old #00F5A0; same dark instrument-panel tokens as everything else). Full-page dark theme.
+
+Game spec (re-implement cleanly in TypeScript in `artifacts/revryze`, client-side state):
+- **Intro:** premise + win/lose conditions. Win = monthly recurring revenue ≥ monthly break-even at opening day. Lose = run out of cash (bankruptcy).
+- **Email gate to start:** name + email form before Week 0; POST to the lead endpoint (section 6) with source "simulator". Then start the game.
+- **Week 0:** choose studio type (Recovery / Fitness / Pilates / Generic), lease option (Value / Balanced / Premium — affects rent + construction budget), funding (SBA 7(a): ~10% equity injection, 90% financed, ~9.25% APR, 10-yr term, interest-only during construction, full payment at opening / Self-funded / Sponsor). Confirm "Sign this lease?" before construction begins.
+- **Weekly loop (decision scene → run week → results dashboard):** Week 1 picks prelaunch strategy (DIY / Agency / Revryze) and total ad budget ($10k–$60k). Weekly choices: ad pacing (Low 5% / Med 10% / High 15% / All-in 25% of remaining budget), offer engineering (value stack, scarcity, founding-member tiers: player sets tier caps/prices manually — bad pricing hurts conversion), hiring (GM $1,200–$2,400/wk, sales help $800/wk, front desk $600/wk), community events, sales ownership.
+- **Balance (this teaches the sales argument):** Revryze-run paid leads ~$25 CPL with strong close rates; DIY ~$35 CPL with 3–7% close; Agency ~$25 CPL but high variance AND same 3–7% close rates as DIY plus $800/mo fee — "looks good on paper, leaks execution."
+- **Events:** random construction/story events filtered by phase (early: permits/utilities; mid: framing/HVAC; late: finishes/inspections) and studio type. Delays can push opening from week 20 to max 24, extending burn.
+- **Costs:** pre-open burn = admin $500/wk + marketing tools + hired payroll + interest-only debt. Post-open = full opex (rent, payroll, insurance, utilities, software) + full debt payment.
+- **Results dashboard each week:** cash runway bar, members signed, MRR vs. break-even target, trail log of events. Color-coded green/yellow/red.
+- **End screens:** Win → "You opened profitable. Want this outcome without the dice rolls? Revryze guarantees it." [Apply]. Lose → "This is how most launches actually go. The difference is, this one was free." [See how Revryze de-risks it →] + [Apply].
+- Persist runs in localStorage so players can resume.
+
+### 4.5 CASE STUDIES `/case-studies`
+UNGATED — no email wall, fully readable. Three case studies, each: light intro (brand, situation), dark results panel (big mono stats), light narrative (what Revryze did), pull-quote.
+1. **Drybar:** 110 founding members in 45 days; 12%+ lead-to-member conversion; pull-quote from franchisee Jackie Paynter praising speed of AI-assisted SMS follow-up.
+2. **Beem Light Sauna:** brand scaled 330+ units sold in 36 months; locations averaging 170+ members at launch; $30K+ pre-open revenue per location.
+3. **Swet Studio:** from 40 stalled pre-sales to 170+ members in 60 days; $10.68 cost per lead.
+Each ends with "Get results like these → Apply." Index page shows all three as cards with headline stats.
+
+### 4.6 ABOUT `/about`
+Mike Prince only. Founder headshot placeholder, story (SVP Ops & Finance → scaled two national health/wellness brands 1→50+ locations → three exits → built Revryze to fix the launch problem he kept seeing), an operator-credibility stat row, why-the-guarantee-exists ("we only win when you open full"), Charlotte NC, contact details, CTA.
+
+### 4.7 APPLY `/apply`
+Port the existing 6-step Revryze intake form into this app (restyled with shadcn components, light theme, progress indicator, smooth step transitions, per-step validation):
+- **Step 1 — About You:** first name*, last name*, email*, phone*, brand/company name*, role/title* (placeholder "Owner, Franchisee, VP of Development..."), website URL.
+- **Step 2 — Your Business:** operator type* (pills: Franchisee / Franchisor / Independent Operator / Other), industry* (pills: Boutique Fitness / Wellness & Recovery / Beauty & Personal Care / Health Services / Food & Beverage / Other + conditional "specify" field), # locations currently open, brief description.
+- **Step 3 — Your Growth Plans:** openings planned next 12 months, markets/locations, timeline to next opening, biggest growth obstacle (textarea).
+- **Step 4 — Opening Performance:** "What does a successful opening look like?" (textarea), "Do you know the minimum members or MRR a new location needs to break even?"* (pills: Yes, we know our number / Rough idea / No, we haven't modeled this — conditional "What is that number?" field), average monthly break-even / burn for a new location*.
+- **Step 5 — Your Current Setup:** current marketing approach, CRM in use, dedicated sales team? (pills), past prelaunch experience.
+- **Step 6 — Let's Get Aligned:** budget readiness (pills), decision timeline (pills), how they heard about Revryze, anything else (textarea).
+- **Submit** → POST to `/api/leads` (section 6). **Thank-you step:** confirmation message + an embedded GoHighLevel booking calendar via iframe. Use env var `VITE_GHL_CALENDAR_URL` for the iframe src, with a styled placeholder card ("Booking calendar appears here — set VITE_GHL_CALENDAR_URL") if unset.
+
+---
+
+## 5. THE BREAK-EVEN CALCULATOR (lives on /how-it-works, mini version on Home)
+
+Dark instrument-panel UI. Left: sliders/inputs. Right: live results.
+
+Inputs (sliders + editable number fields):
+- Members at opening (0–500, default 40)
+- Avg monthly membership value ($50–$500, step $5, default $159)
+- Monthly fixed costs / OpEx + debt service ($0–$150,000, step $1,000, default $40,000 — style this slider red)
+- Planned openings next 12 months (1–50, default 4)
+
+Computed (live, mono font, animated):
+- monthlyRevenue = members × avgValue
+- monthlyNet = monthlyRevenue − fixedCosts → if negative show "Monthly Burn: −$X" in red; if positive "Monthly Surplus: $X" in green
+- breakevenMembers = ceil(fixedCosts ÷ avgValue) → "Break-even members: N"
+- memberGap = breakevenMembers − members → "You're short by N members" (red) or "You're above break-even by N" (green)
+- 12-month impact = monthlyNet × 12 × openings — shown as a big number card AND a Recharts bar comparing "Your current plan" vs. "Opening at 150+ members (Revryze average)" using the same cost inputs.
+- Status line: burning → "A weak prelaunch means you pay to stay open." / surplus → "A strong prelaunch covers fixed costs on day one."
+- Small line near results: "Revryze guarantees membership counts at openings."
+- Below results: email capture — "Email me this breakdown" (email field + button → POST /api/leads with source "calculator" and the input values). Non-blocking: results always visible without email.
+
+---
+
+## 6. BACKEND (artifacts/api-server)
+
+Add to the Express API server and OpenAPI spec (then run codegen):
+- `POST /api/leads` — body: { source: "apply" | "calculator" | "simulator", fields: Record<string, unknown> }. Validate with Zod. Forward as JSON to the GoHighLevel webhook URL from env `GHL_WEBHOOK_URL` (server-side, so the webhook is never exposed in client code). If env is missing, log the payload and return success (so the site works pre-configuration). Return { ok: true }.
+- Keep the existing health check. Document required env vars in replit.md: `GHL_WEBHOOK_URL`, `VITE_GHL_CALENDAR_URL`, `DATABASE_URL` (optional).
+
+---
+
+## 7. CONVERSION RULES (NON-NEGOTIABLE)
+
+1. Every page ends in a CTA to /apply. The sticky bottom CTA bar appears site-wide after scrolling past the hero.
+2. Funnel logic: cold visitor → calculator or simulator (low-commitment, email capture) → case studies (proof) → services tier selector (fit) → apply (intent). Cross-link these in that direction at every step.
+3. No prices anywhere. No "coaching"/"consulting" anywhere. No team members other than Mike Prince. Proofread everything (the old site shipped with "Relauching" — zero typos allowed).
+4. The guarantee appears on every page at least once.
+5. Numbers do the selling: stat cards, count-ups, mono font, red-vs-green contrast.
+
+## 8. TECHNICAL REQUIREMENTS
+
+- Fully responsive (the simulator and calculator must work well on mobile — stack panels vertically).
+- SEO: per-route titles + meta descriptions, semantic HTML, OG tags. Title pattern: "Revryze — Open With Paying Members, Guaranteed."
+- Favicon + nav logo from the existing Revryze logo assets.
+- Accessible: labels on all inputs, keyboard-navigable game controls, sufficient contrast in both themes.
+- `pnpm run typecheck` and `pnpm run build` must pass clean.
+- Performance: lazy-load the simulator route; keep marketing pages light.
+
+## 9. BUILD ORDER
+
+1. Design tokens (extract logo green, define light/dark CSS variables) + global layout (nav, footer, sticky CTA).
+2. Home.
+3. How It Works + full calculator.
+4. Services tier selector + fit quiz.
+5. Apply (6-step form) + `/api/leads` endpoint + thank-you calendar embed.
+6. Case Studies.
+7. About.
+8. Simulator (biggest lift — do last so the rest of the site ships even if this takes iterations).
+9. SEO/meta pass, mobile pass, typecheck/build, update replit.md.
+
+DONE WHEN: all 7 routes render and navigate; calculator math is correct and live; the 6-step form validates, submits to /api/leads, and shows the calendar step; the simulator is playable start-to-finish with win/lose endings and email gate; one unified brand green everywhere; light/dark hybrid system consistent; typecheck and build pass.

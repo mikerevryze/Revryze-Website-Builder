@@ -63,6 +63,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 - Do not use embla-carousel-react in the revryze artifact — causes React duplicate instance hook errors. Use CSS marquee animation instead.
 - HTML comments (`<!-- -->`) are invalid in JSX — always use `{/* */}` instead
 - The `@assets` alias in Vite config points to `attached_assets/` at the monorepo root
+- Logo carousel uses plain-text brand names as placeholders (no logo files provided). To add real logos: upload each brand's PNG to `artifacts/revryze/public/logos/<brand>.png` and update the logos array in `Home.tsx` to use `<img>` tags with consistent height (~32–40px).
+- The real call recording is at `artifacts/revryze/public/real-call.wav` (21MB). The audio player in `/funnel` Section 6 references `/real-call.wav` and `/real-call.mp3` (drop an MP3 in public/ for mobile Safari). Missing-file state is handled gracefully.
+- All sample-data references on `/funnel` are labeled "sample slice from live prelaunches" per data accuracy rules.
+- Logo carousel uses plain-text brand names as placeholders. To add real logos: upload each brand's PNG to artifacts/revryze/public/logos/<brand>.png and update the logos array in Home.tsx to use <img> tags.
 
 ## Pointers
 

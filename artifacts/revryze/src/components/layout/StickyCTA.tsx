@@ -8,10 +8,10 @@ export function StickyCTA() {
 
   useEffect(() => {
     const handleScroll = () => {
-      // Show after scrolling past the hero (approx 600px)
+      // Show after scrolling past the hero (approx 600px), hide near top
       if (window.scrollY > 600) {
         setIsVisible(true);
-      } else {
+      } else if (window.scrollY < 200) {
         setIsVisible(false);
       }
     };

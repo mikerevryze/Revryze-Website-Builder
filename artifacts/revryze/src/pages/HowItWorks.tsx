@@ -7,7 +7,35 @@ import { Slider } from "@/components/ui/slider";
 import { Input } from "@/components/ui/input";
 import { useSubmitLead } from "@workspace/api-client-react";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { motion } from "framer-motion";
+import { motion, useSpring, useTransform } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+
+function Section({ children, className = "" }: { children: React.ReactNode, className?: string }) {
+  const reducedMotion = usePrefersReducedMotion();
+  return (
+    <motion.section
+      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-100px" }}
+      transition={{ duration: 0.4 }}
+      className={className}
+    >
+      {children}
+    </motion.section>
+  );
+}
+
+function AnimatedNumber({ value }: { value: number }) {
+  const reducedMotion = usePrefersReducedMotion();
+  const springValue = useSpring(value, { bounce: 0, duration: reducedMotion ? 0 : 500 });
+  const displayValue = useTransform(springValue, (current) => Math.round(current).toLocaleString());
+  
+  useEffect(() => {
+    springValue.set(value);
+  }, [value, springValue]);
+
+  return <motion.span>{displayValue}</motion.span>;
+}
 
 function BreakEvenCalculator() {
   const [members, setMembers] = useState(40);
@@ -111,7 +139,7 @@ function BreakEvenCalculator() {
 
           {/* Results (Right) */}
           <div className="space-y-6">
-            <div className="bg-[#171717] rounded-3xl p-8 border border-[#262626] relative overflow-hidden">
+            <div className="bg-[#171717] rounded-3xl p-8 border border-[#262626] relative overflow-hidden transition-all duration-300">
               {isProfitable ? (
                 <div className="absolute inset-0 bg-[#00F5A0] opacity-5 mix-blend-screen pointer-events-none"></div>
               ) : (
@@ -121,12 +149,13 @@ function BreakEvenCalculator() {
               <div className="grid grid-cols-2 gap-6 mb-8">
                 <div>
                   <div className="text-xs font-bold tracking-widest uppercase text-[#9ca3af] mb-2">Break-even Members</div>
-                  <div className="font-mono text-4xl font-bold">{breakevenMembers}</div>
+                  <div className="font-mono text-4xl font-bold"><AnimatedNumber value={breakevenMembers} /></div>
                 </div>
                 <div>
                   <div className="text-xs font-bold tracking-widest uppercase text-[#9ca3af] mb-2">Status</div>
-                  <div className={`font-mono text-xl font-bold pt-2 ${isProfitable ? 'text-[#00F5A0]' : 'text-[#ef4444]'}`}>
-                    {isProfitable ? `Above break-even by ${Math.abs(memberGap)}` : `Short by ${Math.abs(memberGap)} members`}
+                  <div className={`font-mono text-xl font-bold pt-2 transition-colors duration-300 ${isProfitable ? 'text-[#00F5A0]' : 'text-[#ef4444]'}`}>
+                    {isProfitable ? `Above by ` : `Short by `}
+                    <AnimatedNumber value={Math.abs(memberGap)} />
                   </div>
                 </div>
               </div>
@@ -135,8 +164,8 @@ function BreakEvenCalculator() {
                 <div className="text-xs font-bold tracking-widest uppercase text-[#9ca3af] mb-2">
                   {isProfitable ? "Monthly Surplus" : "Monthly Burn"}
                 </div>
-                <div className={`font-mono text-6xl font-bold tracking-tight ${isProfitable ? 'text-[#00F5A0]' : 'text-[#ef4444]'}`}>
-                  {isProfitable ? "+" : "-"}${Math.abs(monthlyNet).toLocaleString()}
+                <div className={`font-mono text-5xl md:text-6xl font-bold tracking-tight transition-colors duration-300 ${isProfitable ? 'text-[#00F5A0]' : 'text-[#ef4444]'}`}>
+                  {isProfitable ? "+" : "-"}$<AnimatedNumber value={Math.abs(monthlyNet)} />
                 </div>
               </div>
 
@@ -152,7 +181,7 @@ function BreakEvenCalculator() {
                       contentStyle={{ backgroundColor: '#171717', borderColor: '#262626', fontFamily: 'monospace', color: '#fff' }}
                       formatter={(value: number) => [`$${value.toLocaleString()}`, 'Impact']}
                     />
-                    <Bar dataKey="value" radius={[4, 4, 0, 0]}>
+                    <Bar dataKey="value" radius={[4, 4, 0, 0]} isAnimationActive={false}>
                       {chartData.map((entry, index) => (
                         <Cell key={`cell-${index}`} fill={entry.isRevryze ? '#00F5A0' : (entry.value >= 0 ? '#4ade80' : '#ef4444')} />
                       ))}
@@ -163,9 +192,9 @@ function BreakEvenCalculator() {
               
               <div className="mt-8 text-center font-bold text-lg">
                 {isProfitable ? (
-                  <span className="text-[#00F5A0]">A strong prelaunch covers fixed costs on day one.</span>
+                  <span className="text-[#00F5A0] transition-colors">A strong prelaunch covers fixed costs on day one.</span>
                 ) : (
-                  <span className="text-white">A weak prelaunch means you pay to stay open.</span>
+                  <span className="text-white transition-colors">A weak prelaunch means you pay to stay open.</span>
                 )}
               </div>
             </div>
@@ -181,7 +210,7 @@ function BreakEvenCalculator() {
               <Button 
                 onClick={handleEmailSubmit}
                 disabled={!email || submitLead.isPending}
-                className="h-12 bg-white text-black hover:bg-gray-200 font-bold px-6"
+                className="h-12 bg-white text-black hover:bg-gray-200 font-bold px-6 active:scale-[0.98] transition-transform"
               >
                 {submitLead.isPending ? "Sending..." : "Email Me"}
               </Button>
@@ -199,160 +228,174 @@ export default function HowItWorks() {
   useSEO("How It Works | Revryze", "Understand the mathematics behind a successful franchise launch and how our 120-day system guarantees results.");
 
   return (
-    <Layout theme="light">
-      {/* 1. Setup (Light) */}
-      <section className="py-24 bg-white text-center">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">The clock is ticking.</h1>
-          <p className="text-xl text-gray-600 leading-relaxed">
-            The moment the lease is signed, the game begins. Construction takes 12 to 16 weeks. Rent starts whether you have members or not. If you spend that time just watching walls go up, you lose.
-          </p>
-        </div>
-      </section>
-
-      {/* 2. Calculator (Dark) */}
-      <BreakEvenCalculator />
-
-      {/* 3. Comparison (Dark) */}
-      <section className="dark bg-[#0a0a0a] text-white py-24 pb-32">
-        <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-bold mb-4">Three Ways to Launch</h2>
-            <p className="text-gray-400 text-xl">The hidden costs of "doing it yourself".</p>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.15 }}
+    >
+      <Layout theme="light">
+        {/* 1. Setup (Light) */}
+        <Section className="py-24 bg-white text-center">
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+            <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">The clock is ticking.</h1>
+            <p className="text-xl text-gray-600 leading-relaxed">
+              The moment the lease is signed, the game begins. Construction takes 12 to 16 weeks. Rent starts whether you have members or not. If you spend that time just watching walls go up, you lose.
+            </p>
           </div>
+        </Section>
 
-          <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
-              <thead>
-                <tr>
-                  <th className="p-6 border-b border-[#262626] w-1/4"></th>
-                  <th className="p-6 border-b border-[#262626] w-1/4 font-bold text-xl">DIY</th>
-                  <th className="p-6 border-b border-[#262626] w-1/4 font-bold text-xl">Generic Agency</th>
-                  <th className="p-6 border-b border-[#262626] w-1/4 font-bold text-xl text-[#00F5A0] bg-[#171717] rounded-t-2xl border-x border-t">Revryze</th>
-                </tr>
-              </thead>
-              <tbody className="text-gray-300">
-                <tr>
-                  <td className="p-6 border-b border-[#262626] font-semibold text-white">Who runs ads?</td>
-                  <td className="p-6 border-b border-[#262626]">You</td>
-                  <td className="p-6 border-b border-[#262626]">Agency</td>
-                  <td className="p-6 border-b border-[#262626] bg-[#171717] border-x">Revryze</td>
-                </tr>
-                <tr>
-                  <td className="p-6 border-b border-[#262626] font-semibold text-white">Who makes phone calls?</td>
-                  <td className="p-6 border-b border-[#262626]">You / GM</td>
-                  <td className="p-6 border-b border-[#262626]">You / GM</td>
-                  <td className="p-6 border-b border-[#262626] bg-[#171717] border-x">Revryze</td>
-                </tr>
-                <tr>
-                  <td className="p-6 border-b border-[#262626] font-semibold text-white">Close Rate</td>
-                  <td className="p-6 border-b border-[#262626] text-[#ef4444]">3–7%</td>
-                  <td className="p-6 border-b border-[#262626] text-[#ef4444]">3–7%</td>
-                  <td className="p-6 border-b border-[#262626] bg-[#171717] border-x text-[#00F5A0] font-bold">10–15%+</td>
-                </tr>
-                <tr>
-                  <td className="p-6 border-b border-[#262626] font-semibold text-white">The Flaw</td>
-                  <td className="p-6 border-b border-[#262626]">Construction distraction</td>
-                  <td className="p-6 border-b border-[#262626]">"Looks good on paper, leaks execution"</td>
-                  <td className="p-6 border-b border-[#262626] bg-[#171717] rounded-b-2xl border-x border-b">None.</td>
-                </tr>
-                <tr>
-                  <td className="p-6 font-semibold text-white">Guarantee</td>
-                  <td className="p-6 text-[#ef4444]">None</td>
-                  <td className="p-6 text-[#ef4444]">None</td>
-                  <td className="p-6 text-[#00F5A0] font-bold">Guaranteed Member Count</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
+        {/* 2. Calculator (Dark) */}
+        <Section className="">
+          <BreakEvenCalculator />
+        </Section>
 
-      {/* 4. Timeline (Light) */}
-      <section className="py-24 bg-white border-y border-gray-200">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center mb-16 max-w-3xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-extrabold mb-4">The 120-Day System</h2>
-            <p className="text-xl text-gray-600">A ruthless, staged approach to acquiring recurring revenue before the paint is dry.</p>
+        {/* 3. Comparison (Dark) */}
+        <Section className="dark bg-[#0a0a0a] text-white py-24 pb-32">
+          <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl md:text-5xl font-bold mb-4">Three Ways to Launch</h2>
+              <p className="text-gray-400 text-xl">The hidden costs of "doing it yourself".</p>
+            </div>
+
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr>
+                    <th className="p-6 border-b border-[#262626] w-1/4"></th>
+                    <th className="p-6 border-b border-[#262626] w-1/4 font-bold text-xl">DIY</th>
+                    <th className="p-6 border-b border-[#262626] w-1/4 font-bold text-xl">Generic Agency</th>
+                    <th className="p-6 border-b border-[#262626] w-1/4 font-bold text-xl text-[#00F5A0] bg-[#171717] rounded-t-2xl border-x border-t">Revryze</th>
+                  </tr>
+                </thead>
+                <tbody className="text-gray-300">
+                  <tr>
+                    <td className="p-6 border-b border-[#262626] font-semibold text-white">Who runs ads?</td>
+                    <td className="p-6 border-b border-[#262626]">You</td>
+                    <td className="p-6 border-b border-[#262626]">Agency</td>
+                    <td className="p-6 border-b border-[#262626] bg-[#171717] border-x">Revryze</td>
+                  </tr>
+                  <tr>
+                    <td className="p-6 border-b border-[#262626] font-semibold text-white">Who makes phone calls?</td>
+                    <td className="p-6 border-b border-[#262626]">You / GM</td>
+                    <td className="p-6 border-b border-[#262626]">You / GM</td>
+                    <td className="p-6 border-b border-[#262626] bg-[#171717] border-x">Revryze</td>
+                  </tr>
+                  <tr>
+                    <td className="p-6 border-b border-[#262626] font-semibold text-white">Close Rate</td>
+                    <td className="p-6 border-b border-[#262626] text-[#ef4444]">3–7%</td>
+                    <td className="p-6 border-b border-[#262626] text-[#ef4444]">3–7%</td>
+                    <td className="p-6 border-b border-[#262626] bg-[#171717] border-x text-[#00F5A0] font-bold">10–15%+</td>
+                  </tr>
+                  <tr>
+                    <td className="p-6 border-b border-[#262626] font-semibold text-white">The Flaw</td>
+                    <td className="p-6 border-b border-[#262626]">Construction distraction</td>
+                    <td className="p-6 border-b border-[#262626]">"Looks good on paper, leaks execution"</td>
+                    <td className="p-6 border-b border-[#262626] bg-[#171717] rounded-b-2xl border-x border-b">None.</td>
+                  </tr>
+                  <tr>
+                    <td className="p-6 font-semibold text-white">Guarantee</td>
+                    <td className="p-6 text-[#ef4444]">None</td>
+                    <td className="p-6 text-[#ef4444]">None</td>
+                    <td className="p-6 text-[#00F5A0] font-bold">Guaranteed Member Count</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
-          
-          <div className="relative max-w-5xl mx-auto">
-            <div className="absolute top-1/2 left-0 right-0 h-1 bg-gray-100 -translate-y-1/2 hidden md:block"></div>
-            <motion.div 
-              className="absolute top-1/2 left-0 h-1 bg-[#00F5A0] -translate-y-1/2 hidden md:block origin-left"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ duration: 1.5, ease: "easeOut" }}
-            ></motion.div>
+        </Section>
+
+        {/* 4. Timeline (Light) */}
+        <Section className="py-24 bg-white border-y border-gray-200">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="text-center mb-16 max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-extrabold mb-4">The 120-Day System</h2>
+              <p className="text-xl text-gray-600">A ruthless, staged approach to acquiring recurring revenue before the paint is dry.</p>
+            </div>
             
-            <div className="grid md:grid-cols-4 gap-8 relative z-10">
-              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative">
-                <div className="w-8 h-8 rounded-full bg-[#00F5A0] text-black font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">1</div>
-                <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 1–4</div>
-                <h3 className="font-bold text-xl mb-2 text-center">Foundation</h3>
-                <p className="text-gray-600 text-sm text-center">Offer architecture, CRM setup, and system integration.</p>
-              </div>
+            <div className="relative max-w-5xl mx-auto">
+              <div className="absolute top-1/2 left-0 right-0 h-1 bg-gray-100 -translate-y-1/2 hidden md:block"></div>
+              <motion.div 
+                className="absolute top-1/2 left-0 h-1 bg-[#00F5A0] -translate-y-1/2 hidden md:block origin-left"
+                initial={{ scaleX: 0 }}
+                whileInView={{ scaleX: 1 }}
+                viewport={{ once: true, margin: "-100px" }}
+                transition={{ duration: 1.5, ease: "easeOut" }}
+              ></motion.div>
               
-              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative">
-                <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">2</div>
-                <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 5–12</div>
-                <h3 className="font-bold text-xl mb-2 text-center">Demand Gen</h3>
-                <p className="text-gray-600 text-sm text-center">Ad launch, lead generation, and aggressive phone pre-sales.</p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative">
-                <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">3</div>
-                <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 13–16</div>
-                <h3 className="font-bold text-xl mb-2 text-center">The Push</h3>
-                <p className="text-gray-600 text-sm text-center">Scarcity-driven final tier pricing and founding member push.</p>
-              </div>
-              
-              <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative">
-                <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">4</div>
-                <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">0–30 Days Post</div>
-                <h3 className="font-bold text-xl mb-2 text-center">Retention</h3>
-                <p className="text-gray-600 text-sm text-center">Onboarding conversion, show-rate optimization, and transition.</p>
+              <div className="grid md:grid-cols-4 gap-8 relative z-10">
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-[#00F5A0] text-black font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">1</div>
+                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 1–4</div>
+                  <h3 className="font-bold text-xl mb-2 text-center">Foundation</h3>
+                  <p className="text-gray-600 text-sm text-center">Offer architecture, CRM setup, and system integration.</p>
+                </div>
+                
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">2</div>
+                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 5–12</div>
+                  <h3 className="font-bold text-xl mb-2 text-center">Demand Gen</h3>
+                  <p className="text-gray-600 text-sm text-center">Ad launch, lead generation, and aggressive phone pre-sales.</p>
+                </div>
+                
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">3</div>
+                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 13–16</div>
+                  <h3 className="font-bold text-xl mb-2 text-center">The Push</h3>
+                  <p className="text-gray-600 text-sm text-center">Scarcity-driven final tier pricing and founding member push.</p>
+                </div>
+                
+                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">4</div>
+                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">0–30 Days Post</div>
+                  <h3 className="font-bold text-xl mb-2 text-center">Retention</h3>
+                  <p className="text-gray-600 text-sm text-center">Onboarding conversion, show-rate optimization, and transition.</p>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* 5. Guarantee (Light) */}
-      <section className="py-24 bg-gray-50 text-center">
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-          <h2 className="text-4xl font-extrabold mb-6">What "Guaranteed" Means</h2>
-          <div className="bg-white p-10 rounded-3xl border border-gray-200 shadow-xl text-left">
-            <p className="text-lg text-gray-700 leading-relaxed mb-6">
-              When we run your full deployment, we agree on a founding member target based on your breakeven numbers and market viability. If we don't hit that number by opening day, we keep working for free until we do.
-            </p>
-            <p className="text-lg text-gray-700 leading-relaxed font-bold">
-              Flat fee. No retainers. No percentage of revenue.
-            </p>
+        {/* 5. Guarantee (Light) */}
+        <Section className="py-24 bg-gray-50 text-center">
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+            <h2 className="text-4xl font-extrabold mb-6">What "Guaranteed" Means</h2>
+            <div className="bg-white p-10 rounded-3xl border border-gray-200 shadow-xl text-left transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-2xl">
+              <p className="text-lg text-gray-700 leading-relaxed mb-6">
+                When we run your full deployment, we agree on a founding member target based on your breakeven numbers and market viability. If we don't hit that number by opening day, we keep working for free until we do.
+              </p>
+              <p className="text-lg text-gray-700 leading-relaxed font-bold">
+                Flat fee. No retainers. No percentage of revenue.
+              </p>
+            </div>
           </div>
-        </div>
-      </section>
+        </Section>
 
-      {/* CTA */}
-      <section className="py-32 bg-white text-center">
-        <div className="container mx-auto px-4 md:px-6">
-          <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8">Want these numbers?</h2>
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Link href="/apply">
-              <Button size="lg" className="w-full sm:w-auto h-14 px-8 rounded-full bg-[#00F5A0] text-black hover:bg-[#00F5A0]/90 font-bold text-lg">
-                Apply to Work With Us
-              </Button>
-            </Link>
-            <Link href="/simulator">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg border-2 border-gray-200">
-                Stress-test in the Simulator
-              </Button>
-            </Link>
+        {/* CTA */}
+        <Section className="py-32 bg-white text-center">
+          <div className="container mx-auto px-4 md:px-6">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-8">Want these numbers?</h2>
+            <div className="flex flex-col items-center gap-4">
+              <div className="flex flex-col sm:flex-row justify-center gap-4 w-full">
+                <Link href="/apply">
+                  <Button size="lg" className="w-full sm:w-auto h-14 px-8 rounded-full bg-[#00F5A0] text-black hover:bg-[#00F5A0]/90 font-bold text-lg active:scale-[0.98] transition-transform">
+                    Apply to Work With Us
+                  </Button>
+                </Link>
+                <Link href="/simulator">
+                  <Button variant="outline" size="lg" className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg border-2 border-gray-200 active:scale-[0.98] transition-transform">
+                    Stress-test in the Simulator
+                  </Button>
+                </Link>
+              </div>
+              <Link href="/funnel" className="font-bold text-[#00F5A0] hover:text-[#00F5A0]/80 transition-colors text-sm inline-flex items-center gap-2 mt-4">
+                See exactly how we do it → Inside the Funnel
+              </Link>
+            </div>
           </div>
-        </div>
-      </section>
+        </Section>
 
-    </Layout>
+      </Layout>
+    </motion.div>
   );
 }

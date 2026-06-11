@@ -15,6 +15,7 @@ export function Navbar({ theme = "light" }: { theme?: "light" | "dark" }) {
 
   const links = [
     { href: "/how-it-works", label: "How It Works" },
+    { href: "/funnel", label: "Inside the Funnel" },
     { href: "/services", label: "Services" },
     { href: "/simulator", label: "Simulator" },
     { href: "/case-studies", label: "Case Studies" },

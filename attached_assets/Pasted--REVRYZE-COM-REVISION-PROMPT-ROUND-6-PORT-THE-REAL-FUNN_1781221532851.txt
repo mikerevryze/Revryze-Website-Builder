@@ -1,0 +1,43 @@
+# REVRYZE.COM — REVISION PROMPT (ROUND 6): PORT THE REAL FUNNEL SOURCE CODE. STOP REINTERPRETING.
+
+The /funnel page still does not match the reference product. That ends now: the COMPLETE SOURCE CODE of the reference funnel demo has been uploaded to this project as a zip (`Revryze-Interactive-Funnel.zip`). You are no longer building from a description. You are porting working code.
+
+## THE RULE FOR THIS ENTIRE ROUND
+
+Port, don't interpret. Copy the reference components into this project verbatim, adapting ONLY what is mechanically required (import paths, route wrapper, asset paths). Do not redesign, "improve," restyle, simplify, or substitute any component. If a ported section renders differently than it does in the reference app, that is a bug you must fix by matching the reference — never by changing the design.
+
+## STEP 1 — EXTRACT THE REFERENCE
+
+Unzip `Revryze-Interactive-Funnel.zip`. The app lives at `Revryze-Interactive-Funnel/artifacts/revryze/`. The files that matter:
+
+- `src/components/sections/` — Hero.tsx, TheMachine.tsx, FunnelSection.tsx, Timeline.tsx, BeTheLead.tsx, DataSection.tsx, NurtureAnatomy.tsx, Handoff.tsx, FinalCTA.tsx, Problem.tsx
+- `src/components/` — TheRail.tsx, PhoneUI.tsx, StatChip.tsx
+- `src/App.tsx` — the canonical section order and layout wrapper
+- `src/index.css` — the design tokens (--ink, --carbon, --mint, --bone, --slate, fonts, and all custom CSS)
+- `public/real-call.wav` — the actual call recording
+
+## STEP 2 — REPLACE /funnel WITH THE PORTED CODE
+
+1. DELETE the current /funnel page implementation entirely.
+2. Copy the section components, TheRail, PhoneUI, and StatChip into this project (e.g. under `src/components/funnel/`), byte-for-byte except for: import path adjustments, and removing any component the reference App.tsx does not render (note: `Problem.tsx` exists in the reference source but is NOT rendered in App.tsx — do not include it).
+3. Recreate the /funnel route to mirror the reference `App.tsx` exactly: TheRail, then a `<main className="md:pl-28 lg:pl-32">` containing, in this exact order: Hero → TheMachine → FunnelSection → Timeline → BeTheLead → DataSection → NurtureAnatomy → Handoff → FinalCTA. The site's global nav and sticky Apply bar stay; everything inside the route is the reference app.
+4. Merge the reference `index.css` custom tokens and any custom CSS (rail styles, animations, font imports for Space Grotesk/Inter) into this project's stylesheet. Where a token already exists with the same name, the REFERENCE value wins on the /funnel route. Mind Tailwind v4 `@theme` syntax — both projects use it, so this is a copy job, not a translation.
+5. Copy `public/real-call.wav` from the zip into this project's `public/` folder, replacing whatever audio handling currently exists. The DataSection component's player is the canonical player — whatever the current page does with audio gets deleted in favor of it.
+6. Wire the FinalCTA's button to /apply (this is the one permitted content adaptation; keep its styling).
+7. If this site's pages previously absorbed sections FROM the old /funnel implementation (timeline, comparison), leave those pages alone — this round only replaces the /funnel route itself. If that creates duplication between /funnel's ported Timeline section and a timeline elsewhere, keep both for now; flag it in replit.md.
+
+## STEP 3 — VERIFY AGAINST THE REFERENCE, SECTION BY SECTION
+
+Run the reference app from the zip if needed and compare side by side. Specific things that were wrong before and must now be pixel-faithful because the code is identical:
+
+- **FunnelSection ("The funnel, quantified"):** the exact band geometry, label placement to the left with leader lines, selected-band behavior, and detail panels from FunnelSection.tsx — as built, not approximated.
+- **DataSection audio player:** the exact player from DataSection.tsx — its layout, waveform/progress treatment, controls, and caption. Nothing custom layered on top.
+- **BeTheLead + PhoneUI:** the full 477-line state machine and 310-line phone component as written, including escalation and restart behavior.
+- **TheRail:** the scroll-tracking rail exactly as implemented, with the left padding offset on main preserved so sections clear it.
+
+## ACCEPTANCE
+
+- A side-by-side of this site's /funnel and the reference app shows no visual or behavioral differences other than the global nav/sticky bar and the FinalCTA destination.
+- The call recording plays through the reference player.
+- No reference component was rewritten; diffs against the zip's source show only import/path changes.
+- `pnpm run typecheck` and `pnpm run build` pass.

@@ -46,7 +46,7 @@ export default function About() {
                 </h1>
                 <div className="space-y-6 text-lg leading-relaxed" style={{ color: "var(--slate)" }}>
                   <p>
-                    As SVP of Operations and Finance, I scaled two national health and wellness brands from a single location to 50+ units, with three successful exits.
+                    As SVP of Operations and Finance, I scaled two national health and wellness brands into hundreds of locations, with three successful exits.
                   </p>
                   <p>
                     I watched the same problem repeat at every location: operators sign expensive leases, survive construction, and open to an empty room. They accepted massive first-year burn as normal.
@@ -108,7 +108,7 @@ export default function About() {
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
               {[
-                { label: "Locations scaled", value: "50+", color: "var(--mint)" },
+                { label: "Locations scaled", value: "100s", color: "var(--mint)" },
                 { label: "Successful exits", value: "3", color: "var(--bone)" },
                 { label: "Franchise ops experience", value: "12 yrs", color: "var(--bone)" },
               ].map((stat) => (

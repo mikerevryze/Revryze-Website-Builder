@@ -219,7 +219,7 @@ export default function Home() {
             </div>
             <div className="text-center flex flex-col gap-2 items-center">
               <Link href="/how-it-works" className="font-bold text-gray-900 hover:text-black transition-colors text-lg inline-flex items-center gap-2">
-                See the full 120-day system →
+                See the Revryze prelaunch timeline →
               </Link>
               <Link href="/funnel" className="font-bold text-[#00F5A0] hover:text-[#00F5A0]/80 transition-colors text-sm inline-flex items-center gap-2 mt-2">
                 See exactly how we do it → Inside the Funnel

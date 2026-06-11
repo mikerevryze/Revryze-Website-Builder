@@ -187,7 +187,7 @@ export default function Funnel() {
                 <h3 className="text-xl font-bold mb-4 text-[#00F5A0]">Paid Social</h3>
                 <p className="text-[#9ca3af] mb-4">Meta ads at $16–20 cost per lead. The brand supplies creative assets; Revryze directs targeting, offers, and spend pacing.</p>
                 <div className="text-sm font-mono bg-[#0a0a0a] p-3 rounded-lg border border-[#262626]">
-                  Ads go live in week -16, the day after onboarding.
+                  Ads go live on day 1, week 1 of the campaign — the day after onboarding ends.
                 </div>
               </div>
               <div className="bg-[#171717] p-8 rounded-3xl border border-[#262626]">

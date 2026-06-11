@@ -225,7 +225,7 @@ function BreakEvenCalculator() {
 }
 
 export default function HowItWorks() {
-  useSEO("How It Works | Revryze", "Understand the mathematics behind a successful franchise launch and how our 120-day system guarantees results.");
+  useSEO("How It Works | Revryze", "Understand the mathematics behind a successful franchise launch and how Revryze guarantees members before opening day.");
 
   return (
     <motion.div
@@ -308,50 +308,82 @@ export default function HowItWorks() {
         {/* 4. Timeline (Light) */}
         <Section className="py-24 bg-white border-y border-gray-200">
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16 max-w-3xl mx-auto">
-              <h2 className="text-4xl md:text-5xl font-extrabold mb-4">The 120-Day System</h2>
-              <p className="text-xl text-gray-600">A ruthless, staged approach to acquiring recurring revenue before the paint is dry.</p>
+            <div className="text-center mb-6 max-w-3xl mx-auto">
+              <h2 className="text-4xl md:text-5xl font-extrabold mb-4">The Revryze prelaunch timeline.</h2>
+              <p className="text-xl text-gray-600">Onboarding happens before the campaign clock starts. Lead generation is live from campaign day one.</p>
             </div>
-            
-            <div className="relative max-w-5xl mx-auto">
-              <div className="absolute top-1/2 left-0 right-0 h-1 bg-gray-100 -translate-y-1/2 hidden md:block"></div>
-              <motion.div 
-                className="absolute top-1/2 left-0 h-1 bg-[#00F5A0] -translate-y-1/2 hidden md:block origin-left"
+
+            {/* Phase legend */}
+            <div className="flex flex-wrap justify-center gap-6 mb-14 text-sm font-mono">
+              <span className="flex items-center gap-2 text-gray-400"><span className="w-3 h-3 rounded-full bg-gray-300 inline-block"></span>Onboarding (pre-campaign)</span>
+              <span className="flex items-center gap-2 text-gray-700"><span className="w-3 h-3 rounded-full bg-[#00F5A0] inline-block"></span>Campaign — leads live from day 1</span>
+              <span className="flex items-center gap-2 text-gray-500"><span className="w-3 h-3 rounded-full bg-gray-500 inline-block"></span>Post-open</span>
+            </div>
+
+            {/* Progress rail */}
+            <div className="relative max-w-5xl mx-auto mb-16">
+              {/* Track */}
+              <div className="hidden md:block absolute top-[2.25rem] left-0 right-0 h-0.5 bg-gray-100"></div>
+              {/* Animated fill — starts after the onboarding node (≈20% in) and fills the rest */}
+              <motion.div
+                className="hidden md:block absolute top-[2.25rem] h-0.5 bg-[#00F5A0] origin-left"
+                style={{ left: "20%", right: "0" }}
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 1.5, ease: "easeOut" }}
-              ></motion.div>
-              
-              <div className="grid md:grid-cols-4 gap-8 relative z-10">
-                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                  <div className="w-8 h-8 rounded-full bg-[#00F5A0] text-black font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">1</div>
-                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 1–4</div>
-                  <h3 className="font-bold text-xl mb-2 text-center">Foundation</h3>
-                  <p className="text-gray-600 text-sm text-center">Offer architecture, CRM setup, and system integration.</p>
+                transition={{ duration: 1.4, ease: "easeOut", delay: 0.3 }}
+              />
+
+              <div className="grid md:grid-cols-5 gap-6 relative z-10">
+                {/* ONBOARDING — dimmed, pre-campaign */}
+                <div className="md:col-span-1 bg-gray-50 p-5 rounded-2xl border border-gray-200 relative opacity-70">
+                  <div className="w-8 h-8 rounded-full bg-gray-300 text-gray-600 font-bold flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 border-4 border-white text-sm">0</div>
+                  <div className="font-mono text-xs font-bold text-gray-400 mb-1 uppercase tracking-widest text-center mt-3">Weeks 1–3</div>
+                  <div className="font-mono text-[10px] font-bold text-gray-300 mb-2 uppercase tracking-widest text-center">Pre-campaign</div>
+                  <h3 className="font-bold text-base mb-2 text-center text-gray-500">Onboarding</h3>
+                  <ul className="text-gray-400 text-xs space-y-1 text-center leading-relaxed">
+                    <li>Offer architecture</li>
+                    <li>CRM & automation setup</li>
+                    <li>Phone provisioning</li>
+                    <li>Market research</li>
+                    <li>Creative intake</li>
+                    <li>Founding-member tiers engineered</li>
+                  </ul>
                 </div>
-                
-                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">2</div>
-                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 5–12</div>
-                  <h3 className="font-bold text-xl mb-2 text-center">Demand Gen</h3>
-                  <p className="text-gray-600 text-sm text-center">Ad launch, lead generation, and aggressive phone pre-sales.</p>
+
+                {/* CAMPAIGN PHASE 1 */}
+                <div className="md:col-span-2 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-[#00F5A0] text-black font-bold flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 border-4 border-white text-sm">1</div>
+                  <div className="font-mono text-xs font-bold text-[#00F5A0] mb-1 uppercase tracking-widest text-center mt-3">Campaign Weeks 1–12</div>
+                  <div className="font-mono text-[10px] font-bold text-gray-300 mb-2 uppercase tracking-widest text-center">Ads live on day 1</div>
+                  <h3 className="font-bold text-xl mb-2 text-center">Demand Generation</h3>
+                  <p className="text-gray-600 text-sm text-center">Meta ads launch immediately. Leads flow in from day one. Revryze runs phone follow-up and pre-sales at full speed throughout construction.</p>
                 </div>
-                
-                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">3</div>
-                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">Weeks 13–16</div>
-                  <h3 className="font-bold text-xl mb-2 text-center">The Push</h3>
-                  <p className="text-gray-600 text-sm text-center">Scarcity-driven final tier pricing and founding member push.</p>
+
+                {/* CAMPAIGN PHASE 2 */}
+                <div className="md:col-span-1 bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-[#00F5A0] text-black font-bold flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 border-4 border-white text-sm">2</div>
+                  <div className="font-mono text-xs font-bold text-[#00F5A0] mb-1 uppercase tracking-widest text-center mt-3">Campaign Weeks 13–16</div>
+                  <div className="font-mono text-[10px] font-bold text-gray-300 mb-2 uppercase tracking-widest text-center">Final push</div>
+                  <h3 className="font-bold text-base mb-2 text-center">Founding-Member Push</h3>
+                  <p className="text-gray-600 text-xs text-center">Scarcity-driven final-tier pricing as opening day approaches.</p>
                 </div>
-                
-                <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                  <div className="w-8 h-8 rounded-full bg-gray-900 text-white font-bold flex items-center justify-center absolute -top-4 md:-top-10 left-1/2 -translate-x-1/2 border-4 border-white">4</div>
-                  <div className="font-mono text-sm font-bold text-gray-400 mb-2 uppercase tracking-widest text-center mt-2">0–30 Days Post</div>
-                  <h3 className="font-bold text-xl mb-2 text-center">Retention</h3>
-                  <p className="text-gray-600 text-sm text-center">Onboarding conversion, show-rate optimization, and transition.</p>
+
+                {/* POST-OPEN */}
+                <div className="md:col-span-1 bg-gray-50 p-5 rounded-2xl border border-gray-200 shadow-sm relative transition-all duration-200 hover:-translate-y-1 hover:border-gray-400/40 hover:shadow-lg">
+                  <div className="w-8 h-8 rounded-full bg-gray-500 text-white font-bold flex items-center justify-center absolute -top-4 left-1/2 -translate-x-1/2 border-4 border-white text-sm">3</div>
+                  <div className="font-mono text-xs font-bold text-gray-400 mb-1 uppercase tracking-widest text-center mt-3">Days 0–30</div>
+                  <div className="font-mono text-[10px] font-bold text-gray-300 mb-2 uppercase tracking-widest text-center">Post-open</div>
+                  <h3 className="font-bold text-base mb-2 text-center text-gray-600">Conversion & Handoff</h3>
+                  <p className="text-gray-400 text-xs text-center">Members handed off with full CRM history. Retention and show-rate support through day 30.</p>
                 </div>
               </div>
+            </div>
+
+            {/* Callout */}
+            <div className="max-w-2xl mx-auto text-center bg-gray-50 rounded-2xl border border-gray-200 p-6">
+              <p className="font-mono text-sm text-gray-500 uppercase tracking-widest mb-2">Key distinction</p>
+              <p className="text-gray-800 font-semibold">Setup work happens <em>before</em> the campaign clock starts — not during it. When week 1 begins, ads are already live and leads are already coming in.</p>
             </div>
           </div>
         </Section>

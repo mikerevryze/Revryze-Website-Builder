@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
-function Section({ children, className = "" }: { children: React.ReactNode, className?: string }) {
+function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const reducedMotion = usePrefersReducedMotion();
   return (
     <motion.section
@@ -15,6 +15,7 @@ function Section({ children, className = "" }: { children: React.ReactNode, clas
       viewport={{ once: true, margin: "-100px" }}
       transition={{ duration: 0.4 }}
       className={className}
+      style={style}
     >
       {children}
     </motion.section>
@@ -22,7 +23,7 @@ function Section({ children, className = "" }: { children: React.ReactNode, clas
 }
 
 export default function About() {
-  useSEO("About | Revryze", "Meet Mike Prince, Founder of Revryze. We build pre-sale machines for franchise brands.");
+  useSEO("About | Revryze", "Meet Mike Prince, founder of Revryze. We build pre-sale machines for franchise brands.");
 
   return (
     <motion.div
@@ -31,47 +32,71 @@ export default function About() {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.15 }}
     >
-      <Layout theme="light">
-        <Section className="py-24 bg-white">
+      <Layout>
+        {/* Intro */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <div>
-                <h1 className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8">Built by operators,<br/>for operators.</h1>
-                <div className="space-y-6 text-lg text-gray-600 leading-relaxed">
+                <h1
+                  className="text-5xl md:text-7xl font-bold tracking-tight mb-8 leading-[1.05]"
+                  style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+                >
+                  Built by operators,<br />for operators.
+                </h1>
+                <div className="space-y-6 text-lg leading-relaxed" style={{ color: "var(--slate)" }}>
                   <p>
-                    As SVP of Operations & Finance, I scaled two national health and wellness brands from a single location to over 50+ units, successfully exiting three times.
+                    As SVP of Operations and Finance, I scaled two national health and wellness brands from a single location to 50+ units, with three successful exits.
                   </p>
                   <p>
-                    Along the way, I saw the same problem over and over: operators signing expensive leases, surviving the brutal construction process, and then opening their doors to an empty room.
+                    I watched the same problem repeat at every location: operators sign expensive leases, survive construction, and open to an empty room. They accepted massive first-year burn as normal.
                   </p>
                   <p>
-                    They accepted massive first-year burn as a cost of doing business. It drove me crazy.
+                    Revryze exists to fix the launch. We engineer the offers, run the ads, and close leads over the phone during your 12 to 16 week construction window.
                   </p>
-                  <p>
-                    I built Revryze to fix the launch problem. We engineer the offers, run the ads, and actually close the leads over the phone during the 12-16 week construction window. 
-                  </p>
-                  <p className="font-bold text-gray-900 text-xl pt-4">
+                  <p className="font-bold text-xl pt-2" style={{ color: "var(--bone)" }}>
                     "We only win when you open full."
                   </p>
                 </div>
-                <div className="mt-12 space-y-4">
-                  <p className="font-semibold text-gray-900">Mike Prince</p>
-                  <p className="text-gray-500">Founder, Revryze</p>
-                  <p className="text-gray-500">Charlotte, NC</p>
+                <div className="mt-12 space-y-1">
+                  <p className="font-semibold" style={{ color: "var(--bone)" }}>Mike Prince</p>
+                  <p style={{ color: "var(--slate)" }}>Founder, Revryze</p>
+                  <p style={{ color: "var(--slate)" }}>Charlotte, NC</p>
                   <div className="pt-4 flex flex-col sm:flex-row gap-4">
-                    <a href="mailto:sales@revryze.com" className="text-gray-900 font-medium hover:text-[#00F5A0] transition-colors">sales@revryze.com</a>
-                    <span className="hidden sm:inline text-gray-300">|</span>
-                    <a href="tel:9803693243" className="text-gray-900 font-medium hover:text-[#00F5A0] transition-colors">(980) 369-3243</a>
+                    <a
+                      href="mailto:sales@revryze.com"
+                      className="font-medium transition-colors"
+                      style={{ color: "var(--slate)" }}
+                      onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
+                      onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
+                    >
+                      sales@revryze.com
+                    </a>
+                    <span className="hidden sm:inline" style={{ color: "var(--border-subtle)" }}>|</span>
+                    <a
+                      href="tel:9803693243"
+                      className="font-medium transition-colors"
+                      style={{ color: "var(--slate)" }}
+                      onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
+                      onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
+                    >
+                      (980) 369-3243
+                    </a>
                   </div>
                 </div>
               </div>
-              
+
               <div className="relative">
-                {/* Photo Placeholder */}
-                <div className="aspect-[3/4] w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-300 border border-gray-200 shadow-2xl relative group">
-                  {/* PHOTO: Mike Prince headshot */}
+                {/* Photo placeholder */}
+                <div
+                  className="aspect-[3/4] w-full max-w-md mx-auto rounded-3xl overflow-hidden border shadow-2xl relative"
+                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                >
+                  {/* PHOTO: Mike Prince headshot — replace this div with <img> when uploaded */}
                   <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-gray-400 font-mono text-sm tracking-widest uppercase">Mike Prince</div>
+                    <div className="font-mono text-sm tracking-widest uppercase" style={{ color: "var(--slate)" }}>
+                      Mike Prince
+                    </div>
                   </div>
                 </div>
               </div>
@@ -79,34 +104,54 @@ export default function About() {
           </div>
         </Section>
 
-        {/* Operator Credibility Stat Row */}
-        <Section className="dark bg-[#0a0a0a] py-24 border-y border-[#262626]">
+        {/* Operator credibility stats */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-              <div className="bg-[#171717] rounded-2xl p-8 border border-[#262626] text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                <div className="text-[#9ca3af] text-xs font-bold tracking-widest uppercase mb-4">Locations Scaled</div>
-                <div className="font-mono text-6xl font-bold text-white tracking-tight text-[#00F5A0]">50+</div>
-              </div>
-              
-              <div className="bg-[#171717] rounded-2xl p-8 border border-[#262626] text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                <div className="text-[#9ca3af] text-xs font-bold tracking-widest uppercase mb-4">Successful Exits</div>
-                <div className="font-mono text-6xl font-bold text-white tracking-tight">3</div>
-              </div>
-              
-              <div className="bg-[#171717] rounded-2xl p-8 border border-[#262626] text-center transition-all duration-200 hover:-translate-y-1 hover:border-[#00F5A0]/40 hover:shadow-lg">
-                <div className="text-[#9ca3af] text-xs font-bold tracking-widest uppercase mb-4">Franchise Ops Experience</div>
-                <div className="font-mono text-6xl font-bold text-white tracking-tight">12 yrs</div>
-              </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+              {[
+                { label: "Locations scaled", value: "50+", color: "var(--mint)" },
+                { label: "Successful exits", value: "3", color: "var(--bone)" },
+                { label: "Franchise ops experience", value: "12 yrs", color: "var(--bone)" },
+              ].map((stat) => (
+                <div
+                  key={stat.label}
+                  className="rounded-2xl p-8 border text-center transition-all duration-200 hover:-translate-y-1"
+                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                >
+                  <div
+                    className="text-xs font-bold tracking-widest uppercase mb-4"
+                    style={{ color: "var(--slate)" }}
+                  >
+                    {stat.label}
+                  </div>
+                  <div
+                    className="font-mono text-6xl font-bold tracking-tight"
+                    style={{ color: stat.color, fontVariantNumeric: "tabular-nums" }}
+                  >
+                    {stat.value}
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </Section>
-        
-        <Section className="py-24 bg-white text-center">
+
+        {/* CTA */}
+        <Section className="py-24 text-center">
           <div className="container mx-auto px-4 md:px-6">
-            <h2 className="text-4xl font-bold mb-8">Stop paying to stay open.</h2>
+            <h2
+              className="text-4xl font-bold mb-8"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              Stop paying to stay open.
+            </h2>
             <Link href="/apply">
-              <Button size="lg" className="h-14 px-8 rounded-full bg-[#00F5A0] text-black hover:bg-[#00F5A0]/90 font-bold text-lg active:scale-[0.98] transition-transform">
-                Apply to Work With Us
+              <Button
+                size="lg"
+                className="h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
+                style={{ backgroundColor: "var(--mint)", color: "#000" }}
+              >
+                Apply to work with us
               </Button>
             </Link>
           </div>

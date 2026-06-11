@@ -18,12 +18,12 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const steps = [
-  { id: "about", title: "About You" },
-  { id: "business", title: "Your Business" },
-  { id: "growth", title: "Growth Plans" },
-  { id: "performance", title: "Opening Performance" },
-  { id: "setup", title: "Current Setup" },
-  { id: "alignment", title: "Let's Get Aligned" },
+  { id: "about", title: "About you" },
+  { id: "business", title: "Your business" },
+  { id: "growth", title: "Growth plans" },
+  { id: "performance", title: "Opening performance" },
+  { id: "setup", title: "Current setup" },
+  { id: "alignment", title: "Alignment" },
 ];
 
 const formSchema = z.object({
@@ -34,28 +34,23 @@ const formSchema = z.object({
   companyName: z.string().min(2, "Company name is required"),
   role: z.string().min(2, "Role is required"),
   website: z.string().optional(),
-
   operatorType: z.string().min(1, "Operator type is required"),
   industry: z.string().min(1, "Industry is required"),
   industryOther: z.string().optional(),
   locationsOpen: z.string().min(1, "Number of locations is required"),
   description: z.string().optional(),
-
   openingsNext12Months: z.string().min(1, "Required"),
   markets: z.string().min(1, "Required"),
   timelineNextOpening: z.string().min(1, "Required"),
   biggestObstacle: z.string().optional(),
-
   successfulOpeningDefinition: z.string().optional(),
   knowBreakeven: z.string().min(1, "Required"),
   breakevenNumber: z.string().optional(),
   avgMonthlyBurn: z.string().min(1, "Required"),
-
   currentMarketingApproach: z.string().optional(),
   crmInUse: z.string().optional(),
   dedicatedSalesTeam: z.string().min(1, "Required"),
   pastPrelaunchExperience: z.string().optional(),
-
   budgetReadiness: z.string().min(1, "Required"),
   decisionTimeline: z.string().min(1, "Required"),
   howHeardAboutUs: z.string().optional(),
@@ -64,8 +59,14 @@ const formSchema = z.object({
 
 type FormValues = z.infer<typeof formSchema>;
 
+const inputStyle = {
+  backgroundColor: "var(--ink)",
+  borderColor: "var(--border-subtle)",
+  color: "var(--bone)",
+} as React.CSSProperties;
+
 export default function Apply() {
-  useSEO("Apply to Work With Us | Revryze", "Apply to work with Revryze for your next franchise prelaunch.");
+  useSEO("Apply to work with us | Revryze", "Apply to work with Revryze for your next franchise prelaunch.");
   const { toast } = useToast();
   const [step, setStep] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
@@ -78,7 +79,7 @@ export default function Apply() {
       openingsNext12Months: "", markets: "", timelineNextOpening: "", biggestObstacle: "",
       successfulOpeningDefinition: "", knowBreakeven: "", breakevenNumber: "", avgMonthlyBurn: "",
       currentMarketingApproach: "", crmInUse: "", dedicatedSalesTeam: "", pastPrelaunchExperience: "",
-      budgetReadiness: "", decisionTimeline: "", howHeardAboutUs: "", anythingElse: ""
+      budgetReadiness: "", decisionTimeline: "", howHeardAboutUs: "", anythingElse: "",
     },
     mode: "onTouched",
   });
@@ -88,36 +89,18 @@ export default function Apply() {
   const nextStep = async () => {
     const fieldsToValidate = getFieldsForStep(step);
     const isValid = await form.trigger(fieldsToValidate as any);
-    if (isValid) {
-      setStep((prev) => Math.min(prev + 1, steps.length - 1));
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    if (isValid) { setStep((prev) => Math.min(prev + 1, steps.length - 1)); window.scrollTo({ top: 0, behavior: "smooth" }); }
   };
 
-  const prevStep = () => {
-    setStep((prev) => Math.max(prev - 1, 0));
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  const prevStep = () => { setStep((prev) => Math.max(prev - 1, 0)); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
   const onSubmit = (data: FormValues) => {
     submitLead.mutate(
+      { data: { source: "apply", fields: data } },
       {
-        data: {
-          source: "apply",
-          fields: data,
-        },
-      },
-      {
-        onSuccess: () => {
-          setIsSubmitted(true);
-          window.scrollTo({ top: 0, behavior: "smooth" });
-        },
+        onSuccess: () => { setIsSubmitted(true); window.scrollTo({ top: 0, behavior: "smooth" }); },
         onError: () => {
-          toast({
-            variant: "destructive",
-            title: "Error submitting application",
-            description: "Please try again later.",
-          });
+          toast({ variant: "destructive", title: "Error submitting application", description: "Please try again later." });
         },
       }
     );
@@ -138,38 +121,57 @@ export default function Apply() {
   if (isSubmitted) {
     const calendarUrl = import.meta.env.VITE_GHL_CALENDAR_URL;
     return (
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        transition={{ duration: 0.15 }}
-      >
-        <Layout theme="light">
-          <section className="py-24 bg-gray-50 min-h-screen">
+      <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+        <Layout>
+          <section className="py-24 min-h-screen" style={{ backgroundColor: "var(--ink)" }}>
             <div className="container mx-auto px-4 max-w-3xl text-center">
-              <div className="bg-white rounded-3xl p-8 md:p-12 shadow-xl border border-gray-100">
-                <div className="w-20 h-20 bg-[#00F5A0]/20 text-[#00F5A0] rounded-full flex items-center justify-center mx-auto mb-6">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10 text-[#00F5A0]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+              <div
+                className="rounded-3xl p-8 md:p-12 border"
+                style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+              >
+                <div
+                  className="w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-6"
+                  style={{ backgroundColor: "rgba(43,240,166,0.15)", color: "var(--mint)" }}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-10 w-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h1 className="text-4xl font-extrabold tracking-tight mb-4">Application received.</h1>
-                <p className="text-xl text-gray-600 mb-12">We'll be in touch within 1 business day. You can book an introductory call below.</p>
-                
+                <h1
+                  className="text-4xl font-bold tracking-tight mb-4"
+                  style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+                >
+                  Application received.
+                </h1>
+                <p className="text-xl mb-12" style={{ color: "var(--slate)" }}>
+                  We'll be in touch within 1 business day. Book an introductory call below.
+                </p>
+
                 {calendarUrl ? (
-                  <div className="h-[600px] w-full rounded-xl overflow-hidden border border-gray-200">
-                    <iframe src={calendarUrl} className="w-full h-full border-0" title="Booking Calendar"></iframe>
+                  <div className="h-[600px] w-full rounded-xl overflow-hidden border" style={{ borderColor: "var(--border-subtle)" }}>
+                    <iframe src={calendarUrl} className="w-full h-full border-0" title="Booking calendar"></iframe>
                   </div>
                 ) : (
-                  <div className="bg-gray-100 rounded-xl p-12 border border-gray-200 border-dashed text-gray-500 font-mono text-sm">
+                  <div
+                    className="rounded-xl p-12 border border-dashed font-mono text-sm"
+                    style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)", color: "var(--slate)" }}
+                  >
                     Booking calendar — set VITE_GHL_CALENDAR_URL to embed scheduling.
                   </div>
                 )}
-                
+
                 <div className="mt-12 text-center">
-                  <p className="text-gray-500 font-medium mb-4">"We guarantee membership counts at opening."</p>
+                  <p className="font-medium mb-4" style={{ color: "var(--slate)" }}>
+                    "We guarantee membership counts at opening."
+                  </p>
                   <Link href="/">
-                    <Button variant="outline" className="rounded-full px-8 active:scale-[0.98] transition-transform">Return Home</Button>
+                    <Button
+                      variant="outline"
+                      className="rounded-full px-8 active:scale-[0.98] transition-transform"
+                      style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
+                    >
+                      Return home
+                    </Button>
                   </Link>
                 </div>
               </div>
@@ -180,36 +182,47 @@ export default function Apply() {
     );
   }
 
-  const industryOptions = ["Boutique Fitness", "Wellness & Recovery", "Beauty & Personal Care", "Health Services", "Food & Beverage", "Other"];
+  const industryOptions = ["Boutique Fitness", "Wellness and Recovery", "Beauty and Personal Care", "Health Services", "Food and Beverage", "Other"];
   const selectedIndustry = form.watch("industry");
   const knowBreakeven = form.watch("knowBreakeven");
 
+  const pillBase = "px-5 py-3 rounded-full border text-sm font-semibold transition-all cursor-pointer";
+  const pillActive = { borderColor: "var(--mint)", backgroundColor: "rgba(43,240,166,0.12)", color: "var(--bone)" } as React.CSSProperties;
+  const pillInactive = { borderColor: "var(--border-subtle)", backgroundColor: "var(--ink)", color: "var(--slate)" } as React.CSSProperties;
+
+  const radioActive = "h-14 w-full cursor-pointer items-center justify-start px-6 rounded-xl border font-semibold flex transition-all";
+  const radioActiveStyle = { borderColor: "var(--mint)", backgroundColor: "rgba(43,240,166,0.12)", color: "var(--bone)" } as React.CSSProperties;
+  const radioInactiveStyle = { borderColor: "var(--border-subtle)", backgroundColor: "var(--ink)", color: "var(--slate)" } as React.CSSProperties;
+
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.15 }}
-    >
-      <Layout theme="light">
-        <section className="py-24 bg-gray-50 min-h-screen">
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
+      <Layout>
+        <section className="py-24 min-h-screen" style={{ backgroundColor: "var(--ink)" }}>
           <div className="container mx-auto px-4 max-w-3xl">
             <div className="mb-12">
-              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Apply to work with Revryze</h1>
-              <p className="text-xl text-gray-600">The first step to opening with paying members, guaranteed.</p>
+              <h1
+                className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
+                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+              >
+                Apply to work with Revryze
+              </h1>
+              <p className="text-xl" style={{ color: "var(--slate)" }}>
+                The first step to opening with paying members, guaranteed.
+              </p>
             </div>
 
-            <div className="bg-white rounded-3xl p-6 md:p-10 shadow-xl border border-gray-100">
+            <div className="rounded-3xl p-6 md:p-10 border" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
               {/* Progress */}
               <div className="mb-10">
-                <div className="flex justify-between text-sm font-bold text-gray-400 mb-2 tracking-widest uppercase">
+                <div className="flex justify-between text-sm font-bold mb-2 tracking-widest uppercase" style={{ color: "var(--slate)" }}>
                   <span>Step {step + 1} of {steps.length}</span>
-                  <span className="text-gray-900">{steps[step].title}</span>
+                  <span style={{ color: "var(--bone)" }}>{steps[step].title}</span>
                 </div>
-                <div className="h-2 w-full bg-gray-100 rounded-full overflow-hidden">
-                  <motion.div 
-                    className="h-full bg-[#00F5A0]" 
-                    initial={{ width: `${((step) / steps.length) * 100}%` }}
+                <div className="h-2 w-full rounded-full overflow-hidden" style={{ backgroundColor: "var(--border-subtle)" }}>
+                  <motion.div
+                    className="h-full"
+                    style={{ backgroundColor: "var(--mint)" }}
+                    initial={{ width: `${(step / steps.length) * 100}%` }}
                     animate={{ width: `${((step + 1) / steps.length) * 100}%` }}
                     transition={{ duration: 0.3 }}
                   />
@@ -224,15 +237,15 @@ export default function Apply() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <FormField control={form.control} name="firstName" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>First Name *</FormLabel>
-                              <FormControl><Input placeholder="Jane" {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>First name *</FormLabel>
+                              <FormControl><Input placeholder="Jane" {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
                           <FormField control={form.control} name="lastName" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Last Name *</FormLabel>
-                              <FormControl><Input placeholder="Doe" {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>Last name *</FormLabel>
+                              <FormControl><Input placeholder="Doe" {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
@@ -240,15 +253,15 @@ export default function Apply() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <FormField control={form.control} name="email" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Work Email *</FormLabel>
-                              <FormControl><Input placeholder="jane@brand.com" type="email" {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>Work email *</FormLabel>
+                              <FormControl><Input placeholder="jane@brand.com" type="email" {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
                           <FormField control={form.control} name="phone" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Phone Number *</FormLabel>
-                              <FormControl><Input placeholder="(555) 123-4567" type="tel" {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>Phone number *</FormLabel>
+                              <FormControl><Input placeholder="(555) 123-4567" type="tel" {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
@@ -256,23 +269,23 @@ export default function Apply() {
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                           <FormField control={form.control} name="companyName" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Brand / Company Name *</FormLabel>
-                              <FormControl><Input placeholder="Acme Fitness" {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>Brand / company name *</FormLabel>
+                              <FormControl><Input placeholder="Acme Fitness" {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
                           <FormField control={form.control} name="role" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Role / Title *</FormLabel>
-                              <FormControl><Input placeholder="Owner, Franchisee, VP of Development..." {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>Role / title *</FormLabel>
+                              <FormControl><Input placeholder="Owner, Franchisee, VP of Development..." {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
                         </div>
                         <FormField control={form.control} name="website" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Website URL (Optional)</FormLabel>
-                            <FormControl><Input placeholder="https://..." {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Website URL (optional)</FormLabel>
+                            <FormControl><Input placeholder="https://..." {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -283,15 +296,16 @@ export default function Apply() {
                       <motion.div key="step1" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                         <FormField control={form.control} name="operatorType" render={({ field }) => (
                           <FormItem className="space-y-3">
-                            <FormLabel>Operator Type *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>Operator type *</FormLabel>
                             <FormControl>
                               <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                                {["Franchisee", "Franchisor", "Independent Operator", "Other"].map((item) => (
+                                {["Franchisee", "Franchisor", "Independent operator", "Other"].map((item) => (
                                   <FormItem key={item}>
-                                    <FormControl>
-                                      <RadioGroupItem value={item} className="peer sr-only" />
-                                    </FormControl>
-                                    <Label className="flex h-14 w-full cursor-pointer items-center justify-center rounded-xl border border-gray-200 bg-white px-4 py-3 font-semibold hover:bg-gray-50 peer-data-[state=checked]:border-[#00F5A0] peer-data-[state=checked]:bg-[#00F5A0]/10 peer-data-[state=checked]:text-black transition-all">
+                                    <FormControl><RadioGroupItem value={item} className="peer sr-only" /></FormControl>
+                                    <Label
+                                      className={`${radioActive} peer-data-[state=checked]:border-[#2BF0A6]`}
+                                      style={field.value === item ? radioActiveStyle : radioInactiveStyle}
+                                    >
                                       {item}
                                     </Label>
                                   </FormItem>
@@ -304,7 +318,7 @@ export default function Apply() {
 
                         <FormField control={form.control} name="industry" render={({ field }) => (
                           <FormItem className="space-y-3">
-                            <FormLabel>Industry *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>Industry *</FormLabel>
                             <FormControl>
                               <div className="flex flex-wrap gap-3">
                                 {industryOptions.map((item) => (
@@ -312,7 +326,8 @@ export default function Apply() {
                                     key={item}
                                     type="button"
                                     onClick={() => field.onChange(item)}
-                                    className={`px-5 py-3 rounded-full border text-sm font-semibold transition-all ${field.value === item ? "border-[#00F5A0] bg-[#00F5A0]/10 text-black" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+                                    className={pillBase}
+                                    style={field.value === item ? pillActive : pillInactive}
                                   >
                                     {item}
                                   </button>
@@ -326,8 +341,8 @@ export default function Apply() {
                         {selectedIndustry === "Other" && (
                           <FormField control={form.control} name="industryOther" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>Please specify industry *</FormLabel>
-                              <FormControl><Input placeholder="..." {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>Please specify *</FormLabel>
+                              <FormControl><Input placeholder="..." {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
@@ -335,8 +350,8 @@ export default function Apply() {
 
                         <FormField control={form.control} name="locationsOpen" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Number of locations currently open *</FormLabel>
-                            <FormControl><Input type="number" placeholder="0" {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Locations currently open *</FormLabel>
+                            <FormControl><Input type="number" placeholder="0" {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -347,30 +362,28 @@ export default function Apply() {
                       <motion.div key="step2" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                         <FormField control={form.control} name="openingsNext12Months" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Planned openings in the next 12 months *</FormLabel>
-                            <FormControl><Input type="number" placeholder="4" {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Planned openings in the next 12 months *</FormLabel>
+                            <FormControl><Input type="number" placeholder="4" {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
                         <FormField control={form.control} name="markets" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Target markets / locations *</FormLabel>
-                            <FormControl><Input placeholder="e.g. Austin TX, Dallas TX" {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Target markets / locations *</FormLabel>
+                            <FormControl><Input placeholder="e.g. Austin TX, Dallas TX" {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
                         <FormField control={form.control} name="timelineNextOpening" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Timeline to next opening *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>Timeline to next opening *</FormLabel>
                             <FormControl>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <SelectTrigger className="h-12"><SelectValue placeholder="Select a timeline" /></SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="0-3">0-3 months</SelectItem>
-                                  <SelectItem value="3-6">3-6 months</SelectItem>
-                                  <SelectItem value="6-9">6-9 months</SelectItem>
-                                  <SelectItem value="9-12">9-12 months</SelectItem>
-                                  <SelectItem value="12+">12+ months</SelectItem>
+                                <SelectTrigger className="h-12" style={inputStyle}><SelectValue placeholder="Select a timeline" /></SelectTrigger>
+                                <SelectContent style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
+                                  {["0-3", "3-6", "6-9", "9-12", "12+"].map((v) => (
+                                    <SelectItem key={v} value={v} style={{ color: "var(--bone)" }}>{v} months</SelectItem>
+                                  ))}
                                 </SelectContent>
                               </Select>
                             </FormControl>
@@ -379,8 +392,15 @@ export default function Apply() {
                         )} />
                         <FormField control={form.control} name="biggestObstacle" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>What is the biggest obstacle to your growth? (Optional)</FormLabel>
-                            <FormControl><Textarea placeholder="Construction delays, funding, lead gen, sales talent..." {...field} className="min-h-[100px]" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Biggest obstacle to your growth (optional)</FormLabel>
+                            <FormControl>
+                              <Textarea
+                                placeholder="Construction delays, funding, lead gen, sales talent..."
+                                {...field}
+                                className="min-h-[100px]"
+                                style={inputStyle}
+                              />
+                            </FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -391,7 +411,7 @@ export default function Apply() {
                       <motion.div key="step3" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                         <FormField control={form.control} name="knowBreakeven" render={({ field }) => (
                           <FormItem className="space-y-3">
-                            <FormLabel>Do you know your break-even member number? *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>Do you know your break-even member number? *</FormLabel>
                             <FormControl>
                               <div className="flex flex-col gap-3">
                                 {["Yes, we know our number", "Rough idea", "No, we haven't modeled this"].map((item) => (
@@ -399,7 +419,8 @@ export default function Apply() {
                                     key={item}
                                     type="button"
                                     onClick={() => field.onChange(item)}
-                                    className={`px-5 py-4 rounded-xl border text-left font-semibold transition-all ${field.value === item ? "border-[#00F5A0] bg-[#00F5A0]/10 text-black" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+                                    className="px-5 py-4 rounded-xl border text-left font-semibold transition-all"
+                                    style={field.value === item ? pillActive : pillInactive}
                                   >
                                     {item}
                                   </button>
@@ -413,8 +434,8 @@ export default function Apply() {
                         {(knowBreakeven === "Yes, we know our number" || knowBreakeven === "Rough idea") && (
                           <FormField control={form.control} name="breakevenNumber" render={({ field }) => (
                             <FormItem>
-                              <FormLabel>What is that number? (Members) *</FormLabel>
-                              <FormControl><Input type="number" placeholder="150" {...field} className="h-12" /></FormControl>
+                              <FormLabel style={{ color: "var(--bone)" }}>What is that number (members)? *</FormLabel>
+                              <FormControl><Input type="number" placeholder="150" {...field} className="h-12" style={inputStyle} /></FormControl>
                               <FormMessage />
                             </FormItem>
                           )} />
@@ -422,17 +443,19 @@ export default function Apply() {
 
                         <FormField control={form.control} name="avgMonthlyBurn" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Estimated average monthly fixed costs / OpEx ($) *</FormLabel>
-                            <FormControl><Input type="number" placeholder="35000" {...field} className="h-12" /></FormControl>
-                            <p className="text-xs text-gray-500">Rent, debt service, skeleton payroll, insurance, etc.</p>
+                            <FormLabel style={{ color: "var(--bone)" }}>Estimated average monthly fixed costs ($) *</FormLabel>
+                            <FormControl><Input type="number" placeholder="35000" {...field} className="h-12" style={inputStyle} /></FormControl>
+                            <p className="text-xs" style={{ color: "var(--slate)" }}>Rent, debt service, skeleton payroll, insurance, etc.</p>
                             <FormMessage />
                           </FormItem>
                         )} />
-                        
+
                         <FormField control={form.control} name="successfulOpeningDefinition" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>What does a successful opening look like to you?</FormLabel>
-                            <FormControl><Textarea placeholder="e.g. 200 members signed before doors open..." {...field} className="min-h-[100px]" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>What does a successful opening look like to you?</FormLabel>
+                            <FormControl>
+                              <Textarea placeholder="e.g. 200 members signed before doors open..." {...field} className="min-h-[100px]" style={inputStyle} />
+                            </FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -443,7 +466,7 @@ export default function Apply() {
                       <motion.div key="step4" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-6">
                         <FormField control={form.control} name="dedicatedSalesTeam" render={({ field }) => (
                           <FormItem className="space-y-3">
-                            <FormLabel>Do you have a dedicated sales team? *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>Do you have a dedicated sales team? *</FormLabel>
                             <FormControl>
                               <div className="flex flex-wrap gap-3">
                                 {["Yes", "No", "Building one"].map((item) => (
@@ -451,7 +474,8 @@ export default function Apply() {
                                     key={item}
                                     type="button"
                                     onClick={() => field.onChange(item)}
-                                    className={`px-6 py-3 rounded-full border text-sm font-semibold transition-all ${field.value === item ? "border-[#00F5A0] bg-[#00F5A0]/10 text-black" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+                                    className={pillBase}
+                                    style={field.value === item ? pillActive : pillInactive}
                                   >
                                     {item}
                                   </button>
@@ -461,27 +485,24 @@ export default function Apply() {
                             <FormMessage />
                           </FormItem>
                         )} />
-                        
                         <FormField control={form.control} name="currentMarketingApproach" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Current prelaunch marketing approach</FormLabel>
-                            <FormControl><Input placeholder="Facebook ads, local agency, flyers..." {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Current prelaunch marketing approach</FormLabel>
+                            <FormControl><Input placeholder="Facebook ads, local agency, flyers..." {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
-
                         <FormField control={form.control} name="crmInUse" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>What CRM do you use?</FormLabel>
-                            <FormControl><Input placeholder="Mindbody, Mariana Tek, ClubReady..." {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>What CRM do you use?</FormLabel>
+                            <FormControl><Input placeholder="Mindbody, Mariana Tek, ClubReady..." {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
-
                         <FormField control={form.control} name="pastPrelaunchExperience" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Have you run a prelaunch before? How did it go?</FormLabel>
-                            <FormControl><Textarea placeholder="..." {...field} className="min-h-[100px]" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Have you run a prelaunch before? How did it go?</FormLabel>
+                            <FormControl><Textarea placeholder="..." {...field} className="min-h-[100px]" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -492,15 +513,16 @@ export default function Apply() {
                       <motion.div key="step5" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} className="space-y-8">
                         <FormField control={form.control} name="budgetReadiness" render={({ field }) => (
                           <FormItem className="space-y-3">
-                            <FormLabel>We operate on a flat fee structure, not a percentage of ad spend. Is capital allocated for the prelaunch? *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>We operate on a flat fee, not a percentage of ad spend. Is capital allocated for the prelaunch? *</FormLabel>
                             <FormControl>
                               <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-1 gap-3">
                                 {["Yes, we have a budget allocated", "We are finalizing financing", "No, we are still raising capital"].map((item) => (
                                   <FormItem key={item}>
-                                    <FormControl>
-                                      <RadioGroupItem value={item} className="peer sr-only" />
-                                    </FormControl>
-                                    <Label className="flex h-14 w-full cursor-pointer items-center justify-start px-6 rounded-xl border border-gray-200 bg-white font-semibold hover:bg-gray-50 peer-data-[state=checked]:border-[#00F5A0] peer-data-[state=checked]:bg-[#00F5A0]/10 peer-data-[state=checked]:text-black transition-all">
+                                    <FormControl><RadioGroupItem value={item} className="peer sr-only" /></FormControl>
+                                    <Label
+                                      className={`${radioActive} peer-data-[state=checked]:border-[#2BF0A6]`}
+                                      style={field.value === item ? radioActiveStyle : radioInactiveStyle}
+                                    >
                                       {item}
                                     </Label>
                                   </FormItem>
@@ -513,34 +535,33 @@ export default function Apply() {
 
                         <FormField control={form.control} name="decisionTimeline" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Timeline to choose a prelaunch partner *</FormLabel>
+                            <FormLabel style={{ color: "var(--bone)" }}>Timeline to choose a prelaunch partner *</FormLabel>
                             <FormControl>
                               <Select onValueChange={field.onChange} defaultValue={field.value}>
-                                <SelectTrigger className="h-12"><SelectValue placeholder="Select a timeline" /></SelectTrigger>
-                                <SelectContent>
-                                  <SelectItem value="ASAP">ASAP</SelectItem>
-                                  <SelectItem value="1-3">1-3 months</SelectItem>
-                                  <SelectItem value="3-6">3-6 months</SelectItem>
-                                  <SelectItem value="Just researching">Just researching</SelectItem>
+                                <SelectTrigger className="h-12" style={inputStyle}><SelectValue placeholder="Select a timeline" /></SelectTrigger>
+                                <SelectContent style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
+                                  {[["ASAP", "ASAP"], ["1-3", "1-3 months"], ["3-6", "3-6 months"], ["Just researching", "Just researching"]].map(([v, l]) => (
+                                    <SelectItem key={v} value={v} style={{ color: "var(--bone)" }}>{l}</SelectItem>
+                                  ))}
                                 </SelectContent>
                               </Select>
                             </FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
-                        
+
                         <FormField control={form.control} name="howHeardAboutUs" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>How did you hear about Revryze?</FormLabel>
-                            <FormControl><Input placeholder="Referral, LinkedIn, Google..." {...field} className="h-12" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>How did you hear about Revryze?</FormLabel>
+                            <FormControl><Input placeholder="Referral, LinkedIn, Google..." {...field} className="h-12" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
 
                         <FormField control={form.control} name="anythingElse" render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Anything else we should know?</FormLabel>
-                            <FormControl><Textarea placeholder="..." {...field} className="min-h-[100px]" /></FormControl>
+                            <FormLabel style={{ color: "var(--bone)" }}>Anything else we should know?</FormLabel>
+                            <FormControl><Textarea placeholder="..." {...field} className="min-h-[100px]" style={inputStyle} /></FormControl>
                             <FormMessage />
                           </FormItem>
                         )} />
@@ -548,23 +569,39 @@ export default function Apply() {
                     )}
                   </AnimatePresence>
 
-                  {/* Footer Controls */}
-                  <div className="pt-8 border-t border-gray-100 flex flex-col sm:flex-row justify-between items-center gap-4">
+                  {/* Footer controls */}
+                  <div className="pt-8 border-t flex flex-col sm:flex-row justify-between items-center gap-4" style={{ borderColor: "var(--border-subtle)" }}>
                     <div className="w-full sm:w-auto">
                       {step > 0 && (
-                        <Button type="button" variant="outline" onClick={prevStep} className="w-full sm:w-auto h-12 px-6 rounded-full font-bold active:scale-[0.98] transition-transform">
+                        <Button
+                          type="button"
+                          variant="outline"
+                          onClick={prevStep}
+                          className="w-full sm:w-auto h-12 px-6 rounded-full font-bold active:scale-[0.98] transition-transform"
+                          style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
+                        >
                           Back
                         </Button>
                       )}
                     </div>
                     <div className="w-full sm:w-auto">
                       {step < steps.length - 1 ? (
-                        <Button type="button" onClick={nextStep} className="w-full sm:w-auto h-12 px-8 rounded-full bg-black text-white hover:bg-gray-800 font-bold active:scale-[0.98] transition-transform">
-                          Next Step
+                        <Button
+                          type="button"
+                          onClick={nextStep}
+                          className="w-full sm:w-auto h-12 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
+                          style={{ backgroundColor: "var(--bone)", color: "var(--ink)" }}
+                        >
+                          Next step
                         </Button>
                       ) : (
-                        <Button type="submit" disabled={submitLead.isPending} className="w-full sm:w-auto h-12 px-10 rounded-full bg-[#00F5A0] text-black hover:bg-[#00F5A0]/90 font-bold text-lg active:scale-[0.98] transition-transform">
-                          {submitLead.isPending ? "Submitting..." : "Submit Application"}
+                        <Button
+                          type="submit"
+                          disabled={submitLead.isPending}
+                          className="w-full sm:w-auto h-12 px-10 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
+                          style={{ backgroundColor: "var(--mint)", color: "#000" }}
+                        >
+                          {submitLead.isPending ? "Submitting..." : "Submit application"}
                         </Button>
                       )}
                     </div>

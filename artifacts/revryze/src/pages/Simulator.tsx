@@ -21,8 +21,8 @@ interface LeaseConfig {
 
 interface FundingConfig {
   type: string;
-  equity: number; // percentage
-  financed: number; // percentage
+  equity: number;
+  financed: number;
   description: string;
 }
 
@@ -46,162 +46,165 @@ const funding: FundingConfig[] = [
 ];
 
 export default function Simulator() {
-  useSEO("Prelaunch Survival Simulator | Revryze", "Can you open profitably? Play the franchise launch simulator.");
+  useSEO("Prelaunch survival simulator | Revryze", "Can you open profitably? Play the franchise launch simulator.");
 
   const submitLead = useSubmitLead();
   const [gameState, setGameState] = useState<GameState>("email");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
 
-  // Setup state
   const [selectedStudio, setSelectedStudio] = useState<StudioConfig>(studios[1]);
   const [selectedLease, setSelectedLease] = useState<LeaseConfig>(leases[1]);
   const [selectedFunding, setSelectedFunding] = useState<FundingConfig>(funding[0]);
 
-  // Game loop state
   const [week, setWeek] = useState(1);
   const [maxWeeks, setMaxWeeks] = useState(20);
-  const [cash, setCash] = useState(0); // initialized after setup
+  const [cash, setCash] = useState(0);
   const [members, setMembers] = useState(0);
   const [strategy, setStrategy] = useState<"DIY" | "Agency" | "Revryze" | null>(null);
   const [adBudget, setAdBudget] = useState(20000);
   const [events, setEvents] = useState<string[]>([]);
-  
-  // Weekly choices
-  const [adPacing, setAdPacing] = useState(10); // % of remaining budget
+
+  const [adPacing, setAdPacing] = useState(10);
   const [gmHired, setGmHired] = useState(false);
   const [salesHelp, setSalesHelp] = useState(false);
-  const [offerPrice, setOfferPrice] = useState(129); // starting at avg
+  const [offerPrice, setOfferPrice] = useState(129);
 
   const startGame = () => {
     if (!email) return;
-    submitLead.mutate({
-      data: {
-        source: "simulator",
-        fields: { email, name }
-      }
-    });
+    submitLead.mutate({ data: { source: "simulator", fields: { email, name } } });
     setGameState("intro");
   };
 
   const finalizeSetup = () => {
-    // Initial capital based on construction + runway
-    let startingCash = selectedLease.construction + (selectedLease.rent * 6);
-    if (selectedFunding.type === "SBA 7(a)") {
-      startingCash = startingCash * (selectedFunding.equity / 100);
-      // Simulating holding the cash or just runway. We'll simplify: 
-      // Set cash runway to a standard buffer to make the game playable.
-    }
-    setCash(100000); // Abstract starting operating runway
+    setCash(100000);
     setOfferPrice(selectedStudio.avgMembership);
     setGameState("loop");
   };
 
   const runWeek = () => {
-    if (cash <= 0) {
-      setGameState("end");
-      return;
-    }
+    if (cash <= 0) { setGameState("end"); return; }
 
-    let weeklySpend = selectedStudio.opex / 4; // Rent/admin
+    let weeklySpend = selectedStudio.opex / 4;
     if (gmHired) weeklySpend += 1500;
     if (salesHelp) weeklySpend += 800;
-    
-    // Ad spend
-    let adSpend = adBudget * (adPacing / 100);
-    if (adSpend > adBudget) adSpend = adBudget; // safety
-    setAdBudget(prev => Math.max(0, prev - adSpend));
-    weeklySpend += adSpend;
 
-    if (strategy === "Agency") weeklySpend += 800; // agency fee
-    
-    // Member acquisition math
+    let adSpend = adBudget * (adPacing / 100);
+    if (adSpend > adBudget) adSpend = adBudget;
+    setAdBudget((prev) => Math.max(0, prev - adSpend));
+    weeklySpend += adSpend;
+    if (strategy === "Agency") weeklySpend += 800;
+
     let cpl = 35;
     let closeRate = 0.05;
-    
-    if (strategy === "Revryze") {
-      cpl = 25;
-      closeRate = 0.12;
-    } else if (strategy === "Agency") {
-      cpl = 25;
-      closeRate = 0.05;
-    }
+    if (strategy === "Revryze") { cpl = 25; closeRate = 0.12; }
+    else if (strategy === "Agency") { cpl = 25; closeRate = 0.05; }
 
-    // Price penalty
     const priceRatio = offerPrice / selectedStudio.avgMembership;
-    if (priceRatio > 1.2) closeRate *= 0.5; // too expensive
-    if (priceRatio < 0.8) closeRate *= 1.5; // cheap
+    if (priceRatio > 1.2) closeRate *= 0.5;
+    if (priceRatio < 0.8) closeRate *= 1.5;
 
     const leads = Math.floor(adSpend / cpl);
     const newMembers = Math.floor(leads * closeRate);
 
-    setMembers(prev => prev + newMembers);
-    setCash(prev => prev - weeklySpend);
+    setMembers((prev) => prev + newMembers);
+    setCash((prev) => prev - weeklySpend);
 
-    // Random events
     let eventMsg = "";
     const rand = Math.random();
     if (week === 4 && rand > 0.5) {
       eventMsg = "Permit delays push opening back 1 week. Rent continues.";
-      setMaxWeeks(prev => prev + 1);
+      setMaxWeeks((prev) => prev + 1);
     } else if (week === 12 && rand > 0.7) {
       eventMsg = "HVAC installation overrun. -$5,000 cash.";
-      setCash(prev => prev - 5000);
+      setCash((prev) => prev - 5000);
     }
 
-    const log = `Week ${week}: Spent $${Math.floor(weeklySpend)}. Gained ${newMembers} members. ${eventMsg}`;
-    setEvents(prev => [log, ...prev].slice(0, 5));
+    const log = `Week ${week}: Spent $${Math.floor(weeklySpend).toLocaleString()}. Gained ${newMembers} members. ${eventMsg}`;
+    setEvents((prev) => [log, ...prev].slice(0, 5));
 
-    if (week >= maxWeeks) {
-      setGameState("end");
-    } else {
-      setWeek(prev => prev + 1);
-    }
+    if (week >= maxWeeks) { setGameState("end"); }
+    else { setWeek((prev) => prev + 1); }
   };
 
   const currentMRR = members * offerPrice;
   const isWinner = currentMRR >= selectedStudio.opex;
   const isBankrupt = cash <= 0;
 
+  const ink = "#060807";
+  const carbon = "#101513";
+  const mint = "#2BF0A6";
+  const bone = "#F4F6F4";
+  const slate = "#8FA39A";
+  const border = "#1c2821";
+  const red = "#ef4444";
+
   return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white font-mono flex flex-col p-4 md:p-8">
-      
+    <div
+      className="min-h-screen font-mono flex flex-col p-4 md:p-8"
+      style={{ backgroundColor: ink, color: bone }}
+    >
       {/* Header */}
-      <header className="flex justify-between items-center mb-8 border-b border-[#262626] pb-4">
+      <header
+        className="flex justify-between items-center mb-8 border-b pb-4"
+        style={{ borderColor: border }}
+      >
         <div className="flex items-center gap-4">
           <Link href="/">
-            <img src="/favicon.svg" alt="Revryze" className="w-8 h-8 opacity-50 hover:opacity-100 transition-opacity" />
+            <span
+              className="font-bold tracking-widest text-sm transition-colors"
+              style={{ color: mint }}
+            >
+              ← REVRYZE
+            </span>
           </Link>
-          <h1 className="text-xl font-bold text-[#00F5A0] tracking-widest uppercase">Prelaunch Survival Simulator</h1>
+          <h1
+            className="text-xl font-bold tracking-widest uppercase"
+            style={{ fontFamily: "var(--app-font-display)", color: mint }}
+          >
+            Prelaunch Survival Simulator
+          </h1>
         </div>
         {gameState === "loop" && (
-          <div className="text-xs text-[#9ca3af]">Week {week} / {maxWeeks}</div>
+          <div className="text-xs" style={{ color: slate }}>
+            Week {week} / {maxWeeks}
+          </div>
         )}
       </header>
 
       <main className="flex-1 flex flex-col max-w-5xl mx-auto w-full">
-        
+
         {/* EMAIL GATE */}
         {gameState === "email" && (
-          <div className="max-w-md mx-auto my-auto w-full bg-[#171717] border border-[#262626] p-8 rounded-sm">
-            <h2 className="text-2xl font-bold mb-4">Initialize Sequence</h2>
-            <p className="text-[#9ca3af] text-sm mb-6">Enter credentials to begin the simulation.</p>
+          <div
+            className="max-w-md mx-auto my-auto w-full border p-8 rounded-sm"
+            style={{ backgroundColor: carbon, borderColor: border }}
+          >
+            <h2 className="text-2xl font-bold mb-4" style={{ color: bone }}>Initialize sequence</h2>
+            <p className="text-sm mb-6" style={{ color: slate }}>Enter credentials to begin the simulation.</p>
             <div className="space-y-4">
-              <Input 
-                value={name} onChange={e => setName(e.target.value)}
-                placeholder="Operator Name" 
-                className="bg-[#0a0a0a] border-[#262626] rounded-none font-mono text-white focus-visible:ring-[#00F5A0]"
+              <Input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Operator name"
+                className="rounded-none font-mono"
+                style={{ backgroundColor: ink, borderColor: border, color: bone } as React.CSSProperties}
               />
-              <Input 
-                value={email} onChange={e => setEmail(e.target.value)}
-                placeholder="Email Address" type="email"
-                className="bg-[#0a0a0a] border-[#262626] rounded-none font-mono text-white focus-visible:ring-[#00F5A0]"
+              <Input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Email address"
+                type="email"
+                className="rounded-none font-mono"
+                style={{ backgroundColor: ink, borderColor: border, color: bone } as React.CSSProperties}
               />
-              <Button 
-                onClick={startGame} disabled={!email || submitLead.isPending}
-                className="w-full rounded-none bg-[#00F5A0] text-black hover:bg-[#00F5A0]/80 font-bold tracking-widest uppercase h-12"
+              <Button
+                onClick={startGame}
+                disabled={!email || submitLead.isPending}
+                className="w-full rounded-none font-bold tracking-widest uppercase h-12"
+                style={{ backgroundColor: mint, color: "#000" }}
               >
-                {submitLead.isPending ? "Connecting..." : "Start Game"}
+                {submitLead.isPending ? "Connecting..." : "Start game"}
               </Button>
             </div>
           </div>
@@ -210,15 +213,29 @@ export default function Simulator() {
         {/* INTRO */}
         {gameState === "intro" && (
           <div className="max-w-2xl mx-auto my-auto w-full space-y-6">
-            <div className="text-[#00F5A0] mb-4">&gt; MISSION BRIEFING</div>
-            <p className="text-lg leading-relaxed">You have signed a commercial lease. The clock has started.</p>
-            <p className="text-lg leading-relaxed">You have approximately 20 weeks of construction before you must open your doors. Your goal is to sell enough founding memberships during this window so that your Monthly Recurring Revenue (MRR) covers your Operating Expenses (OpEx) on day one.</p>
-            <div className="bg-[#171717] p-6 border border-[#262626] my-8 space-y-2">
-              <div className="flex justify-between"><span className="text-[#9ca3af]">WIN CONDITION:</span> <span className="text-[#00F5A0]">MRR ≥ OpEx at Opening</span></div>
-              <div className="flex justify-between"><span className="text-[#9ca3af]">LOSE CONDITION:</span> <span className="text-[#ef4444]">Bankruptcy (Cash = $0)</span></div>
+            <div style={{ color: mint }}>&gt; MISSION BRIEFING</div>
+            <p className="text-lg leading-relaxed" style={{ color: bone }}>
+              You have signed a commercial lease. The clock has started.
+            </p>
+            <p className="text-lg leading-relaxed" style={{ color: bone }}>
+              You have approximately 20 weeks of construction before you must open your doors. Your goal is to sell enough founding memberships during this window so that your Monthly Recurring Revenue (MRR) covers your Operating Expenses (OpEx) on day one.
+            </p>
+            <div className="p-6 border my-8 space-y-2" style={{ backgroundColor: carbon, borderColor: border }}>
+              <div className="flex justify-between">
+                <span style={{ color: slate }}>WIN CONDITION:</span>
+                <span style={{ color: mint }}>MRR ≥ OpEx at opening</span>
+              </div>
+              <div className="flex justify-between">
+                <span style={{ color: slate }}>LOSE CONDITION:</span>
+                <span style={{ color: red }}>Bankruptcy (Cash = $0)</span>
+              </div>
             </div>
-            <Button onClick={() => setGameState("setup")} className="rounded-none bg-white text-black hover:bg-gray-200 tracking-widest uppercase">
-              Acknowledge & Continue
+            <Button
+              onClick={() => setGameState("setup")}
+              className="rounded-none tracking-widest uppercase"
+              style={{ backgroundColor: bone, color: ink }}
+            >
+              Acknowledge and continue
             </Button>
           </div>
         )}
@@ -226,54 +243,78 @@ export default function Simulator() {
         {/* SETUP */}
         {gameState === "setup" && (
           <div className="w-full space-y-8 animate-in fade-in">
-            <div className="text-[#00F5A0] mb-4">&gt; WEEK 0: CONFIGURATION</div>
-            
+            <div style={{ color: mint }}>&gt; WEEK 0: CONFIGURATION</div>
             <div className="grid md:grid-cols-3 gap-6">
+              {/* Studio type */}
               <div className="space-y-4">
-                <div className="text-sm tracking-widest uppercase text-[#9ca3af]">Select Studio Type</div>
-                {studios.map(s => (
-                  <button 
-                    key={s.type} onClick={() => setSelectedStudio(s)}
-                    className={`w-full text-left p-4 border ${selectedStudio.type === s.type ? 'border-[#00F5A0] bg-[#00F5A0]/10' : 'border-[#262626] bg-[#171717] hover:border-gray-500'}`}
+                <div className="text-sm tracking-widest uppercase" style={{ color: slate }}>Select studio type</div>
+                {studios.map((s) => (
+                  <button
+                    key={s.type}
+                    onClick={() => setSelectedStudio(s)}
+                    className="w-full text-left p-4 border transition-colors"
+                    style={{
+                      backgroundColor: selectedStudio.type === s.type ? `${mint}18` : carbon,
+                      borderColor: selectedStudio.type === s.type ? mint : border,
+                      color: bone,
+                    }}
                   >
                     <div className="font-bold mb-2">{s.type}</div>
-                    <div className="text-xs text-[#9ca3af]">Avg: ${s.avgMembership}/mo</div>
-                    <div className="text-xs text-[#9ca3af]">OpEx: ${s.opex.toLocaleString()}/mo</div>
+                    <div className="text-xs" style={{ color: slate }}>Avg: ${s.avgMembership}/mo</div>
+                    <div className="text-xs" style={{ color: slate }}>OpEx: ${s.opex.toLocaleString()}/mo</div>
                   </button>
                 ))}
               </div>
-              
+
+              {/* Lease */}
               <div className="space-y-4">
-                <div className="text-sm tracking-widest uppercase text-[#9ca3af]">Select Lease</div>
-                {leases.map(l => (
-                  <button 
-                    key={l.type} onClick={() => setSelectedLease(l)}
-                    className={`w-full text-left p-4 border ${selectedLease.type === l.type ? 'border-[#00F5A0] bg-[#00F5A0]/10' : 'border-[#262626] bg-[#171717] hover:border-gray-500'}`}
+                <div className="text-sm tracking-widest uppercase" style={{ color: slate }}>Select lease</div>
+                {leases.map((l) => (
+                  <button
+                    key={l.type}
+                    onClick={() => setSelectedLease(l)}
+                    className="w-full text-left p-4 border transition-colors"
+                    style={{
+                      backgroundColor: selectedLease.type === l.type ? `${mint}18` : carbon,
+                      borderColor: selectedLease.type === l.type ? mint : border,
+                      color: bone,
+                    }}
                   >
                     <div className="font-bold mb-2">{l.type}</div>
-                    <div className="text-xs text-[#9ca3af]">Rent: ${l.rent.toLocaleString()}/mo</div>
-                    <div className="text-xs text-[#9ca3af]">Build: ${l.construction.toLocaleString()}</div>
+                    <div className="text-xs" style={{ color: slate }}>Rent: ${l.rent.toLocaleString()}/mo</div>
+                    <div className="text-xs" style={{ color: slate }}>Build: ${l.construction.toLocaleString()}</div>
                   </button>
                 ))}
               </div>
-              
+
+              {/* Funding */}
               <div className="space-y-4">
-                <div className="text-sm tracking-widest uppercase text-[#9ca3af]">Select Funding</div>
-                {funding.map(f => (
-                  <button 
-                    key={f.type} onClick={() => setSelectedFunding(f)}
-                    className={`w-full text-left p-4 border ${selectedFunding.type === f.type ? 'border-[#00F5A0] bg-[#00F5A0]/10' : 'border-[#262626] bg-[#171717] hover:border-gray-500'}`}
+                <div className="text-sm tracking-widest uppercase" style={{ color: slate }}>Select funding</div>
+                {funding.map((f) => (
+                  <button
+                    key={f.type}
+                    onClick={() => setSelectedFunding(f)}
+                    className="w-full text-left p-4 border transition-colors"
+                    style={{
+                      backgroundColor: selectedFunding.type === f.type ? `${mint}18` : carbon,
+                      borderColor: selectedFunding.type === f.type ? mint : border,
+                      color: bone,
+                    }}
                   >
                     <div className="font-bold mb-2">{f.type}</div>
-                    <div className="text-xs text-[#9ca3af]">{f.description}</div>
+                    <div className="text-xs" style={{ color: slate }}>{f.description}</div>
                   </button>
                 ))}
               </div>
             </div>
 
-            <div className="pt-8 border-t border-[#262626] flex justify-end">
-              <Button onClick={finalizeSetup} className="rounded-none bg-[#ef4444] text-white hover:bg-[#ef4444]/80 tracking-widest uppercase px-8 h-12">
-                Sign Lease & Start Clock
+            <div className="pt-8 border-t flex justify-end" style={{ borderColor: border }}>
+              <Button
+                onClick={finalizeSetup}
+                className="rounded-none tracking-widest uppercase px-8 h-12"
+                style={{ backgroundColor: red, color: bone }}
+              >
+                Sign lease and start clock
               </Button>
             </div>
           </div>
@@ -282,73 +323,106 @@ export default function Simulator() {
         {/* LOOP */}
         {gameState === "loop" && (
           <div className="w-full flex flex-col md:flex-row gap-8 h-full">
-            
-            {/* Dashboard (Left) */}
+            {/* Dashboard */}
             <div className="md:w-1/3 flex flex-col gap-6">
-              <div className="bg-[#171717] border border-[#262626] p-6">
-                <div className="text-xs tracking-widest uppercase text-[#9ca3af] mb-1">Cash Runway</div>
-                <div className={`text-3xl font-bold ${cash < 20000 ? 'text-[#ef4444]' : 'text-white'}`}>${cash.toLocaleString()}</div>
-              </div>
-              
-              <div className="bg-[#171717] border border-[#262626] p-6">
-                <div className="text-xs tracking-widest uppercase text-[#9ca3af] mb-1">Founding Members</div>
-                <div className="text-4xl font-bold text-[#00F5A0]">{members}</div>
-              </div>
-
-              <div className="bg-[#171717] border border-[#262626] p-6">
-                <div className="text-xs tracking-widest uppercase text-[#9ca3af] mb-1">MRR vs Target</div>
-                <div className="text-xl font-bold">${currentMRR.toLocaleString()} / <span className="text-[#ef4444]">${selectedStudio.opex.toLocaleString()}</span></div>
-                <div className="w-full h-2 bg-[#262626] mt-4">
-                  <div className="h-full bg-[#00F5A0]" style={{ width: `${Math.min(100, (currentMRR / selectedStudio.opex) * 100)}%` }}></div>
+              <div className="border p-6" style={{ backgroundColor: carbon, borderColor: border }}>
+                <div className="text-xs tracking-widest uppercase mb-1" style={{ color: slate }}>Cash runway</div>
+                <div
+                  className="text-3xl font-bold"
+                  style={{ color: cash < 20000 ? red : bone, fontVariantNumeric: "tabular-nums" }}
+                >
+                  ${cash.toLocaleString()}
                 </div>
               </div>
 
-              <div className="flex-1 bg-[#171717] border border-[#262626] p-4 overflow-hidden flex flex-col">
-                <div className="text-xs tracking-widest uppercase text-[#9ca3af] mb-4">Event Log</div>
-                <div className="space-y-2 overflow-y-auto flex-1 text-sm text-gray-400">
+              <div className="border p-6" style={{ backgroundColor: carbon, borderColor: border }}>
+                <div className="text-xs tracking-widest uppercase mb-1" style={{ color: slate }}>Founding members</div>
+                <div className="text-4xl font-bold" style={{ color: mint }}>
+                  {members}
+                </div>
+              </div>
+
+              <div className="border p-6" style={{ backgroundColor: carbon, borderColor: border }}>
+                <div className="text-xs tracking-widest uppercase mb-1" style={{ color: slate }}>MRR vs target</div>
+                <div className="text-xl font-bold" style={{ color: bone }}>
+                  ${currentMRR.toLocaleString()} / <span style={{ color: red }}>${selectedStudio.opex.toLocaleString()}</span>
+                </div>
+                <div className="w-full h-2 mt-4 rounded" style={{ backgroundColor: border }}>
+                  <div
+                    className="h-full rounded"
+                    style={{
+                      width: `${Math.min(100, (currentMRR / selectedStudio.opex) * 100)}%`,
+                      backgroundColor: mint,
+                    }}
+                  ></div>
+                </div>
+              </div>
+
+              <div
+                className="flex-1 border p-4 overflow-hidden flex flex-col"
+                style={{ backgroundColor: carbon, borderColor: border }}
+              >
+                <div className="text-xs tracking-widest uppercase mb-4" style={{ color: slate }}>Event log</div>
+                <div className="space-y-2 overflow-y-auto flex-1 text-sm" style={{ color: slate }}>
                   {events.map((e, i) => (
-                    <div key={i} className="border-l-2 border-[#262626] pl-2">{e}</div>
+                    <div key={i} className="border-l-2 pl-2" style={{ borderColor: border }}>
+                      {e}
+                    </div>
                   ))}
                   {events.length === 0 && <div>Awaiting input...</div>}
                 </div>
               </div>
             </div>
 
-            {/* Controls (Right) */}
-            <div className="md:w-2/3 bg-[#171717] border border-[#262626] p-6 flex flex-col">
-              
+            {/* Controls */}
+            <div className="md:w-2/3 border p-6 flex flex-col" style={{ backgroundColor: carbon, borderColor: border }}>
               {week === 1 && strategy === null ? (
                 <div className="flex-1 flex flex-col justify-center">
-                  <div className="text-[#00F5A0] mb-8">&gt; SELECT PRELAUNCH STRATEGY</div>
+                  <div style={{ color: mint }} className="mb-8">&gt; SELECT PRELAUNCH STRATEGY</div>
                   <div className="grid gap-4">
-                    <button onClick={() => setStrategy("DIY")} className="text-left p-6 border border-[#262626] hover:border-white transition-colors">
-                      <div className="font-bold text-xl mb-2">DIY</div>
-                      <div className="text-sm text-[#9ca3af]">You run ads, you make calls. Lowest cost, lowest conversion.</div>
-                    </button>
-                    <button onClick={() => setStrategy("Agency")} className="text-left p-6 border border-[#262626] hover:border-white transition-colors">
-                      <div className="font-bold text-xl mb-2">Generic Agency</div>
-                      <div className="text-sm text-[#9ca3af]">$800/wk fee. They run ads, you make calls. Better leads, same close rate.</div>
-                    </button>
-                    <button onClick={() => setStrategy("Revryze")} className="text-left p-6 border border-[#00F5A0] bg-[#00F5A0]/5 hover:bg-[#00F5A0]/10 transition-colors">
-                      <div className="font-bold text-xl text-[#00F5A0] mb-2">Revryze Full Deploy</div>
-                      <div className="text-sm text-[#9ca3af]">We run ads, we make calls. Highest conversion.</div>
-                    </button>
+                    {[
+                      { key: "DIY" as const, label: "DIY", sub: "You run ads, you make calls. Lowest cost, lowest conversion.", featured: false },
+                      { key: "Agency" as const, label: "Generic agency", sub: "$800/wk fee. They run ads, you make calls. Better leads, same close rate.", featured: false },
+                      { key: "Revryze" as const, label: "Revryze Full Deploy", sub: "We run ads, we make calls. Highest conversion.", featured: true },
+                    ].map((opt) => (
+                      <button
+                        key={opt.key}
+                        onClick={() => setStrategy(opt.key)}
+                        className="text-left p-6 border transition-colors"
+                        style={{
+                          borderColor: opt.featured ? mint : border,
+                          backgroundColor: opt.featured ? `${mint}08` : ink,
+                        }}
+                      >
+                        <div className="font-bold text-xl mb-2" style={{ color: opt.featured ? mint : bone }}>
+                          {opt.label}
+                        </div>
+                        <div className="text-sm" style={{ color: slate }}>{opt.sub}</div>
+                      </button>
+                    ))}
                   </div>
                 </div>
               ) : (
                 <div className="flex-1 space-y-8">
-                  <div className="text-[#00F5A0]">&gt; DECISION MATRIX: WEEK {week}</div>
-                  
+                  <div style={{ color: mint }}>&gt; DECISION MATRIX: WEEK {week}</div>
+
                   <div className="space-y-4">
                     <div className="flex justify-between">
-                      <div className="text-sm text-[#9ca3af] uppercase tracking-widest">Ad Pacing (Budget: ${Math.floor(adBudget).toLocaleString()})</div>
-                      <div>{adPacing}%</div>
+                      <div className="text-sm uppercase tracking-widest" style={{ color: slate }}>
+                        Ad pacing (budget: ${Math.floor(adBudget).toLocaleString()})
+                      </div>
+                      <div style={{ color: bone }}>{adPacing}%</div>
                     </div>
                     <div className="flex gap-2">
-                      {[5, 10, 15, 25].map(pct => (
-                        <button 
-                          key={pct} onClick={() => setAdPacing(pct)}
-                          className={`flex-1 py-2 text-sm border ${adPacing === pct ? 'border-white text-white' : 'border-[#262626] text-[#9ca3af] hover:border-gray-500'}`}
+                      {[5, 10, 15, 25].map((pct) => (
+                        <button
+                          key={pct}
+                          onClick={() => setAdPacing(pct)}
+                          className="flex-1 py-2 text-sm border transition-colors"
+                          style={{
+                            borderColor: adPacing === pct ? bone : border,
+                            color: adPacing === pct ? bone : slate,
+                          }}
                         >
                           {pct}%
                         </button>
@@ -358,43 +432,56 @@ export default function Simulator() {
 
                   <div className="space-y-4">
                     <div className="flex justify-between">
-                      <div className="text-sm text-[#9ca3af] uppercase tracking-widest">Offer Price</div>
-                      <div>${offerPrice}/mo</div>
+                      <div className="text-sm uppercase tracking-widest" style={{ color: slate }}>Offer price</div>
+                      <div style={{ color: bone }}>${offerPrice}/mo</div>
                     </div>
-                    <input 
-                      type="range" min={50} max={300} step={10} value={offerPrice}
-                      onChange={e => setOfferPrice(parseInt(e.target.value))}
-                      className="w-full accent-[#00F5A0]"
+                    <input
+                      type="range"
+                      min={50}
+                      max={300}
+                      step={10}
+                      value={offerPrice}
+                      onChange={(e) => setOfferPrice(parseInt(e.target.value))}
+                      className="w-full accent-[#2BF0A6]"
                     />
-                    <div className="text-xs text-[#9ca3af]">Avg for {selectedStudio.type} is ${selectedStudio.avgMembership}. Higher price = lower conversion.</div>
+                    <div className="text-xs" style={{ color: slate }}>
+                      Avg for {selectedStudio.type} is ${selectedStudio.avgMembership}. Higher price = lower conversion.
+                    </div>
                   </div>
 
                   <div className="space-y-4">
-                    <div className="text-sm text-[#9ca3af] uppercase tracking-widest">Hiring (Increases Burn)</div>
+                    <div className="text-sm uppercase tracking-widest" style={{ color: slate }}>Hiring (increases burn)</div>
                     <div className="flex gap-4">
-                      <button 
-                        onClick={() => setGmHired(!gmHired)}
-                        className={`flex-1 py-3 text-sm border flex items-center justify-center gap-2 ${gmHired ? 'border-[#00F5A0] text-[#00F5A0]' : 'border-[#262626] text-[#9ca3af]'}`}
-                      >
-                        <div className={`w-3 h-3 rounded-full ${gmHired ? 'bg-[#00F5A0]' : 'bg-[#262626]'}`}></div>
-                        GM ($1.5k/wk)
-                      </button>
-                      <button 
-                        onClick={() => setSalesHelp(!salesHelp)}
-                        className={`flex-1 py-3 text-sm border flex items-center justify-center gap-2 ${salesHelp ? 'border-[#00F5A0] text-[#00F5A0]' : 'border-[#262626] text-[#9ca3af]'}`}
-                      >
-                        <div className={`w-3 h-3 rounded-full ${salesHelp ? 'bg-[#00F5A0]' : 'bg-[#262626]'}`}></div>
-                        Sales ($800/wk)
-                      </button>
+                      {[
+                        { active: gmHired, toggle: () => setGmHired(!gmHired), label: "GM ($1.5k/wk)" },
+                        { active: salesHelp, toggle: () => setSalesHelp(!salesHelp), label: "Sales ($800/wk)" },
+                      ].map((btn) => (
+                        <button
+                          key={btn.label}
+                          onClick={btn.toggle}
+                          className="flex-1 py-3 text-sm border flex items-center justify-center gap-2 transition-colors"
+                          style={{
+                            borderColor: btn.active ? mint : border,
+                            color: btn.active ? mint : slate,
+                          }}
+                        >
+                          <div
+                            className="w-3 h-3 rounded-full"
+                            style={{ backgroundColor: btn.active ? mint : border }}
+                          ></div>
+                          {btn.label}
+                        </button>
+                      ))}
                     </div>
                   </div>
 
                   <div className="pt-8 mt-auto">
-                    <Button 
+                    <Button
                       onClick={runWeek}
-                      className="w-full rounded-none bg-white text-black hover:bg-gray-200 tracking-widest uppercase h-14 text-lg"
+                      className="w-full rounded-none tracking-widest uppercase h-14 text-lg"
+                      style={{ backgroundColor: bone, color: ink }}
                     >
-                      Execute Week {week}
+                      Execute week {week}
                     </Button>
                   </div>
                 </div>
@@ -408,54 +495,61 @@ export default function Simulator() {
           <div className="max-w-3xl mx-auto my-auto w-full text-center space-y-8 animate-in zoom-in">
             {isWinner ? (
               <>
-                <div className="text-6xl font-bold text-[#00F5A0] mb-4">OPENED PROFITABLE.</div>
-                <div className="bg-[#171717] border border-[#262626] p-8 inline-block text-left mb-8">
-                  <div className="text-[#9ca3af] text-sm tracking-widest uppercase mb-4">Final Stats</div>
-                  <div className="font-mono text-2xl mb-2">Members: <span className="text-[#00F5A0]">{members}</span></div>
-                  <div className="font-mono text-2xl mb-2">MRR: <span className="text-[#00F5A0]">${currentMRR.toLocaleString()}</span></div>
-                  <div className="font-mono text-2xl">Cash Remaining: ${Math.floor(cash).toLocaleString()}</div>
+                <div className="text-6xl font-bold mb-4" style={{ color: mint }}>OPENED PROFITABLE.</div>
+                <div className="border p-8 inline-block text-left mb-8" style={{ backgroundColor: carbon, borderColor: border }}>
+                  <div className="text-sm tracking-widest uppercase mb-4" style={{ color: slate }}>Final stats</div>
+                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>Members: <span style={{ color: mint }}>{members}</span></div>
+                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>MRR: <span style={{ color: mint }}>${currentMRR.toLocaleString()}</span></div>
+                  <div className="font-mono text-2xl" style={{ color: bone }}>Cash remaining: ${Math.floor(cash).toLocaleString()}</div>
                 </div>
-                <p className="text-xl">You beat the odds. Want this outcome without the dice rolls? Revryze guarantees it.</p>
+                <p className="text-xl" style={{ color: bone }}>You beat the odds. Want this outcome without the dice rolls? Revryze guarantees it.</p>
               </>
             ) : isBankrupt ? (
               <>
-                <div className="text-6xl font-bold text-[#ef4444] mb-4">BANKRUPT.</div>
-                <div className="bg-[#171717] border border-[#262626] p-8 inline-block text-left mb-8">
-                  <div className="text-[#9ca3af] text-sm tracking-widest uppercase mb-4">Final Stats</div>
-                  <div className="font-mono text-2xl mb-2">Members: <span className="text-white">{members}</span></div>
-                  <div className="font-mono text-2xl mb-2">MRR: <span className="text-white">${currentMRR.toLocaleString()}</span></div>
-                  <div className="font-mono text-2xl">Cash Remaining: <span className="text-[#ef4444]">$0</span></div>
+                <div className="text-6xl font-bold mb-4" style={{ color: red }}>BANKRUPT.</div>
+                <div className="border p-8 inline-block text-left mb-8" style={{ backgroundColor: carbon, borderColor: border }}>
+                  <div className="text-sm tracking-widest uppercase mb-4" style={{ color: slate }}>Final stats</div>
+                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>Members: {members}</div>
+                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>MRR: ${currentMRR.toLocaleString()}</div>
+                  <div className="font-mono text-2xl" style={{ color: red }}>Cash remaining: $0</div>
                 </div>
-                <p className="text-xl">This is how most launches actually go. The difference is, this one was free.</p>
+                <p className="text-xl" style={{ color: bone }}>This is how most launches actually go. The difference is, this one was free.</p>
               </>
             ) : (
               <>
-                <div className="text-6xl font-bold text-[#ef4444] mb-4">OPENED EMPTY.</div>
-                <div className="bg-[#171717] border border-[#262626] p-8 inline-block text-left mb-8">
-                  <div className="text-[#9ca3af] text-sm tracking-widest uppercase mb-4">Final Stats</div>
-                  <div className="font-mono text-2xl mb-2">Members: <span className="text-white">{members}</span></div>
-                  <div className="font-mono text-2xl mb-2">MRR: <span className="text-[#ef4444]">${currentMRR.toLocaleString()}</span></div>
-                  <div className="font-mono text-2xl text-[#ef4444] mt-4 pt-4 border-t border-[#262626]">
-                    Monthly Burn: -${(selectedStudio.opex - currentMRR).toLocaleString()}
+                <div className="text-6xl font-bold mb-4" style={{ color: red }}>OPENED EMPTY.</div>
+                <div className="border p-8 inline-block text-left mb-8" style={{ backgroundColor: carbon, borderColor: border }}>
+                  <div className="text-sm tracking-widest uppercase mb-4" style={{ color: slate }}>Final stats</div>
+                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>Members: {members}</div>
+                  <div className="font-mono text-2xl mb-2" style={{ color: red }}>MRR: ${currentMRR.toLocaleString()}</div>
+                  <div className="font-mono text-2xl border-t mt-4 pt-4" style={{ color: red, borderColor: border }}>
+                    Monthly burn: -${(selectedStudio.opex - currentMRR).toLocaleString()}
                   </div>
                 </div>
-                <p className="text-xl">You survived construction, but you're paying to stay open.</p>
+                <p className="text-xl" style={{ color: bone }}>You survived construction, but you're paying to stay open.</p>
               </>
             )}
 
             <div className="flex flex-col sm:flex-row gap-4 justify-center pt-8">
-              <Button onClick={() => window.location.reload()} variant="outline" className="rounded-none border-[#262626] text-white hover:bg-[#171717] tracking-widest uppercase h-14 px-8">
-                Play Again
+              <Button
+                onClick={() => window.location.reload()}
+                variant="outline"
+                className="rounded-none tracking-widest uppercase h-14 px-8"
+                style={{ borderColor: border, color: bone }}
+              >
+                Play again
               </Button>
               <Link href="/apply">
-                <Button className="rounded-none bg-[#00F5A0] text-black hover:bg-[#00F5A0]/80 tracking-widest uppercase h-14 px-8 font-bold">
-                  Apply to Work With Us
+                <Button
+                  className="rounded-none tracking-widest uppercase h-14 px-8 font-bold"
+                  style={{ backgroundColor: mint, color: "#000" }}
+                >
+                  Apply to work with us
                 </Button>
               </Link>
             </div>
           </div>
         )}
-
       </main>
     </div>
   );

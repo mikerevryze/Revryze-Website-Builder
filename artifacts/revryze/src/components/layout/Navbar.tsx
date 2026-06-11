@@ -11,11 +11,10 @@ export function Navbar() {
   const [location] = useLocation();
 
   const links = [
-    { href: "/how-it-works", label: "How it works" },
-    { href: "/funnel", label: "Inside the funnel" },
+    { href: "/funnel", label: "The Funnel" },
+    { href: "/results", label: "Results" },
     { href: "/services", label: "Services" },
-    { href: "/simulator", label: "Simulator" },
-    { href: "/case-studies", label: "Case studies" },
+    { href: "/launch-lab", label: "Launch Lab" },
     { href: "/about", label: "About" },
   ];
 
@@ -31,14 +30,10 @@ export function Navbar() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex h-20 items-center justify-between">
           <Link href="/" className="flex items-center">
-            <img
-              src={whiteLogo}
-              alt="Revryze"
-              className="h-8 md:h-10 w-auto object-contain"
-            />
+            <img src={whiteLogo} alt="Revryze" className="h-8 md:h-10 w-auto object-contain" />
           </Link>
 
-          {/* Desktop Nav */}
+          {/* Desktop */}
           <div className="hidden md:flex items-center gap-8">
             {links.map((link) => (
               <Link
@@ -46,9 +41,7 @@ export function Navbar() {
                 href={link.href}
                 className={cn(
                   "text-sm font-medium transition-colors",
-                  location === link.href
-                    ? "text-[#2BF0A6]"
-                    : "text-[#8FA39A] hover:text-[#F4F6F4]"
+                  location === link.href ? "text-[#2BF0A6]" : "text-[#8FA39A] hover:text-[#F4F6F4]"
                 )}
               >
                 {link.label}
@@ -64,7 +57,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile toggle */}
           <button
             className="md:hidden p-2"
             style={{ color: "var(--bone)" }}
@@ -75,7 +68,7 @@ export function Navbar() {
         </div>
       </div>
 
-      {/* Mobile Nav */}
+      {/* Mobile menu */}
       {isOpen && (
         <div
           className="md:hidden border-t"

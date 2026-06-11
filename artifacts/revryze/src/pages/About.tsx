@@ -87,17 +87,16 @@ export default function About() {
               </div>
 
               <div className="relative">
-                {/* Photo placeholder */}
                 <div
-                  className="aspect-[3/4] w-full max-w-md mx-auto rounded-3xl overflow-hidden border shadow-2xl relative"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                  className="aspect-[3/4] w-full max-w-md mx-auto rounded-3xl overflow-hidden border shadow-2xl"
+                  style={{ borderColor: "var(--border-subtle)" }}
                 >
-                  {/* PHOTO: Mike Prince headshot — replace this div with <img> when uploaded */}
-                  <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="font-mono text-sm tracking-widest uppercase" style={{ color: "var(--slate)" }}>
-                      Mike Prince
-                    </div>
-                  </div>
+                  <img
+                    src="/mike-prince.jpg"
+                    alt="Mike Prince — Founder, Revryze"
+                    className="w-full h-full object-cover"
+                    style={{ objectPosition: "50% 12%" }}
+                  />
                 </div>
               </div>
             </div>

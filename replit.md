@@ -26,7 +26,7 @@ A full marketing website for Revryze (revryze.com) — a pre-sale agency that se
 
 ## Where things live
 
-- `artifacts/revryze/src/pages/` — 7 page components (Home, HowItWorks, Services, Simulator, CaseStudies, About, Apply)
+- `artifacts/revryze/src/pages/` — Home, Services, CaseStudies (serves /results), About, Apply, LaunchLab, Funnel, Simulator, HowItWorks (dead — redirects to /funnel)
 - `artifacts/revryze/src/components/layout/` — Navbar, Footer, Layout, StickyCTA
 - `artifacts/revryze/src/hooks/` — use-seo.ts (per-route titles), use-mobile.tsx
 - `artifacts/api-server/src/routes/leads.ts` — POST /api/leads (GHL webhook proxy)
@@ -36,22 +36,28 @@ A full marketing website for Revryze (revryze.com) — a pre-sale agency that se
 
 ## Architecture decisions
 
-- Hybrid light/dark design system: marketing sections use light theme; calculator, simulator, stat panels, and comparisons use dark "instrument panel" theme (`#0a0a0a` bg). Sections switch theme explicitly via `className="dark"`.
-- Brand green `#00F5A0` extracted from Revryze logo — defined as `--primary` in CSS variables. Used as the single accent color everywhere.
+- Full dark design system everywhere: ink #060807, carbon #101513, mint #2BF0A6, bone #F4F6F4, slate #8FA39A, border-subtle #1c2821, signal-amber #F0B429, failure-red #ef4444. Space Grotesk display font. Tabular numerals for all stat figures.
 - Lead capture never requires a database — `POST /api/leads` validates with Zod, then proxies to `GHL_WEBHOOK_URL` server-side (webhook URL never exposed to client). Falls back to logging if env not set.
-- Simulator is lazy-loaded (`React.lazy + Suspense`) to keep marketing pages fast.
+- Funnel and Simulator are lazy-loaded (`React.lazy + Suspense`). LaunchLab is also lazy-loaded.
 - Logo carousel uses pure CSS `@keyframes marquee` animation instead of embla-carousel to avoid React duplicate hook issues.
 - No prices anywhere on the site. No "coaching" or "consulting" language. Only Mike Prince as team member.
+- CTA spine: Home → The Funnel → Results → Services → Apply. StickyCTA = Apply only. Every page close points to Apply or the next spine destination.
+- Competitor label is always "Marketing/Ad Firm" — never "Generic Agency".
+- 394 data point: always framed as "one 13-week window of one client account, four simultaneous prelaunches." Always accompanied by "This is one slice of one engagement, not a career total."
 
-## Product
+## Nav & Routes
 
-- **/** — Home: hero, logo carousel, problem section (dark), how-it-works teaser, services teaser, case study strip, mini calculator hook (dark), final CTA
-- **/how-it-works** — Full break-even calculator (dark), comparison table, 120-day timeline, guarantee explanation
-- **/services** — Interactive tier selector (Prelaunch OS / Conversion Engineering / Revryze Full Deploy), tier quiz
-- **/simulator** — Oregon Trail-style franchise launch simulator (full dark, email gate, localStorage persistence)
-- **/case-studies** — Drybar, Beem Light Sauna, Swet Studio case studies (ungated)
-- **/about** — Mike Prince founder page
+- Nav: The Funnel · Results · Services · Launch Lab · About · [Apply]
+- **/** — Home: hero ("See the funnel" primary + "Apply"), logo carousel, problem, funnel teaser, services teaser, results strip, launch lab hook, final CTA
+- **/funnel** — Full funnel page: 5 machine sections + campaign timeline + comparison table + closer
+- **/results** — Drybar, Beem Light Sauna, Swet Studio case studies (ungated)
+- **/services** — Tier selector (Prelaunch OS / Conversion Engineering / Revryze Full Deploy) + guarantee explainer + tier quiz
+- **/launch-lab** — Two-tab: "Launch math" (break-even calculator) + "Survival simulator" (game)
+- **/about** — Mike Prince founder page with headshot (`/mike-prince.jpg`)
 - **/apply** — 6-step intake form → POST /api/leads → thank-you + GHL calendar embed
+- **/simulator** — Oregon Trail-style franchise launch simulator (full dark, email gate, localStorage persistence) — still accessible directly
+- **/how-it-works** → redirect to /funnel
+- **/case-studies** → redirect to /results
 
 ## User preferences
 
@@ -63,10 +69,10 @@ _Populate as you build — explicit user instructions worth remembering across s
 - Do not use embla-carousel-react in the revryze artifact — causes React duplicate instance hook errors. Use CSS marquee animation instead.
 - HTML comments (`<!-- -->`) are invalid in JSX — always use `{/* */}` instead
 - The `@assets` alias in Vite config points to `attached_assets/` at the monorepo root
-- Logo carousel uses plain-text brand names as placeholders (no logo files provided). To add real logos: upload each brand's PNG to `artifacts/revryze/public/logos/<brand>.png` and update the logos array in `Home.tsx` to use `<img>` tags with consistent height (~32–40px).
-- The real call recording is at `artifacts/revryze/public/real-call.wav` (21MB). The audio player in `/funnel` Section 6 references `/real-call.wav` and `/real-call.mp3` (drop an MP3 in public/ for mobile Safari). Missing-file state is handled gracefully.
+- Headshot is at `artifacts/revryze/public/mike-prince.jpg` — used in About (3:4 portrait card, objectPosition 50% 12%) and Funnel (circular 48px, objectPosition 50% 10%)
+- Logo carousel order: Strong Pilates, Drybar, HOTWORX, Beem Light Sauna, The Tox, Swet Studio, Health Hax, Delta Crown, Voda, Phenomenal (text placeholders — no logo files uploaded)
+- The real call recording is at `artifacts/revryze/public/real-call.wav` (21MB). The audio player in `/funnel` references `/real-call.wav` and `/real-call.mp3` (drop an MP3 in public/ for mobile Safari). Missing-file state is handled gracefully.
 - All sample-data references on `/funnel` are labeled "sample slice from live prelaunches" per data accuracy rules.
-- Logo carousel uses plain-text brand names as placeholders. To add real logos: upload each brand's PNG to artifacts/revryze/public/logos/<brand>.png and update the logos array in Home.tsx to use <img> tags.
 
 ## Pointers
 

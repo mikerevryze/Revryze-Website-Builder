@@ -1,12 +1,11 @@
-import React, { lazy, Suspense } from "react";
-import { Switch, Route, Router as WouterRouter } from "wouter";
+import React, { lazy, Suspense, useEffect } from "react";
+import { Switch, Route, Router as WouterRouter, useLocation } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimatePresence } from "framer-motion";
 
 import Home from "@/pages/Home";
-import HowItWorks from "@/pages/HowItWorks";
 import Services from "@/pages/Services";
 import CaseStudies from "@/pages/CaseStudies";
 import About from "@/pages/About";
@@ -15,29 +14,50 @@ import NotFound from "@/pages/not-found";
 
 const Simulator = lazy(() => import("@/pages/Simulator"));
 const Funnel = lazy(() => import("@/pages/Funnel"));
+const LaunchLab = lazy(() => import("@/pages/LaunchLab"));
 
 const queryClient = new QueryClient();
+
+const suspenseFallback = (
+  <div
+    className="min-h-screen flex items-center justify-center font-mono text-sm"
+    style={{ backgroundColor: "#060807", color: "#8FA39A" }}
+  >
+    Loading…
+  </div>
+);
+
+function Redirect({ to }: { to: string }) {
+  const [, navigate] = useLocation();
+  useEffect(() => {
+    navigate(to, { replace: true });
+  }, []);
+  return null;
+}
 
 function Router() {
   return (
     <AnimatePresence mode="wait">
       <Switch>
         <Route path="/" component={Home} />
-        <Route path="/how-it-works" component={HowItWorks} />
+        {/* Spine pages */}
+        <Route path="/funnel">
+          <Suspense fallback={suspenseFallback}><Funnel /></Suspense>
+        </Route>
+        <Route path="/results" component={CaseStudies} />
         <Route path="/services" component={Services} />
-        <Route path="/case-studies" component={CaseStudies} />
+        <Route path="/launch-lab">
+          <Suspense fallback={suspenseFallback}><LaunchLab /></Suspense>
+        </Route>
         <Route path="/about" component={About} />
         <Route path="/apply" component={Apply} />
-        <Route path="/funnel">
-          <Suspense fallback={<div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center text-white font-mono">Loading...</div>}>
-            <Funnel />
-          </Suspense>
-        </Route>
+        {/* Simulator still accessible directly */}
         <Route path="/simulator">
-          <Suspense fallback={<div className="min-h-screen bg-[#0a0a0a] flex items-center justify-center text-white font-mono">Loading simulator...</div>}>
-            <Simulator />
-          </Suspense>
+          <Suspense fallback={suspenseFallback}><Simulator /></Suspense>
         </Route>
+        {/* 301-style redirects */}
+        <Route path="/how-it-works"><Redirect to="/funnel" /></Route>
+        <Route path="/case-studies"><Redirect to="/results" /></Route>
         <Route component={NotFound} />
       </Switch>
     </AnimatePresence>

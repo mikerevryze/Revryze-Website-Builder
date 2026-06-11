@@ -222,6 +222,75 @@ export default function Services() {
           </div>
         </Section>
 
+        {/* What guaranteed means — Full Deploy only */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+            <div className="flex items-start gap-4 mb-8">
+              <div
+                className="flex-shrink-0 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase"
+                style={{ backgroundColor: "rgba(43,240,166,0.12)", color: "var(--mint)" }}
+              >
+                Full Deploy only
+              </div>
+            </div>
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-6"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              What "guaranteed" actually means.
+            </h2>
+            <div
+              className="rounded-3xl p-8 md:p-12 border"
+              style={{ backgroundColor: "var(--carbon)", borderColor: "var(--mint)" }}
+            >
+              <p className="text-xl leading-relaxed mb-8" style={{ color: "var(--slate)" }}>
+                Before we engage, we agree on a founding-member target based on your break-even numbers and local
+                market viability. That number is written into our agreement.
+              </p>
+              <div className="grid md:grid-cols-3 gap-6 mb-8">
+                {[
+                  {
+                    n: "1",
+                    title: "We set the number",
+                    body: "Target is based on your actual fixed costs and our market read — not a round number.",
+                  },
+                  {
+                    n: "2",
+                    title: "We hit it or keep going",
+                    body: "If we don't reach the agreed count by opening day, we continue working at no additional cost until we do.",
+                  },
+                  {
+                    n: "3",
+                    title: "Flat fee. No retainers.",
+                    body: "No percentage of revenue. No upsells mid-campaign. One agreed price, one guaranteed outcome.",
+                  },
+                ].map((item) => (
+                  <div key={item.n} className="relative">
+                    <div
+                      className="text-5xl font-extrabold absolute top-0 right-0 select-none leading-none"
+                      style={{ color: "var(--border-subtle)", fontFamily: "var(--app-font-display)" }}
+                    >
+                      {item.n}
+                    </div>
+                    <h3 className="text-lg font-bold mb-2 pr-8" style={{ color: "var(--bone)" }}>
+                      {item.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+              <div
+                className="rounded-xl p-4 text-sm font-mono"
+                style={{ backgroundColor: "var(--ink)", color: "var(--slate)" }}
+              >
+                We only win when you open full. That's the only alignment that works.
+              </div>
+            </div>
+          </div>
+        </Section>
+
         {/* Tier quiz */}
         <Section className="py-24 text-center border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 max-w-2xl">

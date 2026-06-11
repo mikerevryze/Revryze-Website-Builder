@@ -8,8 +8,8 @@ import { useCountUp } from "@/hooks/use-count-up";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
 const logos = [
-  "The Tox", "HOTWORX", "Strong Pilates", "Health Hax", "Delta Crown",
-  "Drybar", "Beem Light Sauna", "Swet Studio", "Voda", "Phenomenal",
+  "Strong Pilates", "Drybar", "HOTWORX", "Beem Light Sauna", "The Tox",
+  "Swet Studio", "Health Hax", "Delta Crown", "Voda", "Phenomenal",
 ];
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
@@ -100,16 +100,16 @@ export default function Home() {
                   transition={{ delay: 0.2 }}
                   className="flex flex-col sm:flex-row gap-4"
                 >
-                  <Link href="/apply">
+                  <Link href="/funnel">
                     <Button
                       size="lg"
                       className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
                       style={{ backgroundColor: "var(--mint)", color: "#000" }}
                     >
-                      Apply to work with us
+                      See the funnel
                     </Button>
                   </Link>
-                  <Link href="/simulator">
+                  <Link href="/apply">
                     <Button
                       variant="outline"
                       size="lg"
@@ -120,7 +120,7 @@ export default function Home() {
                         backgroundColor: "transparent",
                       }}
                     >
-                      Play the simulator
+                      Apply
                     </Button>
                   </Link>
                 </motion.div>
@@ -323,20 +323,13 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="text-center flex flex-col gap-3 items-center">
-              <Link
-                href="/how-it-works"
-                className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
-                style={{ color: "var(--bone)" }}
-              >
-                See the Revryze prelaunch timeline →
-              </Link>
+            <div className="text-center">
               <Link
                 href="/funnel"
-                className="font-bold text-sm inline-flex items-center gap-2 transition-colors mt-1"
+                className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
                 style={{ color: "var(--mint)" }}
               >
-                See exactly how we do it — Inside the funnel
+                See inside the funnel →
               </Link>
             </div>
           </div>
@@ -455,11 +448,11 @@ export default function Home() {
             </div>
             <div className="text-center">
               <Link
-                href="/case-studies"
+                href="/results"
                 className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
                 style={{ color: "var(--mint)" }}
               >
-                Read the case studies →
+                See all results →
               </Link>
             </div>
           </div>
@@ -472,21 +465,21 @@ export default function Home() {
               className="text-4xl md:text-5xl font-bold mb-8"
               style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
             >
-              What does opening empty cost you?
+              Stress-test your numbers before you sign.
             </h2>
             <div
               className="rounded-3xl p-8 md:p-12 border mb-8 inline-block w-full max-w-2xl transition-all duration-200 hover:-translate-y-1"
               style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)" }}
             >
               <p className="text-xl mb-8" style={{ color: "var(--slate)" }}>
-                Stop guessing. Calculate your exact break-even number and monthly burn rate.
+                Calculate your exact break-even, per-location impact, and network annual burn — then survive the launch simulator.
               </p>
-              <Link href="/how-it-works">
+              <Link href="/launch-lab">
                 <Button
                   className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
                   style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
-                  Run your numbers
+                  Open the Launch Lab
                 </Button>
               </Link>
             </div>

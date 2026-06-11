@@ -99,7 +99,7 @@ const caseStudies = [
 
 export default function CaseStudies() {
   useSEO(
-    "Case studies | Revryze",
+    "Results | Revryze",
     "See how Revryze guarantees membership counts for franchise brands like Drybar and Beem Light Sauna."
   );
 

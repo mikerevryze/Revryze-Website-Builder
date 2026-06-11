@@ -1,0 +1,57 @@
+# REVRYZE.COM — REVISION PROMPT (ROUND 5): RESTRUCTURE THE SITE + TEAMMATE FIXES
+
+Continue on the existing build. The design system from the previous round (ink #060807 / carbon #101513 / mint #2BF0A6 / bone #F4F6F4 / slate #8FA39A, Space Grotesk display + Inter body, tabular numerals) is law on every pixel of this round. Nothing new may be introduced that doesn't use it. Three workstreams.
+
+---
+
+## WORKSTREAM 1 — RESTRUCTURE THE SITE (KILL /how-it-works, CREATE /launch-lab)
+
+The site has too many overlapping pages. New structure, exactly five nav links plus the Apply button:
+
+**Nav: The Funnel · Results · Services · Launch Lab · About — [Apply]** (logo links to Home).
+
+1. **DELETE the /how-it-works route and nav link.** Redistribute its content:
+   - The break-even calculator moves to the new /launch-lab page (see #3).
+   - The campaign timeline (3-week onboarding runway → 16-week campaign, lead gen live week 1 day 1 → 30-day post-open) and the DIY vs. firm vs. Revryze comparison move to the BOTTOM of /funnel, after the handoff/guarantee section and before the closer — they're the natural ending of the machine story. Rebuild both in the funnel page's exact visual language so they read as native sections on The Rail.
+   - The "what guaranteed means" explainer moves to /services, placed directly under the Revryze Full Deploy tier.
+   - Set up a 301-style redirect from /how-it-works to /funnel.
+2. **RENAME /case-studies to /results** (redirect the old path). Nav label "Results."
+3. **CREATE /launch-lab** — one page, two interactive tools, framed as "stress-test your launch before you sign anything":
+   - **Launch math (the calculator):** moved here and COMPLETELY restyled. The current calculator looks like it belongs to a different website — that is unacceptable. Rebuild it natively in the design system: ink background, carbon input/output cards with the standard 1px border and rounded-2xl, slider tracks in slate with mint thumbs and mint filled track, ALL numbers in tabular numerals at display sizes (Space Grotesk for the big outputs), burn states in red #ef4444, surplus states in mint, the Recharts comparison styled exactly like the /funnel data charts (mint single accent, slate axes, carbon surface, takeaway line). Same spacing scale, same label treatment (small caps, generous tracking, slate) as every other section. If a component on this page would look out of place screenshotted into /funnel, it is wrong.
+   - **The simulator:** lives below the calculator (or as a second tab — pick whichever is cleaner), tokens already aligned from the previous round; verify zero leftovers of any old green/cyan.
+   - Both tools keep their email capture (sources "calculator" and "simulator").
+4. **CTA SYSTEM (one rule, site-wide):** the primary CTA is always Apply. Each page's closing CTA points to the next stop on the journey spine: Home → The Funnel → Results → Services → Apply. Launch Lab and About close with Apply directly. The sticky bottom bar is Apply only. Remove every other competing button. Audit every page and delete stray CTAs that violate this.
+5. **Home update:** hero section CTAs become "See the funnel" (primary path) and "Apply" — and the body sections teaser the spine in order (funnel teaser → results strip → tiers teaser → launch lab hook). Remove anything pointing at the dead /how-it-works route.
+
+## WORKSTREAM 2 — TEAMMATE FEEDBACK FIXES (ALL SIX, EXACT)
+
+1. **Calculator logic + clipping:** the "planned openings next 12 months" input must visibly interact with monthly burn — the 12-month impact card shows (monthly net × 12 × openings) AND a per-opening subtotal line so the relationship is obvious. Separately, numbers are getting cut off in result cards: audit every numeric display at 375px, 768px, and 1440px — no clipped, truncated, or overflowing numbers anywhere. Large values must scale down or wrap the card, never clip.
+2. **Rename "Generic Agency" to "Marketing/Ad Firm"** in the three-way comparison (and anywhere else "agency" is used as the competitor label). The contrast must be instantly obvious to a non-marketer: a marketing/ad firm runs your ads; Revryze runs your ads AND closes your members.
+3. **Formatting pass:** there are sections with broken/sloppy formatting (misaligned grids, inconsistent padding, orphaned elements). Do a full-site layout audit against the spacing scale: consistent section padding, consistent card gaps, aligned columns, no orphan widows in headlines at common breakpoints.
+4. **The 394 framing (critical):** the data section currently reads like Revryze has sold ~400 memberships total. It must NEVER read that way. Required fix: the section sub-headline leads with the sample framing — e.g. "Zoom into one 13-week window of one client account: four simultaneous prelaunches, 394 founding members closed." Add one explicit line: "This is one slice of one engagement, not a career total." Per-opening numbers (250–300) and multi-market simultaneity carry the scale; cumulative totals are never stated.
+5. **Logo order:** the partner logo strip leads with the recognizable brands: Strong Pilates first, Drybar second, then the rest (HOTWORX, Beem Light Sauna, The Tox, Swet Studio, Health Hax, Delta Crown, Voda, Phenomenal). Real uploaded logo files only — the never-generate rule stands.
+6. **Photo slot:** the spot flagged for a photo (About/founder context) gets the real headshot per Workstream 3. Any other marked photo placeholder stays a clean carbon placeholder block — no stock photos.
+
+Then: **interactive element QA for lead capture.** Click-test every interactive element — calculator email capture, simulator email gate, fit quiz, Be-the-Lead controls, audio player, apply form (all 6 steps, validation, submit), booking calendar embed. Each must work end-to-end and every capture must actually POST to /api/leads with the correct source. Fix anything dead.
+
+## WORKSTREAM 3 — FOUNDER HEADSHOT
+
+A real photo of Mike Prince is being uploaded to the project (look for it in attached assets / `artifacts/revryze/public/`).
+- Process it for the site: crop to a clean centered composition (head and shoulders, eyes in the upper third), export a square version and a 4:5 portrait version, compressed for web (WebP preferred, JPEG fallback).
+- Use it on /about as the founder image inside a carbon-framed card consistent with the design system; subtle treatment only (slight rounding, 1px border) — do NOT apply filters, recoloring, or AI modification to the photo itself.
+- Add a smaller circular crop version next to the founder quote on /funnel ("Nothing matters more to cash flow than the opening.") for attribution.
+
+---
+
+## ACCEPTANCE
+
+- Nav is exactly: The Funnel, Results, Services, Launch Lab, About, [Apply]. /how-it-works and /case-studies redirect.
+- The calculator is indistinguishable in style from the /funnel page — same tokens, type, chart styling, spacing. Screenshot test: any card from Launch Lab placed next to a /funnel card looks like the same product.
+- Calculator: openings ↔ burn relationship is visible; zero clipped numbers at 375/768/1440.
+- "Marketing/Ad Firm" replaces "Generic Agency" everywhere.
+- The 394 can not be misread as a company total by a first-time reader.
+- Logos: Strong Pilates then Drybar lead; all real files.
+- Headshot live on /about and /funnel quote, properly cropped, no filters.
+- Every lead-capture element verified working into /api/leads.
+- One CTA system: Apply primary everywhere, closing CTAs follow the spine.
+- `pnpm run typecheck` and `pnpm run build` pass.

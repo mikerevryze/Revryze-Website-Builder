@@ -764,6 +764,21 @@ export default function Funnel() {
                     </p>
                   </div>
                 </div>
+
+                <div className="mt-10 flex items-start gap-4 pt-8" style={{ borderTop: `1px solid ${BORDER}` }}>
+                  <img
+                    src="/mike-prince.jpg"
+                    alt="Mike Prince"
+                    className="w-12 h-12 rounded-full object-cover flex-shrink-0"
+                    style={{ border: `1.5px solid ${BORDER}`, objectPosition: "50% 10%" }}
+                  />
+                  <blockquote className="text-lg italic leading-relaxed" style={{ color: BONE }}>
+                    "Nothing matters more to cash flow than the opening."
+                    <span className="block text-sm not-italic mt-2 font-semibold" style={{ color: SLATE }}>
+                      — Mike Prince, Founder of Revryze
+                    </span>
+                  </blockquote>
+                </div>
               </div>
             </div>
           </section>
@@ -824,10 +839,13 @@ export default function Funnel() {
                   The data.
                 </h2>
                 <p className="text-lg mb-4 max-w-2xl" style={{ color: SLATE }}>
-                  13-week slice from a single client account — 4 simultaneous prelaunches, 394 closed-won.
+                  Zoom into one 13-week window of one client account: four simultaneous prelaunches, 394 founding members closed.
+                </p>
+                <p className="font-semibold mb-2" style={{ color: BONE }}>
+                  This is one slice of one engagement, not a career total.
                 </p>
                 <p className="text-xs font-mono mb-12" style={{ color: SLATE }}>
-                  Sample data from live prelaunches.
+                  Per-opening average: 250–300 members. Multi-market simultaneity compounds results. Sample slice from live prelaunches.
                 </p>
 
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16">
@@ -953,6 +971,199 @@ export default function Funnel() {
                   <p style={{ color: SLATE }}>
                     Flat fee. No retainer. No percentage of ad spend. We win when you open full.
                   </p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ── S6a: CAMPAIGN TIMELINE ── */}
+          <section className="py-24 border-b" style={{ borderColor: BORDER }}>
+            <div className="container mx-auto px-4 md:px-6">
+              <div className="max-w-5xl mx-auto">
+                <div
+                  className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-8"
+                  style={{ backgroundColor: `${AMBER}14`, color: AMBER, border: `1px solid ${AMBER}30` }}
+                >
+                  Campaign timeline
+                </div>
+                <h2
+                  className="text-4xl md:text-5xl font-bold mb-4"
+                  style={{ fontFamily: "var(--app-font-display)", color: BONE }}
+                >
+                  What the 16 weeks look like.
+                </h2>
+                <p className="text-lg mb-16 max-w-2xl" style={{ color: SLATE }}>
+                  The campaign is staged, not random. Every phase is sequenced to maximize close rate before doors open.
+                </p>
+
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  {[
+                    {
+                      weeks: "Wk 1–3",
+                      label: "Onboarding",
+                      color: SLATE,
+                      items: [
+                        "CRM built out",
+                        "Offer architecture finalized",
+                        "Creative intake",
+                        "Phone system provisioned",
+                      ],
+                      note: "Campaign day zero hasn't started.",
+                    },
+                    {
+                      weeks: "Wk 4–15",
+                      label: "Demand generation",
+                      color: MINT,
+                      items: [
+                        "Meta ads live",
+                        "CDL outbound active",
+                        "Leads flowing from day 1",
+                        "AI-assisted SMS follow-up",
+                      ],
+                      note: "12 campaign weeks of full pipeline.",
+                    },
+                    {
+                      weeks: "Wk 16–19",
+                      label: "Founding-member push",
+                      color: AMBER,
+                      items: [
+                        "Final tier: scarcity real",
+                        "Urgency-based close cadence",
+                        "Reactivation of warm leads",
+                        "Last-call calling blitz",
+                      ],
+                      note: "The last 4 weeks drive 30%+ of closes.",
+                    },
+                    {
+                      weeks: "Day 0 → +30",
+                      label: "Handoff & post-open",
+                      color: BONE,
+                      items: [
+                        "Full CRM handoff",
+                        "At-risk member check-ins",
+                        "No-show reactivation",
+                        "Guarantee backstop active",
+                      ],
+                      note: "We stay active 30 days past opening.",
+                    },
+                  ].map((phase, i) => (
+                    <div
+                      key={i}
+                      className="rounded-2xl p-6 border flex flex-col"
+                      style={{ backgroundColor: CARBON, borderColor: BORDER }}
+                    >
+                      <div
+                        className="text-xs font-bold tracking-widest uppercase mb-1"
+                        style={{ color: phase.color }}
+                      >
+                        {phase.weeks}
+                      </div>
+                      <h3
+                        className="text-lg font-bold mb-4"
+                        style={{ fontFamily: "var(--app-font-display)", color: BONE }}
+                      >
+                        {phase.label}
+                      </h3>
+                      <ul className="space-y-2 flex-1 mb-4">
+                        {phase.items.map((item) => (
+                          <li key={item} className="flex items-start gap-2 text-sm">
+                            <div
+                              className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
+                              style={{ backgroundColor: phase.color }}
+                            />
+                            <span style={{ color: SLATE }}>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                      <div
+                        className="text-xs font-mono pt-4"
+                        style={{ borderTop: `1px solid ${BORDER}`, color: SLATE }}
+                      >
+                        {phase.note}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* ── S6b: THREE-WAY COMPARISON ── */}
+          <section className="py-24 border-b" style={{ backgroundColor: CARBON, borderColor: BORDER }}>
+            <div className="container mx-auto px-4 md:px-6">
+              <div className="max-w-5xl mx-auto">
+                <h2
+                  className="text-4xl md:text-5xl font-bold mb-4"
+                  style={{ fontFamily: "var(--app-font-display)", color: BONE }}
+                >
+                  A marketing firm stops at ads.
+                </h2>
+                <p className="text-lg mb-16 max-w-2xl" style={{ color: SLATE }}>
+                  Most agencies drive leads. Leads don't pay your fixed costs — closed members do.
+                  The gap between lead and member is where most prelaunches die.
+                </p>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-sm border-collapse min-w-[600px]">
+                    <thead>
+                      <tr>
+                        <th className="text-left py-3 pr-6 text-xs font-bold tracking-widest uppercase" style={{ color: SLATE }}>
+                          What they do
+                        </th>
+                        {[
+                          { label: "DIY", color: SLATE },
+                          { label: "Marketing/Ad Firm", color: SLATE },
+                          { label: "Revryze Full Deploy", color: MINT },
+                        ].map((col) => (
+                          <th
+                            key={col.label}
+                            className="text-center py-3 px-4 text-xs font-bold tracking-widest uppercase"
+                            style={{ color: col.color }}
+                          >
+                            {col.label}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        { row: "Runs ads", vals: ["You", "Them", "Revryze"] },
+                        { row: "Makes phone calls", vals: ["You", "You", "Revryze"] },
+                        { row: "Writes the offer", vals: ["You", "You", "Revryze"] },
+                        { row: "Avg close rate", vals: ["~4%", "~5%", "~20%"] },
+                        { row: "Guarantee", vals: ["None", "None", "Yes — in writing"] },
+                        { row: "Post-open support", vals: ["None", "None", "30 days active"] },
+                      ].map((r, rIndex) => (
+                        <tr key={rIndex} style={{ borderTop: `1px solid ${BORDER}` }}>
+                          <td className="py-4 pr-6 font-medium" style={{ color: BONE }}>
+                            {r.row}
+                          </td>
+                          {r.vals.map((val, ci) => (
+                            <td
+                              key={ci}
+                              className="py-4 px-4 text-center"
+                              style={{
+                                color: ci === 2 ? MINT : SLATE,
+                                fontWeight: ci === 2 ? 700 : 400,
+                                backgroundColor: ci === 2 ? `${MINT}08` : undefined,
+                              }}
+                            >
+                              {val}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                <div
+                  className="mt-12 rounded-2xl p-6 border text-sm"
+                  style={{ backgroundColor: INK, borderColor: `${MINT}40`, color: SLATE }}
+                >
+                  <span style={{ color: MINT, fontWeight: 700 }}>The gap: </span>
+                  A marketing firm hands you a lead list. Revryze hands you 250–300 closed-won members and
+                  a CRM with the full conversation history. One of those opens a profitable location.
                 </div>
               </div>
             </div>

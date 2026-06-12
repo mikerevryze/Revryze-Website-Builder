@@ -1,5 +1,6 @@
 import { Link } from "wouter";
-import { Button } from "@/components/ui/button";
+import logoFull from "@assets/Revryze-01_(2)_1781188314917.png";
+
 
 export function Footer() {
   return (
@@ -10,9 +11,9 @@ export function Footer() {
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2">
-            <h3 className="text-xl font-bold mb-4" style={{ color: "var(--mint)", fontFamily: "var(--app-font-display)" }}>
-              Revryze
-            </h3>
+            <Link href="/" className="inline-block mb-4">
+              <img src={logoFull} alt="Revryze" className="h-7 w-auto" />
+            </Link>
             <p className="mb-6 max-w-sm text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
               We sell founding memberships during your construction window. Your location opens at break-even, not burning cash.
             </p>

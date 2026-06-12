@@ -1,6 +1,5 @@
 import { StatChip } from "../StatChip";
 import { headline } from "@/data/stats";
-const logoFull = "/revryze-wordmark.png";
 
 export default function Hero() {
   const scrollTo = (id: string) => {
@@ -9,10 +8,6 @@ export default function Hero() {
 
   return (
     <section id="hero" className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-12 py-24">
-      <nav className="absolute top-0 left-0 right-0 p-6 md:p-12 flex justify-between items-center z-40">
-        <img src={logoFull} alt="Revryze" className="h-8 md:h-10 w-auto" />
-      </nav>
-
       <div className="max-w-5xl space-y-8 mt-16 md:mt-0">
         <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight text-foreground">
           Your studio opens in 16 weeks.<br />

@@ -1,0 +1,2469 @@
+# REVRYZE.COM — REVISION PROMPT (ROUND 6, SOURCE EMBEDDED): REBUILD /funnel FROM THE EXACT CODE BELOW
+
+The /funnel page must be an exact replica of the reference funnel demo. The complete reference source code is embedded in this prompt. Assume nothing from any previous round-6 instructions was done.
+
+## RULES
+
+1. CREATE EVERY FILE BELOW VERBATIM. Do not redesign, restyle, simplify, refactor, or "improve" anything. The only permitted changes are the mechanical adaptations listed in the ADAPTATIONS section.
+2. DELETE the current /funnel page implementation entirely first.
+3. Place the components under `src/components/funnel/` (sections in `src/components/funnel/sections/`), the data file at `src/data/stats.ts`, and merge the CSS as instructed.
+4. The /funnel route renders, in this exact order inside `<main className="md:pl-28 lg:pl-32">` preceded by `<TheRail />`:
+   Hero → TheMachine → FunnelSection → Timeline → BeTheLead → DataSection → NurtureAnatomy → Handoff → FinalCTA
+   The site's global nav and sticky Apply bar wrap the route; everything inside is the reference code.
+
+## ADAPTATIONS (the ONLY changes allowed)
+
+- Import paths: adjust relative paths to match the new folder locations. `@/components/ui/tooltip` stays as-is (shadcn tooltip exists in this project).
+- Logo assets: `Hero.tsx` and `FinalCTA.tsx` import `logoFull` (full wordmark, white+mint) and `logoIcon` (R icon mark) from `@assets/...`. Re-point these two imports to this project's existing equivalent Revryze logo files. Do not change how or where the components render them.
+- `FinalCTA.tsx`: wire its CTA button to navigate to `/apply`. Keep its styling and copy.
+- Audio: `DataSection.tsx` references `/real-call.wav` and `/real-call.mp3`. `real-call.wav` is ALREADY UPLOADED to this project — find it (check `public/`, attached assets, or the project root) and ensure it lives at `public/real-call.wav` so the player resolves it. Keep both `<source>` tags exactly as written; optionally transcode an mp3 alongside it.
+- CSS: merge the `index.css` blocks below into this project's global stylesheet. The `:root`/`.dark` token VALUES below win over any conflicting existing values (this is a dark-only design; both blocks carry the same values by design). Keep the Google Fonts import for Space Grotesk + Inter, the `@layer base` heading rule (`font-family: var(--font-display); letter-spacing: -0.02em;`), and the custom vars (`--mint, --ink, --carbon, --bone, --slate, --amber, --font-display`). Tailwind v4 `@theme` syntax matches this project — copy, don't translate.
+
+## ACCEPTANCE
+
+- /funnel matches the reference behavior and look exactly: band funnel with left labels and leader lines, scroll-tracked Rail, full Be-the-Lead phone state machine, the DataSection audio player as written.
+- Diff between the files you created and the code below shows only the adaptations listed above.
+- `pnpm run typecheck` and `pnpm run build` pass.
+
+---
+
+# THE SOURCE FILES
+
+
+## FILE: src/data/stats.ts
+```tsx
+// SAMPLE SLICE from one client account (13 weeks, 4 simultaneous prelaunches).
+// Never present these counts as Revryze cumulative totals anywhere in the UI.
+export const headline = {
+  totalWins: 364,
+  rawWins: 394,
+  meanCycleDays: 7.7,
+  medianCycleDays: 3.5,
+  sameDayPct: 15,
+  within24hPct: 32,
+  within3dPct: 50,
+  within7dPct: 72,
+  over30dPct: 5,
+  longestResurrectedLeadDays: 83,
+  roiRange: "7-10x",
+  bookedCallCloseRate: 80,
+  cdlCloseMultiplier: 3.5,
+  paidCplRange: "$16-20",
+  under150MemberChurnRisk: 80,
+  standardEngagementWeeks: 16,
+  avgactualWeeks: 18.5,
+  postOpenTailDays: 30,
+};
+
+export const cycleBuckets = [
+  { label: "Same day", count: 53, pct: 14.6 },
+  { label: "1 day", count: 63, pct: 17.3 },
+  { label: "2-3 days", count: 66, pct: 18.1 },
+  { label: "4-7 days", count: 79, pct: 21.7 },
+  { label: "8-14 days", count: 51, pct: 14.0 },
+  { label: "15-30 days", count: 34, pct: 9.3 },
+  { label: "31-60 days", count: 12, pct: 3.3 },
+  { label: "61+ days", count: 6, pct: 1.6 },
+];
+
+// campaign week index (1 = first week with wins), wins that week, mean & max lead age at purchase
+export const weeklyData = [
+  { week: 1,  wins: 13, meanAgeDays: 0.5,  maxAgeDays: 2 },
+  { week: 2,  wins: 21, meanAgeDays: 3.0,  maxAgeDays: 9 },
+  { week: 3,  wins: 24, meanAgeDays: 3.8,  maxAgeDays: 14 },
+  { week: 4,  wins: 18, meanAgeDays: 6.7,  maxAgeDays: 21 },
+  { week: 5,  wins: 15, meanAgeDays: 8.6,  maxAgeDays: 21 },
+  { week: 6,  wins: 12, meanAgeDays: 6.5,  maxAgeDays: 21 },
+  { week: 7,  wins: 37, meanAgeDays: 7.9,  maxAgeDays: 34 },
+  { week: 8,  wins: 30, meanAgeDays: 2.9,  maxAgeDays: 9 },
+  { week: 9,  wins: 46, meanAgeDays: 4.4,  maxAgeDays: 13 },
+  { week: 10, wins: 39, meanAgeDays: 10.7, maxAgeDays: 52 },
+  { week: 11, wins: 24, meanAgeDays: 8.3,  maxAgeDays: 69 },
+  { week: 12, wins: 58, meanAgeDays: 10.3, maxAgeDays: 64 },
+  { week: 13, wins: 27, meanAgeDays: 19.7, maxAgeDays: 83 },
+];
+
+// Market names anonymized. No geographic identifiers anywhere.
+export const markets = [
+  { name: "Market A", wins: 219, medianDays: 3, meanDays: 7.4 },
+  { name: "Market B", wins: 132, medianDays: 4, meanDays: 8.8 },
+  { name: "Market C", wins: 29,  medianDays: 2, meanDays: 5.8 },
+  { name: "Market D", wins: 14,  medianDays: 2, meanDays: 6.1 },
+];
+
+export const monthlyLeadAge = [
+  { month: "Month 1", meanAgeDays: 0.5 },
+  { month: "Month 2", meanAgeDays: 5.0 },
+  { month: "Month 3", meanAgeDays: 5.6 },
+  { month: "Month 4", meanAgeDays: 12.9 },
+];
+
+```
+
+## FILE: src/components/funnel/TheRail.tsx
+```tsx
+import { motion, useScroll, useTransform, useReducedMotion } from "framer-motion";
+
+export default function TheRail() {
+  const { scrollYProgress } = useScroll();
+  const reducedMotion = useReducedMotion();
+  const y = useTransform(scrollYProgress, [0, 1], ["0vh", "100vh"]);
+
+  return (
+    <div className="fixed left-6 md:left-20 top-0 bottom-0 w-[2px] bg-primary/20 z-50 pointer-events-none">
+      {!reducedMotion && (
+        <motion.div
+          className="absolute left-1/2 -translate-x-1/2 w-[4px] h-32 bg-primary rounded-full shadow-[0_0_15px_rgba(43,240,166,0.6)]"
+          style={{ top: y, y: "-50%" }}
+        />
+      )}
+    </div>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/StatChip.tsx
+```tsx
+import { useEffect, useState, useRef } from "react";
+
+export function StatChip({ value, suffix = "", prefix = "", decimals = 0 }: { value: number, suffix?: string, prefix?: string, decimals?: number }) {
+  const [current, setCurrent] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        let start = 0;
+        const duration = 1500;
+        const interval = 16;
+        const steps = duration / interval;
+        const increment = value / steps;
+        
+        const timer = setInterval(() => {
+          start += increment;
+          if (start >= value) {
+            setCurrent(value);
+            clearInterval(timer);
+          } else {
+            setCurrent(start);
+          }
+        }, interval);
+        observer.disconnect();
+      }
+    });
+    
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, [value]);
+
+  return (
+    <span ref={ref} className="tabular-nums font-bold">
+      {prefix}{current.toFixed(decimals)}{suffix}
+    </span>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/PhoneUI.tsx
+```tsx
+import { motion } from "framer-motion";
+
+export type Screen = "entry" | "thread" | "booking" | "incoming" | "call" | "member";
+
+export type Msg =
+  | { kind: "sms"; from: "alex" | "jordan"; text: string; urgent?: boolean }
+  | { kind: "chip"; text: string; type?: "default" | "wait" }
+  | { kind: "call"; outcome: "missed" }
+  | { kind: "typing" };
+
+type PhoneUIProps = {
+  screen: Screen;
+  messages: Msg[];
+  chips: { label: string; go: string }[];
+  onChip: (go: string) => void;
+  onReset: () => void;
+};
+
+const prefersReducedMotion =
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export default function PhoneUI({ screen, messages, chips, onChip, onReset }: PhoneUIProps) {
+  return (
+    <motion.div
+      className="w-full max-w-[375px] h-[750px] bg-[#0a0a0a] rounded-[3rem] border-8 border-[#1a1a1a] shadow-2xl relative overflow-hidden flex flex-col mx-auto"
+      initial={prefersReducedMotion ? {} : { opacity: 0 }}
+      animate={{ opacity: 1 }}
+    >
+      {/* Status bar */}
+      <div className="pt-2 px-5 flex justify-between items-center text-[10px] text-white/50 bg-[#0a0a0a] relative z-50 shrink-0">
+        <span>9:02 AM</span>
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-end gap-0.5 h-3">
+            <div className="w-0.5 h-1 bg-white/50 rounded-full" />
+            <div className="w-0.5 h-1.5 bg-white/50 rounded-full" />
+            <div className="w-0.5 h-2 bg-white/50 rounded-full" />
+            <div className="w-0.5 h-2.5 bg-white/50 rounded-full" />
+          </div>
+          <span>87%</span>
+        </div>
+      </div>
+      {/* Dynamic island */}
+      <div className="absolute top-0 inset-x-0 h-7 bg-[#1a1a1a] rounded-b-3xl w-36 mx-auto z-40 mt-5" />
+
+      {/* Main content */}
+      <div className="flex-1 overflow-hidden flex flex-col min-h-0">
+
+        {/* Entry screen */}
+        {screen === "entry" && (
+          <div className="flex-1 flex flex-col items-center justify-center p-8 space-y-4">
+            <button
+              onClick={() => onChip("first_ad")}
+              className="w-full bg-[#101513] border border-[#1e2e28] text-[#F4F6F4] font-medium py-4 rounded-xl hover:border-primary/50 transition-all"
+            >
+              I tapped an ad
+            </button>
+            <button
+              onClick={() => onChip("first_cdl")}
+              className="w-full bg-[#101513] border border-[#1e2e28] text-[#F4F6F4] font-medium py-4 rounded-xl hover:border-primary/50 transition-all"
+            >
+              I met the owner at a popup event
+            </button>
+          </div>
+        )}
+
+        {/* Thread screen */}
+        {screen === "thread" && (
+          <div className="flex-1 flex flex-col bg-[#111] min-h-0">
+            <div className="px-4 py-3 border-b border-white/10 bg-[#111]/90 backdrop-blur-md z-30 flex items-center gap-3 shrink-0">
+              <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-bold text-primary">
+                A
+              </div>
+              <span className="font-semibold text-white text-sm">Alex · Studio</span>
+            </div>
+            <div className="flex-1 p-4 space-y-4 overflow-y-auto flex flex-col min-h-0">
+              {messages.map((m, i) => {
+                if (m.kind === "sms") {
+                  const isFirstAlexSms =
+                    m.from === "alex" &&
+                    i === messages.findIndex((x) => x.kind === "sms" && x.from === "alex");
+                  const jordanIndices = messages
+                    .map((x, j) => (x.kind === "sms" && x.from === "jordan" ? j : -1))
+                    .filter((x) => x >= 0);
+                  const isLastJordanSms = m.from === "jordan" && i === jordanIndices.at(-1);
+                  return (
+                    <div key={i} className="flex flex-col">
+                      {isFirstAlexSms && (
+                        <div className="flex justify-center my-1">
+                          <span className="text-[10px] text-white/30 px-2">Tue 9:02 AM</span>
+                        </div>
+                      )}
+                      <motion.div
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className={`max-w-[85%] p-3 rounded-2xl text-sm ${
+                          m.from === "jordan"
+                            ? "bg-primary text-black self-end ml-auto rounded-tr-sm font-medium"
+                            : m.urgent
+                            ? "bg-[var(--amber)] text-black font-medium self-start rounded-tl-sm"
+                            : "bg-[#222] text-white self-start rounded-tl-sm"
+                        }`}
+                      >
+                        {m.text}
+                      </motion.div>
+                      {isLastJordanSms && (
+                        <div className="text-[10px] text-white/30 text-right mr-2 mt-1">
+                          Delivered
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+                if (m.kind === "call") {
+                  return (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      key={i}
+                      className="flex justify-center my-2"
+                    >
+                      <span className="text-xs px-3 py-1 rounded-full font-medium bg-white/10 text-white/60">
+                        Missed call · Alex
+                      </span>
+                    </motion.div>
+                  );
+                }
+                if (m.kind === "chip") {
+                  const isWait = m.type === "wait";
+                  return (
+                    <motion.div
+                      initial={{ opacity: 0, scale: 0.95 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      key={i}
+                      className="flex justify-center my-2"
+                    >
+                      <span
+                        className={`text-xs px-3 py-1 rounded-full font-medium ${
+                          isWait
+                            ? "bg-[#1a1a1a] text-white/50 border border-white/5"
+                            : "bg-white/10 text-white/60"
+                        }`}
+                      >
+                        {m.text}
+                      </span>
+                    </motion.div>
+                  );
+                }
+                if (m.kind === "typing") {
+                  return (
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      key={i}
+                      className="bg-[#222] text-white self-start rounded-2xl rounded-tl-sm p-3 w-16 flex items-center justify-center gap-1"
+                    >
+                      <span className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce" />
+                      <span
+                        className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce"
+                        style={{ animationDelay: "0.2s" }}
+                      />
+                      <span
+                        className="w-1.5 h-1.5 bg-white/50 rounded-full animate-bounce"
+                        style={{ animationDelay: "0.4s" }}
+                      />
+                    </motion.div>
+                  );
+                }
+                return null;
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* Incoming call screen */}
+        {screen === "incoming" && (
+          <div className="flex-1 bg-[#1a1a1a]/95 backdrop-blur-xl flex flex-col items-center justify-center p-8 pt-16">
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 0.3 }}
+              className="flex flex-col items-center"
+            >
+              <div className="relative mb-8">
+                <div className="absolute inset-0 rounded-full bg-primary/20 animate-ping" />
+                <div className="w-24 h-24 bg-primary/20 rounded-full flex items-center justify-center relative">
+                  <div className="w-16 h-16 bg-primary text-black font-bold text-2xl rounded-full flex items-center justify-center">
+                    A
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-2xl text-white font-semibold mb-2">Alex · Studio</h3>
+              <p className="text-white/50 mb-12">Incoming call...</p>
+            </motion.div>
+            <p className="text-white/30 text-xs text-center">Choose below</p>
+          </div>
+        )}
+
+        {/* Booking screen */}
+        {screen === "booking" && (
+          <div className="flex-1 bg-[#0a0a0a] flex flex-col items-center justify-center p-6">
+            <div className="w-full bg-[#1a1a1a] border border-white/10 rounded-2xl p-6">
+              <div className="flex items-center gap-3 mb-5 border-b border-white/10 pb-4">
+                <div className="w-8 h-8 rounded-full bg-primary/20 border border-primary/30 flex items-center justify-center text-xs font-bold text-primary">
+                  A
+                </div>
+                <div>
+                  <p className="text-white text-sm font-medium">Alex · Studio</p>
+                  <p className="text-white/40 text-[10px]">15 min intro call</p>
+                </div>
+              </div>
+              <div className="text-white/40 text-[10px] uppercase tracking-widest mb-3 font-bold">
+                Available
+              </div>
+              <div className="space-y-2 opacity-40 pointer-events-none select-none">
+                {["Thu Jun 12 · 5:30pm", "Fri Jun 13 · 12:15pm", "Sat Jun 14 · 9:00am"].map((d) => (
+                  <div key={d} className="bg-[#222] rounded-lg px-3 py-2 text-white/60 text-xs">
+                    {d}
+                  </div>
+                ))}
+              </div>
+              <p className="text-white/30 text-[10px] text-center mt-5">Select a time below</p>
+            </div>
+          </div>
+        )}
+
+        {/* Call screen — prescriptive single recommendation */}
+        {screen === "call" && (
+          <div className="flex-1 bg-[#0a0a0a] p-6 flex flex-col pt-8">
+            <div className="flex flex-col items-center mb-8 mt-4">
+              <div className="w-20 h-20 bg-[#222] rounded-full flex items-center justify-center mb-4 border border-white/10">
+                <span className="text-2xl text-white font-bold">A</span>
+              </div>
+              <h3 className="text-white text-xl font-medium mb-2">Alex · Studio</h3>
+              <div className="flex items-center gap-1 h-4">
+                <div className="w-1 bg-primary/60 h-2 animate-[pulse_1s_ease-in-out_infinite]" />
+                <div className="w-1 bg-primary/80 h-4 animate-[pulse_1.2s_ease-in-out_infinite]" />
+                <div className="w-1 bg-primary/60 h-3 animate-[pulse_0.8s_ease-in-out_infinite]" />
+                <div className="w-1 bg-primary/80 h-2 animate-[pulse_1.5s_ease-in-out_infinite]" />
+              </div>
+            </div>
+            <div className="bg-[#1a1a1a] border border-primary/30 p-5 rounded-xl">
+              <div className="text-primary/60 text-[10px] uppercase tracking-widest mb-2 font-bold">
+                Alex's recommendation
+              </div>
+              <h4 className="text-white font-bold text-base mb-2">Premium founders membership</h4>
+              <p className="text-white/50 text-sm leading-relaxed">
+                Rate locked for life. Gear, first access, and founders perks stacked on top. Built around what you told me.
+              </p>
+            </div>
+            <button
+              onClick={() =>
+                document.getElementById("data-audio")?.scrollIntoView({ behavior: "smooth" })
+              }
+              className="mt-auto text-white/30 text-xs underline underline-offset-4 text-center pt-4"
+            >
+              Hear a real call
+            </button>
+          </div>
+        )}
+
+        {/* Member screen */}
+        {screen === "member" && (
+          <div className="flex-1 bg-card text-foreground flex flex-col items-center justify-center p-8 text-center">
+            <motion.div
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              className="mb-6"
+            >
+              <div className="w-24 h-24 bg-primary text-black rounded-full flex items-center justify-center text-3xl font-bold shadow-2xl">
+                #137
+              </div>
+            </motion.div>
+            <h3 className="text-3xl font-bold mb-2">Founding Member</h3>
+            <p className="font-medium text-muted-foreground mb-12">Rate locked for life.</p>
+            <button
+              onClick={onReset}
+              className="text-muted-foreground font-semibold hover:text-primary transition-colors"
+            >
+              Restart simulation
+            </button>
+          </div>
+        )}
+
+      </div>
+
+      {/* Chip bar — dumb renderer: shows exactly what BeTheLead passes */}
+      {chips.length > 0 && (
+        <div className="p-4 bg-[#1a1a1a] border-t border-white/10 flex flex-col gap-2 z-40 shrink-0">
+          {chips.map((chip, i) => (
+            <button
+              key={chip.go + chip.label}
+              onClick={() => onChip(chip.go)}
+              className={`w-full py-3 rounded-xl font-medium transition-all ${
+                i === 0
+                  ? "bg-card border border-primary text-primary font-bold hover:bg-primary/10"
+                  : i >= 2
+                  ? "bg-[#0a0a0a] border border-white/10 text-white/50 text-sm hover:bg-[#111]"
+                  : "bg-[#101513] border border-[#1e2e28] text-[#8FA39A] text-sm hover:border-border"
+              }`}
+            >
+              {chip.label}
+            </button>
+          ))}
+        </div>
+      )}
+
+    </motion.div>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/Hero.tsx
+```tsx
+import { StatChip } from "../StatChip";
+import { headline } from "../../data/stats";
+import logoFull from "@assets/Revryze-01_(2)_1781045036201.png";
+
+export default function Hero() {
+  const scrollTo = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section id="hero" className="relative min-h-[100dvh] flex flex-col justify-center px-6 md:px-12 py-24">
+      <nav className="absolute top-0 left-0 right-0 p-6 md:p-12 flex justify-between items-center z-40">
+        <img src={logoFull} alt="Revryze" className="h-8 md:h-10 w-auto" />
+      </nav>
+
+      <div className="max-w-5xl space-y-8 mt-16 md:mt-0">
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-[1.1] tracking-tight text-foreground">
+          Your studio opens in 16 weeks.<br />
+          <span className="text-primary">Your revenue starts today.</span>
+        </h1>
+
+        <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed max-w-3xl">
+          Revryze sells founding memberships while your location is still under construction. You open with members, cash flow, and a waitlist instead of an empty room.
+        </p>
+
+        <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center pt-8 pb-12">
+          <button
+            data-testid="button-walk-funnel"
+            onClick={() => scrollTo('problem')}
+            className="bg-primary text-primary-foreground font-bold px-8 py-4 rounded-md text-lg hover:bg-primary/90 transition-colors shadow-[0_0_20px_rgba(43,240,166,0.3)]"
+          >
+            Walk the funnel
+          </button>
+          <button
+            data-testid="button-be-lead"
+            onClick={() => scrollTo('bethelead')}
+            className="text-primary hover:text-primary/80 font-medium text-lg transition-colors flex items-center gap-2"
+          >
+            Be the lead <span className="text-xl">→</span>
+          </button>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pt-12 border-t border-border/50">
+          <div className="flex flex-col space-y-2 border-l-2 border-primary/30 pl-6">
+            <div className="text-5xl text-foreground font-bold tracking-tight tabular-nums">
+              250–300
+            </div>
+            <p className="text-base text-muted-foreground leading-snug">founding members per opening, before the doors open</p>
+          </div>
+
+          <div className="flex flex-col space-y-2 border-l-2 border-primary/30 pl-6">
+            <div className="text-5xl text-foreground font-bold tracking-tight">
+              <StatChip value={headline.medianCycleDays} decimals={1} suffix=" days" />
+            </div>
+            <p className="text-base text-muted-foreground leading-snug">median time from lead to sale</p>
+          </div>
+
+          <div className="flex flex-col space-y-2 border-l-2 border-primary/30 pl-6">
+            <div className="text-5xl text-foreground font-bold tracking-tight tabular-nums">
+              {headline.roiRange}
+            </div>
+            <p className="text-base text-muted-foreground leading-snug">average ROI on a prelaunch engagement</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/TheMachine.tsx
+```tsx
+import { useState } from "react";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+
+export default function TheMachine() {
+  const [activeNode, setActiveNode] = useState<string | null>(null);
+
+  const nodes = {
+    paid: {
+      title: "Channel A: Paid social",
+      desc: "Hyper-local founding-member campaigns targeted to the trade area. $16 to $20 cost per lead. Spend ramps daily based on close rate, not impressions. You supply the ad creative. We supply the direction: what to shoot, which angles convert, and what to kill. Every asset gets your approval before it runs. Your brand stays in your hands.",
+    },
+    cdl: {
+      title: "Channel B: CDLs",
+      desc: "Community-Driven Leads. The owner acts as 'mayor of the town', using local business partnerships with a target list of 50 to 100 businesses plus the scripts, and QR-code capture at events.",
+    },
+    engine: {
+      title: "The Engine",
+      desc: "Lead lands in CRM. Opportunity created. Round-robin assigned to one dedicated rep. That rep's name, number, and calendar follow the lead for life. AI conversation layer armed to catch replies around the clock. Human rep calling from minute one.",
+    },
+  };
+
+  return (
+    <section id="machine" className="px-6 md:px-12 py-32">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Two channels. One engine. One outcome.</h2>
+        <blockquote className="border-l-2 border-muted-foreground pl-4 text-xl italic text-muted-foreground mb-16 max-w-2xl">
+          "Nothing matters more to cash flow than the opening."
+        </blockquote>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 relative">
+
+          <div className="space-y-12 relative">
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div
+                  className="bg-card p-8 rounded-xl border border-border hover:border-primary/50 transition-colors cursor-pointer"
+                  onClick={() => setActiveNode(activeNode === 'paid' ? null : 'paid')}
+                >
+                  <h3 className="text-2xl font-bold text-foreground mb-3">{nodes.paid.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {nodes.paid.desc}
+                  </p>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent className="bg-popover text-popover-foreground border-border max-w-sm p-4 text-base">
+                <p>We don't buy likes. We buy booked calls. The budget scales with pipeline velocity, not calendar schedules.</p>
+              </TooltipContent>
+            </Tooltip>
+
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <div
+                  className="bg-card p-8 rounded-xl border border-border hover:border-primary/50 transition-colors cursor-pointer"
+                  onClick={() => setActiveNode(activeNode === 'cdl' ? null : 'cdl')}
+                >
+                  <h3 className="text-2xl font-bold text-foreground mb-3">{nodes.cdl.title}</h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {nodes.cdl.desc}
+                  </p>
+                  <div className="mt-6 bg-primary/10 text-primary px-4 py-3 rounded text-sm font-medium border border-primary/20">
+                    CDLs close at roughly 3.5x the rate of paid leads, and omnipresence drives paid CPL down at the same time.
+                  </div>
+                </div>
+              </TooltipTrigger>
+              <TooltipContent className="bg-popover text-popover-foreground border-border max-w-sm p-4 text-base">
+                <p>Omnipresence drives cost per lead down and close rates up. The battle is being everywhere at once.</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
+
+          <div className="flex flex-col justify-center items-start md:pl-12 border-l-0 md:border-l border-border/50 pt-12 md:pt-0">
+            <div className="bg-primary/5 p-8 rounded-xl border border-primary/30 w-full">
+              <h3 className="text-3xl font-bold text-foreground mb-4 text-primary">{nodes.engine.title}</h3>
+              <p className="text-lg text-foreground/80 leading-relaxed mb-8">
+                {nodes.engine.desc}
+              </p>
+              <div className="space-y-4">
+                <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
+                  "Be the mayor of your town."
+                </blockquote>
+                <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
+                  "Raffle leads want free stuff. Community leads want a membership."
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/FunnelSection.tsx
+```tsx
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const stages = [
+  {
+    id: 1,
+    label: "Leads captured",
+    subline: "~2,000+ per location",
+    widthPct: 100,
+    heading: "Leads captured",
+    body: (
+      <div className="space-y-6">
+        <p>Two sources feed this number. Paid social campaigns targeted to the trade area, and community leads the owner generates at popup events and through local business partnerships.</p>
+        <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
+          "You supply the ad creative. We supply the direction: what to shoot, which angles convert, what to kill. Every asset gets your approval before it runs. Your brand stays in your hands."
+        </blockquote>
+        <p>Paid campaigns start on day one of the engagement. Budget ramps daily based on close rate, not impressions. Typical cost per lead lands between $16 and $20.</p>
+        <p>Community leads come with a target list of 50 to 100 local businesses, outreach scripts, and QR capture flows for events. These leads close at roughly 3.5x the rate of paid leads.</p>
+      </div>
+    )
+  },
+  {
+    id: 2,
+    label: "Engaged conversations",
+    subline: "texts and calls",
+    widthPct: 72,
+    heading: "Engaged conversations",
+    body: (
+      <div className="space-y-6">
+        <p>Every lead gets a text and a phone call within the first minute. A real rep, not an autoresponder. Community leads get an intentional delay of a few hours so the first touch does not land while they are still out at the event.</p>
+        <div className="bg-[#222] text-white p-4 rounded-2xl rounded-tl-sm w-fit max-w-[85%] text-sm leading-relaxed">
+          Hey Jordan, Alex from the studio here. Founding memberships just opened at the lowest rate we will ever offer, and spots are limited. Want me to hold one for you?
+        </div>
+        <p className="text-sm text-muted-foreground/70 italic">The first text never includes a link. Links in a first touch get flagged as spam or ignored. Text one has one job: get a reply. The link comes once the conversation is alive.</p>
+        <div className="bg-[#222] text-white p-4 rounded-2xl rounded-tl-sm w-fit max-w-[85%] text-sm leading-relaxed">
+          Hey Jordan, tried you twice this week. Totally get it if the timing's off. One thing worth knowing before spots move again: founders keep their rate for life. 10 minutes on my calendar and you'll have everything you need: [link]
+        </div>
+        <div className="bg-card border border-border/50 rounded-xl p-4">
+          <div className="flex items-center gap-2 mb-2">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-muted-foreground"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+            <span className="text-xs text-muted-foreground uppercase tracking-wider">What the call sounds like</span>
+          </div>
+          <p className="text-sm">Hey Jordan, it's Alex, I know I am catching you off guard with a quick call. I sent you a text about the studio opening near you. I'm not going to hold you long. Quick question for you: what got you interested?</p>
+        </div>
+        <p className="text-sm text-muted-foreground">Calls open with a question, and the rep frames the whole conversation around the answer. If the close is there on touch one, the rep takes it. If not, the call's job is a booked appointment.</p>
+        <p>Calls continue through the entire life of the lead. An AI conversation layer catches replies around the clock and the assigned rep takes over the moment a conversation starts.</p>
+        <p>Texts and calls run together through the whole life of the lead. The thread never goes quiet for long.</p>
+      </div>
+    )
+  },
+  {
+    id: 3,
+    label: "Booked calls",
+    subline: "calendar link is the spine",
+    widthPct: 48,
+    heading: "Booked calls",
+    body: (
+      <div className="space-y-6">
+        <p>Every nurture message points at one action: book a call with your rep. Each message waits for a calendar click, and only escalates when the lead does not act. Wait windows run 1 day, then roughly 2 days between touches.</p>
+        <EscalationStrip />
+        <p className="text-sm text-muted-foreground mt-2">One lead, one rep. The same name, the same number, and the same calendar link from first text to close.</p>
+      </div>
+    )
+  },
+  {
+    id: 4,
+    label: "Showed",
+    subline: "reminders drive show rate",
+    widthPct: 30,
+    heading: "Showed",
+    body: (
+      <div className="space-y-6">
+        <p>Text reminders are the show-rate lever. Confirmation at booking, reminder the day before, reminder an hour out, all from the rep's own number.</p>
+        <p>Of booked calls that show, roughly 80% end in a founding membership.</p>
+        <p>Not everyone closes on the first call. A show that doesn't buy goes straight into rep follow-up: a same-day recap text, a check-in dial within 48 hours, and they stay live in the pipeline for every offer drop that follows. In the real data, leads that sat for 60 to 83 days still closed when the right offer landed.</p>
+      </div>
+    )
+  },
+  {
+    id: 5,
+    label: "Founding members",
+    subline: "250 to 300 before the doors open",
+    widthPct: 16,
+    heading: "Founding members",
+    body: (
+      <div className="space-y-6">
+        <p>Founding pricing is the lowest rate the studio will ever offer. As memberships sell, the rate steps up, and once the studio opens, founding pricing closes for good and never comes back. The price structure creates the urgency. The team just has to tell the truth about it.</p>
+        <p>The close is prescriptive. The rep has been asking questions since the first conversation, and on the call they recommend one membership built around those answers. One option, presented with confidence. A confused mind makes no decisions, so we never hand a lead decision fatigue.</p>
+        <p>After purchase, the member enters the owner's community pipeline: build updates, social proof, early access. That communication holds 250 people who bought a membership to a studio that does not exist yet.</p>
+        <p>Leads don't expire. Every new offer that enters the market goes out to the whole pipeline, including people who went quiet weeks ago. The wake-up effect in the data section is this mechanic working.</p>
+      </div>
+    )
+  }
+];
+
+function EscalationStrip() {
+  const [openId, setOpenId] = useState<number | null>(null);
+  
+  const touches = [
+    { id: 1, label: "Touch 1: Intro and rate hold", text: "Hey Sarah, Alex from the studio here. Founding memberships just opened at the lowest rate we will ever offer, and spots are limited. Want me to hold one for you?" },
+    { id: 2, label: "Touch 2: Rate locked for life", text: "Sarah, founders lock this rate for life. After we open, everyone else pays more. You won't. Plus founders-only perks and first access. Be part of the original group: [link]" },
+    { id: 3, label: "Touch 3: Over two thirds of spots gone", text: "Quick update. Founding spots are moving faster than expected and more than two thirds are gone. When the cap hits, pricing steps up and this closes for good: [link]" },
+    { id: 4, label: "Touch 4: Founders shape the studio", text: "Sarah, founding members shape what this place becomes from day one. There is something powerful about being first. We only do this once: [link]" },
+    { id: 5, label: "Touch 5: Final notice", text: "This is it. Current founding prices close this week and we will never offer this rate again! Book here or just reply and I'll reach out personally: [link]" },
+  ];
+
+  return (
+    <div className="flex flex-col gap-2">
+      {touches.map((t) => (
+        <div key={t.id} className="bg-card border border-border rounded-lg overflow-hidden">
+          <button 
+            onClick={() => setOpenId(openId === t.id ? null : t.id)}
+            className="w-full text-left px-4 py-3 text-sm font-medium text-foreground hover:bg-white/5 transition-colors flex justify-between items-center"
+          >
+            <span>{t.label}</span>
+            <span className="text-muted-foreground">{openId === t.id ? "−" : "+"}</span>
+          </button>
+          <AnimatePresence>
+            {openId === t.id && (
+              <motion.div
+                initial={{ height: 0 }}
+                animate={{ height: "auto" }}
+                exit={{ height: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="px-4 pb-4 pt-1 text-sm text-muted-foreground bg-card/50">
+                  <div className="bg-[#222] text-white p-3 rounded-2xl rounded-tl-sm w-fit max-w-[90%] text-sm leading-relaxed mt-2">
+                    {t.text}
+                  </div>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function FunnelSection() {
+  const [activeStageId, setActiveStageId] = useState<number>(1);
+  const active = stages.find(s => s.id === activeStageId)!;
+
+  return (
+    <section id="funnel" className="px-6 md:px-12 py-32 bg-card/20">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-16">
+          <p className="text-xs font-bold tracking-widest uppercase text-primary mb-4">The funnel, quantified</p>
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+            One location.<br />Before the doors open.
+          </h2>
+          <blockquote className="border-l-2 border-muted-foreground pl-4 text-xl italic text-muted-foreground max-w-2xl">
+            "Until the doors open, they're buying air. Our job is to make air feel tangible."
+          </blockquote>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-start">
+          
+          <div className="hidden lg:flex flex-col w-[190px] shrink-0 mt-0">
+            {stages.map((stage) => (
+              <div key={stage.id} className="flex items-center justify-end pr-4 text-right" style={{ height: stage.id === stages.length ? 80 : 82 }}>
+                <div className="flex flex-col">
+                  <span className="text-[15px] font-semibold text-foreground leading-tight">{stage.label}</span>
+                  <span className="text-xs text-muted-foreground">{stage.subline}</span>
+                </div>
+                <div className="w-[16px] h-[2px] bg-border/50 ml-4 shrink-0"></div>
+              </div>
+            ))}
+          </div>
+
+          <div className="w-full lg:w-[300px] shrink-0">
+            <div className="flex flex-col items-center gap-[2px]">
+              {stages.map((stage, idx) => {
+                const isSelected = activeStageId === stage.id;
+                const maxW = 300;
+                const stageW = Math.round((stage.widthPct / 100) * maxW);
+                const prevW = idx > 0 ? Math.round((stages[idx - 1].widthPct / 100) * maxW) : stageW;
+
+                return (
+                  <motion.div
+                    key={stage.id}
+                    initial={prefersReducedMotion ? {} : { opacity: 0 }}
+                    animate={prefersReducedMotion ? {} : { opacity: 1 }}
+                    transition={{ duration: 0.4, delay: idx * 0.08 }}
+                    className="w-full flex flex-col items-center cursor-pointer select-none"
+                    onClick={() => setActiveStageId(stage.id)}
+                    style={{ WebkitTapHighlightColor: 'transparent' }}
+                  >
+                    <svg
+                      width="100%"
+                      viewBox={`0 0 ${maxW} 80`}
+                      preserveAspectRatio="none"
+                      className="overflow-visible"
+                    >
+                      <polygon
+                        points={`
+                          ${(maxW - prevW) / 2},0
+                          ${(maxW + prevW) / 2},0
+                          ${(maxW + stageW) / 2},80
+                          ${(maxW - stageW) / 2},80
+                        `}
+                        fill="#2BF0A6"
+                        fillOpacity={isSelected ? 1 : 0.6}
+                        stroke={isSelected ? "#2BF0A6" : "rgba(43,240,166,0.3)"}
+                        strokeWidth={isSelected ? 2 : 1}
+                        style={{ transition: "fill-opacity 0.2s, stroke 0.2s, stroke-width 0.2s" }}
+                      />
+                    </svg>
+                  </motion.div>
+                );
+              })}
+            </div>
+            <p className="text-center text-xs text-muted-foreground mt-6 tracking-wider">
+              Representative single-location funnel. Select a band.
+            </p>
+          </div>
+
+          <div className="flex-1 w-full flex flex-col min-h-[500px]">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.2 }}
+                className="bg-card border border-border rounded-2xl p-8 md:p-10 shadow-xl"
+              >
+                <h3 className="text-3xl font-bold text-foreground mb-8">{active.heading}</h3>
+                <div className="text-lg text-muted-foreground leading-relaxed">
+                  {active.body}
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/Timeline.tsx
+```tsx
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const phases = [
+  {
+    id: 1,
+    time: "Onboarding runway",
+    name: "Onboarding runway",
+    sub: "~2–3 weeks before Week −16",
+    desc: "Offer architecture, compliance and number provisioning, market research, and GM alignment. Creative intake happens before launch: you produce the assets, we hand you the brief covering what to shoot, which hooks convert, and the approval flow so nothing runs without your sign-off. Founding pricing is the lowest rate the studio will ever offer. As memberships sell, the rate steps up, and once the studio opens, founding pricing closes for good and never comes back. The price structure creates the urgency. The team just has to tell the truth about it.",
+    metric: "Offer architecture, creative brief, and rep ready before day one.",
+    what: "Internal setup, market research, offer engineering, creative brief delivery.",
+    memberSees: "Nothing yet. The machine is loading.",
+    ownerDoes: "Creative brief review, pricing sign-off, GM alignment call.",
+  },
+  {
+    id: 2,
+    time: "Week −16",
+    name: "Engine on, day one",
+    sub: "Runs through Week −5",
+    desc: "Ads are live on day one of the engagement. CDL motion live. Speed-to-lead and the full nurture machine running from the very first lead.",
+    metric: "$16–20 paid CPL. CDLs closing at 3.5× paid rate.",
+    what: "Paid social live. CDL outreach live. CRM, rep, and AI layer running from lead 1.",
+    memberSees: "Ads in feed. A text from Alex within seconds of clicking.",
+    ownerDoes: "CDL motion, partnerships, events, QR drops. Daily pipeline check-ins.",
+  },
+  {
+    id: 3,
+    time: "Weeks −5 to −2",
+    name: "The drop",
+    sub: "Second urgency wave",
+    desc: "A new membership tier drops mid-campaign to create a second urgency wave and wake the fence-sitters. Leads that have been warming for weeks suddenly have a new reason to act, or lose the window.",
+    metric: "Second urgency wave. Dormant leads re-engaging.",
+    what: "New tier launch. Reactivation sequences to cold leads.",
+    memberSees: "A new option they haven't seen. A reason to reconsider.",
+    ownerDoes: "Amplify CDL motion. Push the new tier through community channels.",
+  },
+  {
+    id: 4,
+    time: "Final 2 weeks",
+    name: "The scoop-up",
+    sub: "Countdown to opening",
+    desc: "Countdown messaging against a hard close date, with conversion windows shaped to the concept. Leads that went cold 60 to 80 days earlier come back and buy in this window. In the sample data, the final stretch produced the single biggest week of the campaign.",
+    metric: "Oldest lead closed in the final push: 83 days. Final-week buyers had been in the pipeline almost 3 weeks on average.",
+    what: "Deadline messaging. Scarcity sequences. Every lead touched one final time.",
+    memberSees: "Urgency. A deadline that is real. A door about to close.",
+    ownerDoes: "Push walk-in traffic. Final CDL push. Watch the dashboard.",
+  },
+  {
+    id: 5,
+    time: "Opening → Day +30",
+    name: "The tail",
+    sub: "Full handoff window",
+    desc: "Every lead pushed into the studio; walk-ins and trial-takers convert at founding rates while the door is still open. Then full handoff: every conversation, call recording, and data point transfers to the owner's team. The opening converts the pipeline into the member roster.",
+    metric: "Post-open conversion window. Warm book transferred.",
+    what: "In-studio conversion push. Trial-to-founding-member window.",
+    memberSees: "The physical space, finally. A chance to convert at the founders rate.",
+    ownerDoes: "Receive the warm book. Every lead, call, and conversation.",
+  },
+];
+
+const offers = [
+  {
+    id: 1,
+    title: "Launch offers (week 16, day one)",
+    detail: "Founding pricing enters the market on day one: the lowest rate the studio will ever offer, with perks stacked on top for founding members. As memberships sell, the rate steps up. These stay in market through the full campaign."
+  },
+  {
+    id: 2,
+    title: "Mid-campaign drops (timing varies)",
+    detail: "New offers enter the market throughout the engagement. Some are planned plays from the playbook, some get deployed on judgment when the demand read calls for it: a lull in sales, a pattern of leads asking for something that does not exist yet, pacing behind target. Every drop gives reps a true, new reason to reach out to every lead in the system, including the ones who went quiet weeks ago."
+  },
+  {
+    id: 3,
+    title: "Conversion plays (situational)",
+    detail: "Depending on the brand and the market, additional plays get deployed late in the campaign. One example: a low-friction intro offer purchasable straight from the ad that rolls into a founding membership, the toe in the water before the pool. The specific play differs by concept. The playbook adapts to what their members actually buy, and the late-campaign window always gets worked."
+  },
+  {
+    id: 4,
+    title: "Deadline blitz (final week)",
+    detail: "Countdown messaging against a hard close date. This is where the wake-up effect shows up in the data: the blitz closed leads that were 60 to 83 days old. In the sample data, this was the highest-volume week of the entire campaign."
+  },
+  {
+    id: 5,
+    title: "Opening transition (day 0 to 30)",
+    detail: "Late buyers and walk-ins convert at founding rates while the window is still open. Then the offer structure hands off to the studio's standard pricing."
+  }
+];
+
+export default function Timeline() {
+  const [activePhase, setActivePhase] = useState(phases[0]);
+  const [activeOffer, setActiveOffer] = useState<number | null>(null);
+
+  return (
+    <section id="timeline" className="px-6 md:px-12 py-32 bg-card/20">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">The campaign, week by week.</h2>
+        <blockquote className="border-l-2 border-muted-foreground pl-4 text-xl italic text-muted-foreground mb-16 max-w-2xl">
+          "Cash flow before the doors even open."
+        </blockquote>
+
+        <div className="mb-12 overflow-x-auto pb-6">
+          <div className="flex items-start min-w-[700px] relative pt-4">
+            <div className="absolute top-[18px] left-0 right-0 h-px bg-border z-0" />
+            {phases.map((phase) => (
+              <div
+                key={phase.id}
+                className="flex-1 relative z-10 flex flex-col items-center cursor-pointer group px-2"
+                onClick={() => setActivePhase(phase)}
+              >
+                <div className={`w-5 h-5 rounded-full border-4 transition-all duration-300 mb-4 ${activePhase.id === phase.id ? 'bg-primary border-primary shadow-[0_0_15px_rgba(43,240,166,0.5)] scale-125' : 'bg-card border-muted-foreground group-hover:border-primary/50'}`} />
+                <div className={`text-xs font-bold tracking-wider text-center transition-colors leading-tight mb-1 ${activePhase.id === phase.id ? 'text-primary' : 'text-muted-foreground'}`}>
+                  {phase.time}
+                </div>
+                <div className={`text-xs text-center transition-colors leading-tight ${activePhase.id === phase.id ? 'text-foreground' : 'text-muted-foreground/60'}`}>
+                  {phase.name}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activePhase.id}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.3 }}
+            className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-xl mb-16"
+          >
+            <div className="flex flex-col gap-8">
+              <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
+                <div className="flex-1 space-y-3">
+                  <div className="text-xs font-bold tracking-widest uppercase text-muted-foreground">{activePhase.sub}</div>
+                  <h3 className="text-3xl font-bold text-foreground">{activePhase.name}</h3>
+                  <p className="text-xl text-muted-foreground leading-relaxed">{activePhase.desc}</p>
+                </div>
+                <div className="w-full md:w-1/3 bg-background/50 rounded-xl p-6 border border-border/50 flex flex-col justify-center shrink-0">
+                  <div className="text-xs uppercase tracking-widest text-primary mb-2 font-bold">Key metric</div>
+                  <div className="text-foreground font-medium">{activePhase.metric}</div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-border pt-8">
+                <div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold">What's running</div>
+                  <p className="text-sm text-foreground/80 leading-relaxed">{activePhase.what}</p>
+                </div>
+                <div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold">The member sees</div>
+                  <p className="text-sm text-foreground/80 leading-relaxed">{activePhase.memberSees}</p>
+                </div>
+                <div>
+                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold">The owner does</div>
+                  <p className="text-sm text-foreground/80 leading-relaxed">{activePhase.ownerDoes}</p>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        <div className="mt-8 border border-border rounded-2xl p-8 bg-card/50">
+          <div className="text-xs font-bold tracking-widest uppercase text-primary mb-6">Offer arc</div>
+          
+          <div className="flex flex-wrap gap-3 mb-6 relative">
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-px bg-border/50 z-0"></div>
+            {offers.map(offer => (
+              <button
+                key={offer.id}
+                onClick={() => setActiveOffer(activeOffer === offer.id ? null : offer.id)}
+                className={`relative z-10 px-4 py-2 text-sm font-medium rounded-full transition-all border ${
+                  activeOffer === offer.id 
+                    ? 'bg-primary text-black border-primary' 
+                    : 'bg-card text-muted-foreground border-border hover:border-primary/50'
+                }`}
+              >
+                {offer.title}
+              </button>
+            ))}
+          </div>
+          
+          <AnimatePresence mode="wait">
+            {activeOffer && (
+              <motion.div
+                key={activeOffer}
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: 'auto' }}
+                exit={{ opacity: 0, height: 0 }}
+                className="overflow-hidden"
+              >
+                <div className="bg-background/80 border border-border/50 rounded-xl p-6 mt-4">
+                  <p className="text-muted-foreground leading-relaxed">
+                    {offers.find(o => o.id === activeOffer)?.detail}
+                  </p>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+
+          <p className="text-xs text-muted-foreground mt-6">
+            Every new offer resets the clock. A lead that ignored the first offer gets a real reason to hear from us again.
+          </p>
+        </div>
+
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/BeTheLead.tsx
+```tsx
+import { useState, useRef } from "react";
+import PhoneUI, { Msg } from "../PhoneUI";
+import { motion } from "framer-motion";
+
+type Screen = "entry" | "thread" | "booking" | "incoming" | "call" | "member";
+
+type Ev =
+  | { t: "sms"; from: "alex" | "jordan"; text: string; urgent?: boolean }
+  | { t: "missed" }
+  | { t: "wait"; label: string }
+  | { t: "note"; label: string }
+  | { t: "screen"; name: Screen };
+
+type Beat = {
+  mc: string;
+  days?: number;
+  events: Ev[];
+  chips: { label: string; go: string }[];
+  terminal?: boolean;
+};
+
+const T1_AD = "Hey Jordan, Alex from the studio here. Founding memberships just opened at the lowest rate we will ever offer, and spots are limited. Want me to hold one for you?";
+const T1_CDL = "Hey Jordan, Alex from the studio. The owner passed your info along after you stopped by at the popup today. Founding memberships just opened at the lowest rate we will ever offer. Want me to hold one for you?";
+const T2 = "Jordan, founders lock this rate for life. After we open, everyone else pays more. You won't. Plus founders-only perks and first access. Be part of the original group: [link]";
+const T3 = "Quick update. Founding spots are moving faster than expected and more than two thirds are gone. When the cap hits, pricing steps up and this closes for good: [link]";
+const T4 = "Jordan, founding members shape what this place becomes from day one. There is something powerful about being first. We only do this once: [link]";
+const T5 = "This is it. Current founding prices close this week and we will never offer this rate again! Book here or just reply and I'll reach out personally: [link]";
+
+const BEATS: Record<string, Beat> = {
+  first_ad: {
+    mc: "Lead captured. Opportunity created. Round robin assigns you to Alex. From this second, Alex's name, number, and calendar follow you until you buy or the campaign ends. AI reply handling is armed around the clock.",
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "sms", from: "alex", text: T1_AD },
+      { t: "screen", name: "incoming" },
+    ],
+    chips: [
+      { label: "Answer it", go: "live1" },
+      { label: "Decline", go: "declined" },
+    ],
+  },
+  first_cdl: {
+    mc: "Lead captured at the event. First touch is intentionally delayed a few hours. You're still out in the community, and we don't text into a dead moment. Round robin assigns you to Alex, and his name, number, and calendar follow you until you buy or the campaign ends.",
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "wait", label: "A few hours later" },
+      { t: "sms", from: "alex", text: T1_CDL },
+      { t: "screen", name: "incoming" },
+    ],
+    chips: [
+      { label: "Answer it", go: "live1" },
+      { label: "Decline", go: "declined" },
+    ],
+  },
+  live1: {
+    mc: "Hey Jordan, it's Alex, I know I am catching you off guard with a quick call. I sent you a text about the studio opening near you. I'm not going to hold you long. Quick question for you: what got you interested?",
+    events: [{ t: "screen", name: "call" }],
+    chips: [{ label: "Tell Alex what got you interested", go: "live2" }],
+  },
+  live2: {
+    mc: "Alex frames the whole conversation around your answer. If the close is there on touch one, he takes it. If not, the goal is one thing: a booked call.",
+    events: [],
+    chips: [
+      { label: "I'm ready, sign me up", go: "call" },
+      { label: "Book a time to talk it through", go: "booking" },
+      { label: "Not right now", go: "declined_soft" },
+    ],
+  },
+  declined: {
+    mc: "Straight to voicemail. The thread now has a text and a missed call, and the cadence keeps moving.",
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "missed" },
+    ],
+    chips: [
+      { label: 'Reply "yes, hold one"', go: "interested" },
+      { label: "Ignore it", go: "ig1" },
+      { label: "Reply with a question", go: "rep1" },
+    ],
+  },
+  declined_soft: {
+    mc: "No close on touch one, no problem. The nurture keeps running and Alex already knows what you care about.",
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "note", label: "Call ended" },
+    ],
+    chips: [
+      { label: "Ignore the next texts", go: "ig1" },
+      { label: "Reply with a question", go: "rep1" },
+    ],
+  },
+  interested: {
+    mc: "A reply is the whole goal of text one. The moment the conversation is alive, the link comes out.",
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "sms", from: "jordan", text: "Yes, hold one for me" },
+      { t: "sms", from: "alex", text: "Done. A quick 10 minute call gets you exact pricing and locks your rate. Grab a time here: [link]" },
+    ],
+    chips: [
+      { label: "Book the call", go: "booking" },
+      { label: "Go quiet", go: "ig1" },
+    ],
+  },
+  rep1: {
+    mc: "The AI layer caught the reply instantly and Alex took over. Every conversation routes to one human who already knows the thread.",
+    events: [
+      { t: "sms", from: "jordan", text: "Is this legit? What does it cost?" },
+      { t: "sms", from: "alex", text: "Completely legit. Founders lock a rate that never goes up and nobody after opening will ever see it. Exact numbers depend on which membership fits you, which takes about 10 minutes on a call. Grab a slot here: [link]" },
+    ],
+    chips: [
+      { label: "Book the call", go: "booking" },
+      { label: "Go quiet", go: "ig1" },
+    ],
+  },
+  ig1: {
+    mc: "You didn't tap the link, so the next message fires. Every text in the sequence holds until you act or the clock runs out. The dials don't stop either way.",
+    days: 1,
+    events: [
+      { t: "wait", label: "1 day later" },
+      { t: "sms", from: "alex", text: T2 },
+      { t: "missed" },
+    ],
+    chips: [
+      { label: "Tap the link", go: "booking" },
+      { label: "Ignore it", go: "ig2" },
+      { label: "Reply with a question", go: "rep2" },
+    ],
+  },
+  rep2: {
+    mc: "Any reply, any time, exits the drip and puts Alex back in the conversation within seconds.",
+    events: [
+      { t: "sms", from: "jordan", text: "How long does the founders rate actually last?" },
+      { t: "sms", from: "alex", text: "For life. The day we open, pricing steps up for everyone after you and never comes back down. Ten minutes on a call and I'll show you the exact numbers: [link]" },
+    ],
+    chips: [
+      { label: "Book the call", go: "booking" },
+      { label: "Go quiet", go: "ig2" },
+    ],
+  },
+  ig2: {
+    mc: "Touch three. Most leads who answer do it between touch two and four. The dials have kept coming the whole way.",
+    days: 2,
+    events: [
+      { t: "wait", label: "2 days later" },
+      { t: "sms", from: "alex", text: T3, urgent: true },
+      { t: "missed" },
+    ],
+    chips: [
+      { label: "Tap the link", go: "booking" },
+      { label: "Ignore it", go: "ig3" },
+      { label: "Reply with a question", go: "rep3" },
+    ],
+  },
+  rep3: {
+    mc: "Objections get an answer and the same single ask: ten minutes on the calendar.",
+    events: [
+      { t: "sms", from: "jordan", text: "What happens if the studio never actually opens?" },
+      { t: "sms", from: "alex", text: "Fair question. The build is underway and you'll see weekly progress on the studio's own pages. Worth 10 minutes to see if it fits before spots move again: [link]" },
+    ],
+    chips: [
+      { label: "Book the call", go: "booking" },
+      { label: "Go quiet", go: "ig3" },
+    ],
+  },
+  ig3: {
+    mc: "Touch four shifts from price to identity. Different message, same single ask: book the call.",
+    days: 2,
+    events: [
+      { t: "wait", label: "2 days later" },
+      { t: "sms", from: "alex", text: T4 },
+    ],
+    chips: [
+      { label: "Tap the link", go: "booking" },
+      { label: "Ignore it", go: "ig4" },
+      { label: "Reply with a question", go: "rep4" },
+    ],
+  },
+  rep4: {
+    mc: "Persistence with a personality. The thread stays human the whole way down.",
+    events: [
+      { t: "sms", from: "jordan", text: "Why do you keep texting me lol" },
+      { t: "sms", from: "alex", text: "Because the spots are real and I'd rather you grab one than tell me in June you missed it. Either way, here's the link one more time: [link]" },
+    ],
+    chips: [
+      { label: "Book the call", go: "booking" },
+      { label: "Go quiet", go: "ig4" },
+    ],
+  },
+  ig4: {
+    mc: "Final notice. In the real data, the late campaign push closed leads that had been cold for 60 to 83 days. Nobody coasts out of this pipeline.",
+    days: 2,
+    events: [
+      { t: "wait", label: "2 days later" },
+      { t: "sms", from: "alex", text: T5 },
+    ],
+    chips: [
+      { label: "Tap the link", go: "booking" },
+      { label: 'Reply "call me"', go: "callme" },
+    ],
+  },
+  callme: {
+    mc: "A reply beats a click. Alex sees it in seconds and the call gets scheduled on the spot.",
+    events: [
+      { t: "sms", from: "jordan", text: "call me" },
+      { t: "sms", from: "alex", text: "On it. Grab whichever time works and I'll call you then: [link]" },
+    ],
+    chips: [{ label: "Pick a time", go: "booking" }],
+  },
+  booking: {
+    mc: "Every message in the sequence points at one action. This is it.",
+    events: [
+      { t: "screen", name: "booking" },
+      { t: "note", label: "Booking link opened" },
+    ],
+    chips: [
+      { label: "Thursday 5:30", go: "booked" },
+      { label: "Friday 12:15", go: "booked" },
+      { label: "Saturday 9:00", go: "booked" },
+    ],
+  },
+  booked: {
+    mc: "Booked. Three reminders from Alex's own number. This is why roughly 80% of booked calls that show turn into memberships: the reminders get them to show.",
+    days: 1,
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "sms", from: "alex", text: "Locked in. It's a quick one, 10 minutes. Talk then. - Alex" },
+      { t: "wait", label: "Next morning" },
+      { t: "sms", from: "alex", text: "Looking forward to today, Jordan." },
+      { t: "wait", label: "1 hour before" },
+      { t: "sms", from: "alex", text: "See you in an hour. I'll call you sharp." },
+    ],
+    chips: [{ label: "Take the call", go: "call" }],
+  },
+  call: {
+    mc: "Alex recommends one membership, built from everything you told him. One option, prescribed with confidence. A confused mind makes no decisions.",
+    events: [{ t: "screen", name: "call" }],
+    chips: [
+      { label: "Lock it in", go: "close" },
+      { label: "What are my other options?", go: "options" },
+      { label: "I need to think about it", go: "nc1" },
+    ],
+  },
+  options: {
+    mc: '"There are a couple other formats, happy to walk you through them. Based on what you told me though, this is the one I\'d put you in."',
+    events: [],
+    chips: [
+      { label: "Take the recommendation", go: "close" },
+      { label: "I need to think about it", go: "nc1" },
+    ],
+  },
+  nc1: {
+    mc: "A show that doesn't close stays owned. Same-day recap, a check-in dial inside 48 hours, and the lead stays live for every offer drop that follows.",
+    days: 11,
+    events: [
+      { t: "screen", name: "thread" },
+      { t: "sms", from: "alex", text: "Great talking, Jordan. No pressure from me. Quick recap: founders rate locked for life, perks stacked, and it steps up as spots fill. I'll check in later this week." },
+      { t: "wait", label: "2 days later" },
+      { t: "missed" },
+      { t: "wait", label: "9 days later" },
+      { t: "sms", from: "alex", text: "Jordan, something new just opened up. A different way in that wasn't on the table when we talked, and it still locks founders status. Worth 5 minutes? [link]", urgent: true },
+    ],
+    chips: [
+      { label: "See the new offer", go: "call" },
+      { label: "Keep waiting", go: "nc2" },
+    ],
+  },
+  nc2: {
+    mc: "The final window. In the real data this is the mechanic that closed leads 60 to 83 days old.",
+    days: 5,
+    events: [
+      { t: "wait", label: "Final week" },
+      { t: "sms", from: "alex", text: "Last window, Jordan. Founders closes Sunday night and it does not reopen. Reply \"in\" and I'll hold your spot: [link]", urgent: true },
+    ],
+    chips: [{ label: 'Reply "in"', go: "replyin" }],
+  },
+  replyin: {
+    mc: "One word is all it takes. Alex handles the rest.",
+    events: [
+      { t: "sms", from: "jordan", text: "in" },
+      { t: "sms", from: "alex", text: "Done. You're locked, Jordan. Welcome to the founders." },
+    ],
+    chips: [{ label: "See your membership", go: "close" }],
+  },
+  close: {
+    mc: "Founding member. Rate locked for life. The machine did its job.",
+    events: [
+      { t: "screen", name: "member" },
+      { t: "note", label: "You're in." },
+    ],
+    chips: [],
+    terminal: true,
+  },
+};
+
+if (import.meta.env.DEV) {
+  const errors: string[] = [];
+  for (const [id, b] of Object.entries(BEATS)) {
+    if (!b.terminal && b.chips.length === 0) {
+      errors.push(`Beat "${id}" is non-terminal but has no chips`);
+    }
+    for (const c of b.chips) {
+      if (!BEATS[c.go]) errors.push(`Beat "${id}" chip "${c.label}" targets unknown beat "${c.go}"`);
+    }
+  }
+  const reachable = new Set<string>();
+  const q = ["first_ad", "first_cdl"];
+  while (q.length) {
+    const id = q.shift()!;
+    if (reachable.has(id) || !BEATS[id]) continue;
+    reachable.add(id);
+    for (const c of BEATS[id].chips) if (!reachable.has(c.go)) q.push(c.go);
+  }
+  for (const id of Object.keys(BEATS)) {
+    if (!reachable.has(id)) errors.push(`Beat "${id}" is unreachable from entry`);
+  }
+  if (errors.length) console.error("[BeTheLead] Validation:\n" + errors.map((e) => "  " + e).join("\n"));
+}
+
+const prefersReducedMotion =
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+export default function BeTheLead() {
+  const [screen, setScreen] = useState<Screen>("entry");
+  const [messages, setMessages] = useState<Msg[]>([]);
+  const [chips, setChips] = useState<{ label: string; go: string }[]>([]);
+  const [mc, setMc] = useState("Select an entry path to start the simulation.");
+  const [days, setDays] = useState(0);
+  const [done, setDone] = useState(false);
+
+  const timers = useRef<number[]>([]);
+  const later = (fn: () => void, ms: number) => {
+    timers.current.push(window.setTimeout(fn, ms));
+  };
+  const clearAll = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+
+  const reset = () => {
+    clearAll();
+    setScreen("entry");
+    setMessages([]);
+    setChips([]);
+    setMc("Select an entry path to start the simulation.");
+    setDays(0);
+    setDone(false);
+  };
+
+  const go = (id: string) => {
+    const b = BEATS[id];
+    if (!b) return;
+    clearAll();
+    setChips([]);
+    setMc(b.mc);
+    if (b.days) setDays((d) => d + b.days!);
+
+    let t = 200;
+    for (const ev of b.events) {
+      const at = t;
+      if (ev.t === "sms" && ev.from === "alex") {
+        later(() => setMessages((m) => [...m, { kind: "typing" }]), at);
+        t += 900;
+        const showAt = t;
+        later(
+          () =>
+            setMessages((m) => [
+              ...m.filter((x) => x.kind !== "typing"),
+              { kind: "sms", from: "alex", text: ev.text, urgent: ev.urgent },
+            ]),
+          showAt
+        );
+      } else if (ev.t === "sms") {
+        later(
+          () => setMessages((m) => [...m, { kind: "sms", from: "jordan", text: ev.text }]),
+          at
+        );
+      } else if (ev.t === "missed") {
+        later(() => setMessages((m) => [...m, { kind: "call", outcome: "missed" }]), at);
+      } else if (ev.t === "wait") {
+        later(
+          () => setMessages((m) => [...m, { kind: "chip", text: ev.label, type: "wait" }]),
+          at
+        );
+      } else if (ev.t === "note") {
+        later(() => setMessages((m) => [...m, { kind: "chip", text: ev.label }]), at);
+      } else if (ev.t === "screen") {
+        later(() => setScreen(ev.name), at);
+      }
+      t += 700;
+    }
+    later(() => {
+      if (b.terminal) {
+        setDone(true);
+      } else {
+        setChips(b.chips);
+      }
+    }, t + 200);
+  };
+
+  const textsReceived = messages.filter((m) => m.kind === "sms" && (m as any).from === "alex").length;
+  const callsReceived = messages.filter((m) => m.kind === "call").length + 1;
+
+  return (
+    <section id="bethelead" className="px-6 md:px-12 py-32 border-y border-border">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-16">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-foreground">Be the lead.</h2>
+          <p className="text-xl text-muted-foreground max-w-2xl">Experience the funnel as a consumer. Select an entry path.</p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-12 lg:gap-24 items-start">
+          <div className="w-full lg:w-[400px] shrink-0">
+            <motion.div
+              initial={prefersReducedMotion ? {} : { opacity: 0, rotateY: -8, x: -20 }}
+              whileInView={prefersReducedMotion ? {} : { opacity: 1, rotateY: 0, x: 0 }}
+              viewport={{ once: true, margin: "-80px" }}
+              transition={{ duration: 0.6, ease: "easeOut" }}
+              style={{ perspective: 1000 }}
+            >
+              <PhoneUI
+                screen={screen}
+                messages={messages}
+                chips={chips}
+                onChip={go}
+                onReset={reset}
+              />
+            </motion.div>
+          </div>
+
+          <div className="flex-1 flex flex-col pt-8 lg:pt-20">
+            <div className="text-sm font-mono text-primary mb-4 tracking-widest uppercase flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-primary animate-pulse" /> Mission Control
+            </div>
+            <div className="bg-card border border-border p-8 rounded-xl shadow-2xl min-h-[200px]">
+              <p className="text-xl md:text-2xl text-foreground leading-relaxed transition-all duration-500">{mc}</p>
+            </div>
+
+            {done && (
+              <div className="mt-8 bg-card/50 border border-border rounded-xl p-6">
+                <h4 className="text-primary font-bold uppercase tracking-widest text-xs mb-4">Run Summary</h4>
+                <div className="grid grid-cols-3 gap-4 mb-6">
+                  <div>
+                    <div className="text-3xl font-bold text-foreground">{textsReceived}</div>
+                    <div className="text-sm text-muted-foreground">Texts received</div>
+                  </div>
+                  <div>
+                    <div className="text-3xl font-bold text-foreground">{callsReceived}</div>
+                    <div className="text-sm text-muted-foreground">Calls received</div>
+                  </div>
+                  <div>
+                    <div className="text-3xl font-bold text-foreground">{days}</div>
+                    <div className="text-sm text-muted-foreground">Simulated days</div>
+                  </div>
+                </div>
+                <p className="text-muted-foreground leading-relaxed mb-8">
+                  32% of real founding members closed inside 24 hours. You took {days} {days === 1 ? "day" : "days"}. The machine waited.
+                </p>
+                <div className="flex gap-4">
+                  <button onClick={reset} className="bg-secondary text-foreground px-6 py-3 rounded-lg font-bold hover:bg-secondary/80 transition">
+                    Run it again
+                  </button>
+                  <button
+                    onClick={() => document.getElementById("data")?.scrollIntoView({ behavior: "smooth" })}
+                    className="bg-primary text-black px-6 py-3 rounded-lg font-bold shadow-[0_0_15px_rgba(43,240,166,0.3)] hover:scale-105 transition"
+                  >
+                    See the data →
+                  </button>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/DataSection.tsx
+```tsx
+import { useState, useRef, useEffect, useCallback } from "react";
+import { BarChart, Bar, AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid, Cell } from "recharts";
+import { cycleBuckets, monthlyLeadAge } from "../../data/stats";
+
+function AudioPlayer() {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [duration, setDuration] = useState(0);
+
+  const toggle = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (playing) {
+      audio.pause();
+      setPlaying(false);
+    } else {
+      audio.play();
+      setPlaying(true);
+    }
+  };
+
+  const skipBack = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = Math.max(0, audio.currentTime - 15);
+  };
+
+  useEffect(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    const onTime = () => setProgress(audio.currentTime / (audio.duration || 1));
+    const onLoad = () => setDuration(audio.duration);
+    const onEnd = () => { setPlaying(false); setProgress(0); };
+    audio.addEventListener("timeupdate", onTime);
+    audio.addEventListener("loadedmetadata", onLoad);
+    audio.addEventListener("ended", onEnd);
+    return () => {
+      audio.removeEventListener("timeupdate", onTime);
+      audio.removeEventListener("loadedmetadata", onLoad);
+      audio.removeEventListener("ended", onEnd);
+    };
+  }, []);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    if (!section) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && audioRef.current && !audioRef.current.paused) {
+          audioRef.current.pause();
+          setPlaying(false);
+        }
+      },
+      { threshold: 0 }
+    );
+    observer.observe(section);
+    return () => observer.disconnect();
+  }, []);
+
+  const handleWaveformClick = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    const audio = audioRef.current;
+    if (!audio || !audio.duration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = (e.clientX - rect.left) / rect.width;
+    audio.currentTime = ratio * audio.duration;
+  }, []);
+
+  const fmt = (s: number) => {
+    if (!isFinite(s)) return "0:00";
+    const m = Math.floor(s / 60);
+    const sec = Math.floor(s % 60);
+    return `${m}:${sec.toString().padStart(2, "0")}`;
+  };
+
+  const barCount = 40;
+
+  return (
+    <div id="data-audio" ref={sectionRef} className="bg-card border border-border rounded-2xl p-8 md:p-10">
+      <audio ref={audioRef} preload="metadata">
+        <source src="/real-call.wav" type="audio/wav" />
+        <source src="/real-call.mp3" type="audio/mpeg" />
+      </audio>
+      <div className="flex flex-col md:flex-row md:items-center gap-6 md:gap-8">
+        <div className="flex items-center gap-3 shrink-0">
+          <button
+            onClick={skipBack}
+            className="w-10 h-10 rounded-full border border-border text-muted-foreground flex items-center justify-center hover:border-primary/50 hover:text-primary transition-colors"
+            aria-label="Skip back 15 seconds"
+            title="Back 15s"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M1 4v6h6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M3.51 15a9 9 0 1 0 .49-3.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <text x="12" y="14" textAnchor="middle" fontSize="5.5" fill="currentColor" stroke="none" fontFamily="monospace" fontWeight="bold">15</text>
+            </svg>
+          </button>
+          <button
+            data-testid="button-audio-play"
+            onClick={toggle}
+            className="w-14 h-14 rounded-full bg-primary text-primary-foreground flex items-center justify-center shrink-0 hover:bg-primary/90 transition-colors shadow-[0_0_20px_rgba(43,240,166,0.3)]"
+            aria-label={playing ? "Pause" : "Play"}
+          >
+            {playing ? (
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                <rect x="3" y="2" width="4" height="14" rx="1" />
+                <rect x="11" y="2" width="4" height="14" rx="1" />
+              </svg>
+            ) : (
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+                <polygon points="4,2 16,9 4,16" />
+              </svg>
+            )}
+          </button>
+        </div>
+
+        <div className="flex-1 space-y-3">
+          <div
+            className="flex items-end gap-1 h-10 cursor-pointer"
+            onClick={handleWaveformClick}
+            title="Click to seek"
+          >
+            {Array.from({ length: barCount }).map((_, i) => {
+              const heightFactor = 0.3 + 0.7 * Math.abs(Math.sin(i * 0.8 + 1.2));
+              const filled = i / barCount <= progress;
+              return (
+                <div
+                  key={i}
+                  className="flex-1 rounded-full transition-colors duration-75"
+                  style={{
+                    height: `${Math.round(heightFactor * 100)}%`,
+                    backgroundColor: filled ? "#2BF0A6" : "rgba(43,240,166,0.2)",
+                  }}
+                />
+              );
+            })}
+          </div>
+          <div className="flex justify-between items-center">
+            <p className="text-sm text-muted-foreground">A real founding membership call from a live prelaunch. Names removed.</p>
+            <span className="text-xs font-mono text-muted-foreground tabular-nums shrink-0 ml-4">
+              {fmt(progress * duration)} / {duration > 0 ? fmt(duration) : "--:--"}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default function DataSection() {
+  return (
+    <section id="data" className="px-6 md:px-12 py-32">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-20">
+          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-foreground">The machine, measured.</h2>
+          <p className="text-xl text-muted-foreground max-w-3xl">
+            A 13-week slice from a single client account. Four simultaneous prelaunches, 394 closed-won founding memberships in one window. This is what one engagement looks like when you zoom in.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+
+          {/* Chart 1 */}
+          <div className="bg-card p-6 md:p-8 rounded-2xl border border-border shadow-xl">
+            <h3 className="text-xl font-bold text-foreground mb-6">Sales cycle distribution</h3>
+            <div className="h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <BarChart data={cycleBuckets} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(143,163,154,0.15)" />
+                  <XAxis dataKey="label" stroke="#8FA39A" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#8FA39A" fontSize={12} tickLine={false} axisLine={false} tickFormatter={(v: number) => `${v}%`} />
+                  <Tooltip
+                    cursor={{ fill: 'rgba(43,240,166,0.05)' }}
+                    contentStyle={{ backgroundColor: '#101513', border: '1px solid rgba(143,163,154,0.3)', borderRadius: '8px', color: '#F4F6F4' }}
+                    formatter={(v: number) => [`${Number(v).toFixed(1)}% of closes`, '']}
+                  />
+                  <Bar dataKey="pct" radius={[4, 4, 0, 0]} isAnimationActive>
+                    {cycleBuckets.map((_, i) => (
+                      <Cell key={i} fill={i < 3 ? "#2BF0A6" : "rgba(43,240,166,0.45)"} />
+                    ))}
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="mt-6 pt-6 border-t border-border">
+              <p className="text-primary font-medium">Half of all founding memberships close within 3 days of the lead existing. The first hour decides most of them.</p>
+            </div>
+          </div>
+
+          {/* Chart 2 */}
+          <div className="bg-card p-6 md:p-8 rounded-2xl border border-border shadow-xl">
+            <h3 className="text-xl font-bold text-foreground mb-6">The wake-up effect</h3>
+            <div className="h-[300px] w-full">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={monthlyLeadAge} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="mintGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#2BF0A6" stopOpacity={0.3} />
+                      <stop offset="95%" stopColor="#2BF0A6" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="rgba(143,163,154,0.15)" />
+                  <XAxis dataKey="month" stroke="#8FA39A" fontSize={12} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#8FA39A" fontSize={12} tickLine={false} axisLine={false} />
+                  <Tooltip contentStyle={{ backgroundColor: '#101513', border: '1px solid rgba(143,163,154,0.3)', borderRadius: '8px', color: '#F4F6F4' }} />
+                  <Area type="monotone" dataKey="meanAgeDays" stroke="#2BF0A6" fill="url(#mintGrad)" strokeWidth={3} isAnimationActive />
+                </AreaChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="mt-6 pt-6 border-t border-border">
+              <p className="text-primary font-medium">In week 1 we close day-old leads. In the final weeks, deadline pressure closed leads that had been sitting cold for 60 to 83 days.</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="bg-primary/5 border border-primary/20 rounded-xl p-6 text-center mb-8">
+          <p className="text-primary font-mono text-sm md:text-base tracking-tight leading-relaxed">
+            <span className="font-bold">15%</span> same-day &nbsp;·&nbsp; <span className="font-bold">32%</span> &le;24h &nbsp;·&nbsp; <span className="font-bold">50%</span> &le;3 days &nbsp;·&nbsp; <span className="font-bold">72%</span> &le;1 week &nbsp;·&nbsp; median <span className="font-bold">3.5d</span> &nbsp;·&nbsp; mean <span className="font-bold">7.7d</span> &nbsp;·&nbsp; longest resurrected lead: <span className="font-bold">83 days</span>
+          </p>
+        </div>
+
+        <p className="text-xs text-muted-foreground text-center mb-16">
+          Closed-won records from a live client account, anonymized. One engagement window; excludes 30 records with incomplete or inconsistent date fields.
+        </p>
+
+        <div className="mb-6">
+          <p className="text-xs font-bold tracking-widest uppercase text-muted-foreground mb-3">Hear the machine</p>
+          <AudioPlayer />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/NurtureAnatomy.tsx
+```tsx
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+
+const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+type ChipKind = 'sms' | 'call' | 'vm' | 'email' | 'booking' | 'close' | 'offer';
+
+function Chip({ kind, text, onClick }: { kind: ChipKind, text: string, onClick?: () => void }) {
+  const isOffer = kind === 'offer';
+  const isClose = kind === 'close';
+  
+  let className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-border bg-card text-foreground cursor-pointer hover:border-primary/50 transition-colors";
+  if (isOffer) {
+    className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-amber-500/20 bg-amber-500/10 text-amber-500 cursor-pointer hover:border-amber-500/50 transition-colors";
+  } else if (isClose) {
+    className = "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium border border-primary/20 bg-primary/10 text-primary cursor-pointer hover:border-primary/50 transition-colors";
+  }
+
+  const Icon = () => {
+    switch(kind) {
+      case 'sms': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path><line x1="9" y1="10" x2="15" y2="10"></line><line x1="9" y1="14" x2="15" y2="14"></line></svg>;
+      case 'call': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>;
+      case 'vm': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path><circle cx="15" cy="8" r="1"></circle><circle cx="18" cy="8" r="1"></circle><circle cx="21" cy="8" r="1"></circle></svg>;
+      case 'email': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>;
+      case 'booking': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>;
+      case 'close': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>;
+      case 'offer': return <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>;
+      default: return null;
+    }
+  }
+
+  return (
+    <button onClick={onClick} className={className}>
+      <Icon />
+      <span>{text}</span>
+    </button>
+  );
+}
+
+export default function NurtureAnatomy() {
+  const [activeMessage, setActiveMessage] = useState<string | null>(null);
+
+  const messages = {
+    "sms1": "Hey Jordan, Alex from the studio here. Founding memberships just opened at the lowest rate we will ever offer, and spots are limited. Want me to hold one for you?",
+    "sms2": "Jordan, founders lock this rate for life. After we open, everyone else pays more. You won't. Plus founders-only perks and first access. Be part of the original group: [link]",
+    "sms3": "Quick update. Founding spots are moving faster than expected and more than two thirds are gone. When the cap hits, pricing steps up and this closes for good: [link]",
+    "sms4": "Jordan, founding members shape what this place becomes from day one. There is something powerful about being first. We only do this once: [link]",
+    "sms5": "This is it. Current founding prices close this week and we will never offer this rate again! Book here or just reply and I'll reach out personally: [link]",
+    "vm": "Hey Jordan, Alex again. Shot you a text about the founders rate, it steps up as spots fill so don't sit on it too long. Text me back whenever, easiest is the link I sent.",
+    "sms3_cold": "Jordan, we're putting together the final schedule before opening. Any questions I can answer?",
+    "sms_cold": "Checking in one last time, Jordan. Still want to lock a spot?",
+    "offer": "Jordan, you've got a short window on something we don't offer publicly. Lock it before Sunday and you qualify for founders status after we open. After Sunday both close: [link]",
+    "book_confirm": "Locked in for Thursday at 5:30. It's a quick one, 10 minutes. Talk then. - Alex",
+    "book_day": "Looking forward to tomorrow at 5:30, Jordan.",
+    "book_hour": "See you in an hour. I'll call you at 5:30 sharp."
+  };
+
+  const handleToggle = (id: string) => {
+    setActiveMessage(prev => prev === id ? null : id);
+  };
+
+  const MessagePanel = ({ id }: { id: string }) => (
+    <AnimatePresence>
+      {activeMessage === id && (
+        <motion.div
+          initial={{ opacity: 0, height: 0, marginTop: 0 }}
+          animate={{ opacity: 1, height: "auto", marginTop: 12 }}
+          exit={{ opacity: 0, height: 0, marginTop: 0 }}
+          className="overflow-hidden"
+        >
+          <div className="bg-[#222] text-white rounded-2xl rounded-tl-sm p-4 text-sm w-fit max-w-xl">
+            {messages[id as keyof typeof messages]}
+          </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+
+  return (
+    <section id="nurture" className="px-6 md:px-12 py-32 bg-background border-y border-border/50">
+      <div className="max-w-4xl mx-auto">
+        <div className="mb-20">
+          <p className="text-xs font-bold tracking-widest uppercase text-primary mb-4">The life of a lead</p>
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+            From first text to founding member, including the leads that take 80 days to say yes.
+          </h2>
+        </div>
+
+        <div className="relative border-l-2 border-border ml-16 pl-8 pb-12 space-y-16">
+          
+          {/* Phase 1 */}
+          <motion.div
+            initial={prefersReducedMotion ? {} : { opacity: 0, x: -16 }}
+            whileInView={prefersReducedMotion ? {} : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: 0 }}
+            className="relative"
+          >
+            <div className="absolute -left-[41px] top-1.5 w-3 h-3 rounded-full bg-border" />
+            <div className="flex flex-col md:flex-row gap-6 md:gap-12">
+              <div className="w-32 shrink-0">
+                <div className="text-sm font-bold text-foreground">Day 1</div>
+                <div className="text-xs text-muted-foreground mt-1">The first hour and the first day</div>
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap gap-2">
+                  <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms1')} />
+                  <Chip kind="call" text="Call" />
+                  <Chip kind="call" text="Call" />
+                </div>
+                <MessagePanel id="sms1" />
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                  Text and dial inside the first minute. A second dial before day one ends.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Phase 2 */}
+          <motion.div
+            initial={prefersReducedMotion ? {} : { opacity: 0, x: -16 }}
+            whileInView={prefersReducedMotion ? {} : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: 0 }}
+            className="relative"
+          >
+            <div className="absolute -left-[41px] top-1.5 w-3 h-3 rounded-full bg-border" />
+            <div className="flex flex-col md:flex-row gap-6 md:gap-12">
+              <div className="w-32 shrink-0">
+                <div className="text-sm font-bold text-foreground">Days 2 to 14</div>
+                <div className="text-xs text-muted-foreground mt-1">The active nurture</div>
+              </div>
+              <div className="flex-1">
+                <div className="space-y-3">
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 2</span>
+                    <Chip kind="call" text="Call" />
+                    <Chip kind="call" text="Call" />
+                    <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms2')} />
+                  </div>
+                  <MessagePanel id="sms2" />
+                  
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 4</span>
+                    <Chip kind="call" text="Call" />
+                    <Chip kind="vm" text="Voicemail" onClick={() => handleToggle('vm')} />
+                  </div>
+                  <MessagePanel id="vm" />
+
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 5</span>
+                    <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms3')} />
+                  </div>
+                  <MessagePanel id="sms3" />
+
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 6</span>
+                    <Chip kind="call" text="Call" />
+                  </div>
+
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 8</span>
+                    <Chip kind="call" text="Call" />
+                    <Chip kind="vm" text="Voicemail" onClick={() => handleToggle('vm')} />
+                    <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms4')} />
+                  </div>
+                  <MessagePanel id="sms4" />
+
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 10</span>
+                    <Chip kind="call" text="Call" />
+                  </div>
+
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 12</span>
+                    <Chip kind="call" text="Call" />
+                    <Chip kind="vm" text="Voicemail" onClick={() => handleToggle('vm')} />
+                    <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms5')} />
+                  </div>
+                  <MessagePanel id="sms5" />
+
+                  <div className="flex items-center flex-wrap gap-2">
+                    <span className="text-[10px] text-muted-foreground/60 uppercase mr-2 w-10">Day 14</span>
+                    <Chip kind="call" text="Call" />
+                  </div>
+                </div>
+
+                <p className="mt-6 text-sm text-muted-foreground leading-relaxed">
+                  Two dials on day one, two on day two, then a dial every other day through day 14, with texts and voicemail drops mixed in the whole way. Messages escalate only when the lead does not act. Clicking the calendar link at any point exits the drip and books the call.
+                </p>
+
+                <div className="flex items-center gap-2 mt-4">
+                  <div className="w-8 h-px bg-primary" />
+                  <svg width="8" height="12" viewBox="0 0 8 12"><path d="M0 0 L8 6 L0 12" fill="none" stroke="#2BF0A6" strokeWidth="1.5"/></svg>
+                  <span className="text-xs text-primary font-medium">Clicked at any point: booking (skip to Phase 5)</span>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Phase 3 */}
+          <motion.div
+            initial={prefersReducedMotion ? {} : { opacity: 0, x: -16 }}
+            whileInView={prefersReducedMotion ? {} : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: 0 }}
+            className="relative"
+          >
+            <div className="absolute -left-[41px] top-1.5 w-3 h-3 rounded-full bg-border" />
+            <div className="flex flex-col md:flex-row gap-6 md:gap-12">
+              <div className="w-32 shrink-0">
+                <div className="text-sm font-bold text-foreground">Day 14+</div>
+                <div className="text-xs text-muted-foreground mt-1">Cold nurture</div>
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap gap-2">
+                  <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms3_cold')} />
+                  <Chip kind="email" text="Email" />
+                  <Chip kind="sms" text="SMS" onClick={() => handleToggle('sms_cold')} />
+                </div>
+                <MessagePanel id="sms3_cold" />
+                <MessagePanel id="sms_cold" />
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                  After 14 days without a booking, the lead moves to a cold nurture. Lower frequency, still alive, still owned by the same rep.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Phase 4 */}
+          <motion.div
+            initial={prefersReducedMotion ? {} : { opacity: 0, x: -16 }}
+            whileInView={prefersReducedMotion ? {} : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: 0 }}
+            className="relative"
+          >
+            <div className="absolute -left-[41px] top-1.5 w-3 h-3 rounded-full bg-border" />
+            <div className="flex flex-col md:flex-row gap-6 md:gap-12">
+              <div className="w-32 shrink-0">
+                <div className="text-sm font-bold text-foreground">Throughout</div>
+                <div className="text-xs text-muted-foreground mt-1">Offer drops and scoop-ups</div>
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap gap-2">
+                  <Chip kind="offer" text="Offer drop" onClick={() => handleToggle('offer')} />
+                </div>
+                <MessagePanel id="offer" />
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                  Every new offer re-enters the entire pipeline, cold leads included. This is what wakes up 60 and 80 day old leads in the final weeks.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Phase 5 */}
+          <motion.div
+            initial={prefersReducedMotion ? {} : { opacity: 0, x: -16 }}
+            whileInView={prefersReducedMotion ? {} : { opacity: 1, x: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.4, delay: 0 }}
+            className="relative"
+          >
+            <div className="absolute -left-[41px] top-1.5 w-3 h-3 rounded-full bg-primary" />
+            <div className="flex flex-col md:flex-row gap-6 md:gap-12">
+              <div className="w-32 shrink-0">
+                <div className="text-sm font-bold text-primary">Booking</div>
+                <div className="text-xs text-muted-foreground mt-1">Booking and close</div>
+              </div>
+              <div className="flex-1">
+                <div className="flex flex-wrap gap-2">
+                  <Chip kind="sms" text="Confirm" onClick={() => handleToggle('book_confirm')} />
+                  <Chip kind="sms" text="Day before" onClick={() => handleToggle('book_day')} />
+                  <Chip kind="sms" text="Hour before" onClick={() => handleToggle('book_hour')} />
+                  <Chip kind="call" text="Call" />
+                  <Chip kind="close" text="Close" />
+                </div>
+                <MessagePanel id="book_confirm" />
+                <MessagePanel id="book_day" />
+                <MessagePanel id="book_hour" />
+                <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
+                  Three reminders from the rep's own number, then the call. About 80% of shows close. A show that doesn't close gets a same-day recap text and a 48-hour follow-up dial, and stays live for every offer drop.
+                </p>
+              </div>
+            </div>
+          </motion.div>
+
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/Handoff.tsx
+```tsx
+export default function Handoff() {
+  return (
+    <section id="handoff" className="px-6 md:px-12 py-32 bg-card/40 border-t border-border">
+      <div className="max-w-5xl mx-auto">
+        <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-16 text-center text-foreground">What happens after the campaign.</h2>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
+          <div className="bg-card border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors group">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <div className="w-4 h-4 bg-primary rounded-full"></div>
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-4">Open with momentum</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Every lead gets pushed into the studio through day 30, converting at founding rates. The opening is the conversion event, not the finish line.
+            </p>
+          </div>
+
+          <div className="bg-card border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors group">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-4">Everything transfers</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              Every call recording, every conversation, every data point. The owner's team inherits a warm book, not a cold start.
+            </p>
+          </div>
+
+          <div className="bg-card border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors group">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-4">Your team finishes ready</h3>
+            <p className="text-muted-foreground leading-relaxed">
+              The GM is inside the campaign from day one: same threads, same dashboard, same playbook. By opening day they know which offers converted, what the market responded to, and exactly who their members are. The handoff is a baton pass, not a briefing.
+            </p>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <blockquote className="text-3xl md:text-5xl text-foreground font-medium tracking-tight italic inline-block relative">
+            <span className="text-primary">"</span>Open with members. Open with momentum. Open profitable.<span className="text-primary">"</span>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+```
+
+## FILE: src/components/funnel/sections/FinalCTA.tsx
+```tsx
+import logoIcon from "@assets/_R__icon_1781045036202.png";
+
+export default function FinalCTA() {
+  const currentYear = new Date().getFullYear();
+
+  return (
+    <section id="cta" className="relative flex flex-col items-center justify-center px-6 md:px-12 pt-32 pb-12 overflow-hidden bg-background">
+      <div className="absolute inset-0 bg-primary/5 pointer-events-none" style={{ maskImage: 'radial-gradient(ellipse at center, black, transparent 70%)' }}></div>
+
+      <div className="max-w-4xl text-center space-y-12 relative z-10 mb-32">
+        <h2 className="text-5xl md:text-7xl font-bold tracking-tighter text-foreground leading-[1.1]">
+          Your next opening doesn't have to start at <span className="text-primary">zero.</span>
+        </h2>
+
+        <div className="flex justify-center items-center pt-8">
+          <button
+            onClick={() => {
+              document.getElementById('bethelead')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="text-muted-foreground hover:text-primary font-medium text-lg transition-colors flex items-center gap-2 px-6 py-4"
+          >
+            Run the funnel again <span className="text-xl">→</span>
+          </button>
+        </div>
+      </div>
+
+      <footer className="w-full max-w-6xl border-t border-border pt-8 mt-auto flex flex-col md:flex-row items-center justify-center gap-4 text-muted-foreground text-sm font-mono">
+        <img src={logoIcon} alt="Revryze Icon" className="h-6 w-auto grayscale opacity-50" />
+        <div>Revryze · Pre-sales as a service · {currentYear}</div>
+      </footer>
+    </section>
+  );
+}
+
+```
+
+## FILE: REFERENCE ONLY — App.tsx (shows canonical section order; adapt into the /funnel route, do not replace the site's App)
+```tsx
+import { useEffect } from "react";
+import { ThemeProvider } from "next-themes";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { Toaster } from "@/components/ui/toaster";
+import { TooltipProvider } from "@/components/ui/tooltip";
+
+import TheRail from "./components/TheRail";
+import Hero from "./components/sections/Hero";
+import TheMachine from "./components/sections/TheMachine";
+import FunnelSection from "./components/sections/FunnelSection";
+import Timeline from "./components/sections/Timeline";
+import BeTheLead from "./components/sections/BeTheLead";
+import DataSection from "./components/sections/DataSection";
+import NurtureAnatomy from "./components/sections/NurtureAnatomy";
+import Handoff from "./components/sections/Handoff";
+import FinalCTA from "./components/sections/FinalCTA";
+
+const queryClient = new QueryClient();
+
+function AppContent() {
+  useEffect(() => {
+    document.documentElement.classList.add('dark');
+  }, []);
+
+  return (
+    <div className="min-h-[100dvh] w-full bg-background text-foreground selection:bg-primary/30 relative overflow-x-hidden">
+      <TheRail />
+      <main className="md:pl-28 lg:pl-32">
+        <Hero />
+        <TheMachine />
+        <FunnelSection />
+        <Timeline />
+        <BeTheLead />
+        <DataSection />
+        <NurtureAnatomy />
+        <Handoff />
+        <FinalCTA />
+      </main>
+    </div>
+  );
+}
+
+function App() {
+  return (
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider attribute="class" defaultTheme="dark" enableSystem={false}>
+        <TooltipProvider>
+          <AppContent />
+          <Toaster />
+        </TooltipProvider>
+      </ThemeProvider>
+    </QueryClientProvider>
+  );
+}
+
+export default App;
+
+```
+
+## FILE: MERGE INTO GLOBAL STYLESHEET — index.css
+```css
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-primary-border: var(--primary-border);
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-secondary-border: var(--secondary-border);
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-muted-border: var(--muted-border);
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-accent-border: var(--accent-border);
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-destructive-border: var(--destructive-border);
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-primary-border: var(--sidebar-primary-border);
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-accent-border: var(--sidebar-accent-border);
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+  --font-mono: var(--app-font-mono);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --mint: #2BF0A6;
+  --ink: #060807;
+  --carbon: #101513;
+  --bone: #F4F6F4;
+  --slate: #8FA39A;
+  --amber: #F0B429;
+  --font-display: 'Space Grotesk', sans-serif;
+
+  --button-outline: rgba(0,0,0, .10);
+  --badge-outline: rgba(0,0,0, .05);
+
+  --opaque-button-border-intensity: -8;
+
+  --elevate-1: rgba(0,0,0, .03);
+  --elevate-2: rgba(0,0,0, .08);
+
+  --background: 150 14% 4%;
+  --foreground: 120 11% 96%;
+  --card: 150 14% 7%;
+  --card-foreground: 120 11% 96%;
+  --card-border: 150 10% 12%;
+  --border: 150 10% 14%;
+  --input: 150 10% 18%;
+  --ring: 156 83% 56%;
+  --primary: 156 83% 56%;
+  --primary-foreground: 150 14% 4%;
+  --secondary: 150 14% 10%;
+  --secondary-foreground: 120 11% 96%;
+  --muted: 150 12% 10%;
+  --muted-foreground: 163 14% 60%;
+  --accent: 156 83% 56%;
+  --accent-foreground: 150 14% 4%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --popover: 150 14% 7%;
+  --popover-foreground: 120 11% 96%;
+  --popover-border: 150 10% 14%;
+  --sidebar: 150 14% 6%;
+  --sidebar-foreground: 120 11% 96%;
+  --sidebar-border: 150 10% 12%;
+  --sidebar-primary: 156 83% 56%;
+  --sidebar-primary-foreground: 150 14% 4%;
+  --sidebar-accent: 150 14% 10%;
+  --sidebar-accent-foreground: 120 11% 96%;
+  --sidebar-ring: 156 83% 56%;
+  --chart-1: 156 83% 56%;
+  --chart-2: 163 14% 60%;
+  --chart-3: 44 85% 56%;
+  --chart-4: 150 14% 20%;
+  --chart-5: 156 60% 40%;
+
+  --app-font-sans: 'Inter', sans-serif;
+  --app-font-serif: Georgia, serif;
+  --app-font-mono: Menlo, monospace;
+  --radius: .5rem; 
+  --tracking-normal: 0em;
+  --spacing: 0.25rem;
+}
+
+.dark {
+  --button-outline: rgba(255,255,255, .10);
+  --badge-outline: rgba(255,255,255, .05);
+  --opaque-button-border-intensity: 9;
+  --elevate-1: rgba(255,255,255, .04);
+  --elevate-2: rgba(255,255,255, .09);
+
+  --background: 150 14% 4%;
+  --foreground: 120 11% 96%;
+  --card: 150 14% 7%;
+  --card-foreground: 120 11% 96%;
+  --card-border: 150 10% 12%;
+  --border: 150 10% 14%;
+  --input: 150 10% 18%;
+  --ring: 156 83% 56%;
+  --primary: 156 83% 56%;
+  --primary-foreground: 150 14% 4%;
+  --secondary: 150 14% 10%;
+  --secondary-foreground: 120 11% 96%;
+  --muted: 150 12% 10%;
+  --muted-foreground: 163 14% 60%;
+  --accent: 156 83% 56%;
+  --accent-foreground: 150 14% 4%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --popover: 150 14% 7%;
+  --popover-foreground: 120 11% 96%;
+  --popover-border: 150 10% 14%;
+  --sidebar: 150 14% 6%;
+  --sidebar-foreground: 120 11% 96%;
+  --sidebar-border: 150 10% 12%;
+  --sidebar-primary: 156 83% 56%;
+  --sidebar-primary-foreground: 150 14% 4%;
+  --sidebar-accent: 150 14% 10%;
+  --sidebar-accent-foreground: 120 11% 96%;
+  --sidebar-ring: 156 83% 56%;
+  --chart-1: 156 83% 56%;
+  --chart-2: 163 14% 60%;
+  --chart-3: 44 85% 56%;
+  --chart-4: 150 14% 20%;
+  --chart-5: 156 60% 40%;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+```

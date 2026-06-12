@@ -10,10 +10,10 @@ import Services from "@/pages/Services";
 import CaseStudies from "@/pages/CaseStudies";
 import About from "@/pages/About";
 import Apply from "@/pages/Apply";
+import FunnelPage from "@/pages/FunnelPage";
 import NotFound from "@/pages/not-found";
 
 const Simulator = lazy(() => import("@/pages/Simulator"));
-const Funnel = lazy(() => import("@/pages/Funnel"));
 const LaunchLab = lazy(() => import("@/pages/LaunchLab"));
 
 const queryClient = new QueryClient();
@@ -41,9 +41,7 @@ function Router() {
       <Switch>
         <Route path="/" component={Home} />
         {/* Spine pages */}
-        <Route path="/funnel">
-          <Suspense fallback={suspenseFallback}><Funnel /></Suspense>
-        </Route>
+        <Route path="/funnel" component={FunnelPage} />
         <Route path="/results" component={CaseStudies} />
         <Route path="/services" component={Services} />
         <Route path="/launch-lab">

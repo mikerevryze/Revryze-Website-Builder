@@ -62,8 +62,10 @@
   --bone: #F4F6F4;
   --slate: #8FA39A;
   --signal-amber: #F0B429;
+  --amber: #F0B429;
   --failure-red: #ef4444;
   --border-subtle: #1c2821;
+  --font-display: 'Space Grotesk', sans-serif;
 
   /* Tailwind/shadcn token mapping — all dark */
   --button-outline: rgba(255,255,255, .10);
@@ -120,7 +122,7 @@
     background-color: var(--ink);
     color: var(--bone);
   }
-  h1, h2, h3, .font-display {
+  h1, h2, h3, h4, h5, h6, .font-display {
     font-family: var(--app-font-display);
   }
 }

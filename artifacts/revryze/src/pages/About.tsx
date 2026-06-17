@@ -33,6 +33,20 @@ export default function About() {
       transition={{ duration: 0.15 }}
     >
       <Layout>
+        {/* Insight lead */}
+        <Section className="py-20 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="max-w-3xl">
+              <p
+                className="text-3xl md:text-4xl font-bold leading-snug"
+                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+              >
+                After helping scale hundreds of locations, we kept seeing the same expensive mistake treated as normal. Operators opened their doors before any revenue existed, then spent months paying to stay open. We built Revryze to end that.
+              </p>
+            </div>
+          </div>
+        </Section>
+
         {/* Intro */}
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">

@@ -31,7 +31,7 @@ function Section({ children, className = "", style }: { children: React.ReactNod
 export default function Home() {
   useSEO(
     "Revryze | Pre-sale agency for franchise brands",
-    "Open with paying members, guaranteed. We sell founding memberships during your 12 to 16 week construction window."
+    "Most operators think opening day is when revenue begins. Revryze sells founding memberships during construction so you open with paying members, guaranteed."
   );
 
   const [paused, setPaused] = useState(false);
@@ -83,7 +83,7 @@ export default function Home() {
                   className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
                   style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
                 >
-                  Open with paying members, guaranteed.
+                  Most operators think opening day is when revenue begins. We don't.
                 </motion.h1>
                 <motion.p
                   initial={{ opacity: 0, y: 20 }}
@@ -92,36 +92,31 @@ export default function Home() {
                   className="text-xl mb-10 leading-relaxed"
                   style={{ color: "var(--slate)" }}
                 >
-                  We sell founding memberships during your 12 to 16 week construction window, so your location opens at break-even, not burning cash.
+                  We sell founding memberships during your 12 to 16 week build, so you open with members, cash flow, and a waitlist instead of an empty room.
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="flex flex-col sm:flex-row gap-4"
+                  className="flex flex-col sm:flex-row items-center gap-4"
                 >
-                  <Link href="/funnel">
+                  <Link href="/apply">
                     <Button
                       size="lg"
                       className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
                       style={{ backgroundColor: "var(--mint)", color: "#000" }}
                     >
-                      See the funnel
-                    </Button>
-                  </Link>
-                  <Link href="/apply">
-                    <Button
-                      variant="outline"
-                      size="lg"
-                      className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
-                      style={{
-                        borderColor: "var(--border-subtle)",
-                        color: "var(--bone)",
-                        backgroundColor: "transparent",
-                      }}
-                    >
                       Apply
                     </Button>
+                  </Link>
+                  <Link
+                    href="/funnel"
+                    className="text-base font-medium underline-offset-4 hover:underline transition-colors"
+                    style={{ color: "var(--slate)" }}
+                    onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
+                    onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
+                  >
+                    See how it works →
                   </Link>
                 </motion.div>
               </div>
@@ -219,15 +214,20 @@ export default function Home() {
         <Section className="py-32 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
-              <h2
-                className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                Most locations open empty.
-              </h2>
-              <p className="text-xl max-w-2xl mx-auto" style={{ color: "var(--slate)" }}>
-                The industry accepts massive first-year losses as normal. It shouldn't be.
-              </p>
+              <div className="max-w-3xl mx-auto mb-10">
+                <p
+                  className="text-3xl md:text-4xl font-bold leading-snug mb-6"
+                  style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+                >
+                  You finally get your certificate of occupancy.<br />
+                  Your team is fired up. You unlock the doors.<br />
+                  And no one walks in.<br />
+                  <span style={{ color: "var(--slate)", fontWeight: 400 }}>That is how most studios open.</span>
+                </p>
+                <p className="text-lg" style={{ color: "var(--slate)" }}>
+                  The numbers behind that quiet opening:
+                </p>
+              </div>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
@@ -276,7 +276,7 @@ export default function Home() {
                 How it works
               </h2>
               <p className="text-xl" style={{ color: "var(--slate)" }}>
-                A ruthless, staged approach to acquiring recurring revenue before you open.
+                A disciplined, staged approach to acquiring recurring revenue before you open.
               </p>
             </div>
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">

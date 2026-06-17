@@ -1,0 +1,80 @@
+# REVRYZE.COM — REVISION PROMPT (ROUND 7): POSITIONING & EMOTION COPY PASS
+
+This is a copy and light-structure pass on the existing site. No new pages, no design-system changes, no routing changes. Touch only the files and strings named below. Keep all existing styling, layout, animation, and components intact unless a change is explicitly described.
+
+## VOICE RULES (apply to every line you write or edit in this round)
+- No em dashes anywhere. Use periods, commas, or "so" / "and" instead.
+- No generic AI marketing prose. No "it's not X, it's Y" constructions. No "imagine if," "unlock," "elevate," "transform," "supercharge," "game-changer." Operator voice: plain, declarative, specific.
+- Sentence case in body copy.
+- Audience note that shapes word choice: the buyer ranges from sophisticated franchisors and large multi-unit franchisees down to first-time single-unit franchisees who are NOT marketing-sophisticated. Copy must land for the unsophisticated reader. Never assume the reader knows or cares what a "funnel" is on the main path. Funnel and system depth is opt-in, not required reading.
+
+---
+
+## CHANGE 1 — ONE HERO MESSAGE (Home hero, `src/pages/Home.tsx`)
+
+The site currently spreads four competing messages (open with paying members / stop paying to stay open / guaranteed / revenue starts before opening day). Make ONE the hero and let the rest become supporting copy deeper down.
+
+In the Home hero (around lines 80 to 96):
+- Replace the H1 text `Open with paying members, guaranteed.` with:
+  **Most operators think opening day is when revenue begins. We don't.**
+- Replace the subhead paragraph (currently "We sell founding memberships during your 12 to 16 week construction window, so your location opens at break-even, not burning cash.") with:
+  **We sell founding memberships during your 12 to 16 week build, so you open with members, cash flow, and a waitlist instead of an empty room.**
+- Also update the SEO/meta description string near the top of the file (currently around line 34, the "Open with paying members, guaranteed..." string) to lead with the new positioning: **"Most operators think opening day is when revenue begins. Revryze sells founding memberships during construction so you open with paying members, guaranteed."**
+
+The other three messages ("open with paying members," "stop paying to stay open," "guaranteed," "revenue before opening day") stay on the site as supporting lines in their existing sections (Problem, Guarantee, stat cards). Do not delete them. They now reinforce the hero rather than compete with it. If any of them currently appears as a large standalone headline elsewhere that rivals the hero, demote it to body or subhead weight so the hero is clearly the one big idea.
+
+---
+
+## CHANGE 2 — HERO CTAs (Home hero, `src/pages/Home.tsx`)
+
+Currently the hero has a primary "See the funnel" button linking to /funnel and a secondary "Apply" button. Swap their roles and wording:
+- PRIMARY button: label **Apply**, links to `/apply`, keeps the filled mint style (the style currently on the "See the funnel" button).
+- SECONDARY: make this a quiet text link, NOT a big outline button. Label **See how it works →**, links to `/funnel`. Style it as a subtle link (slate color, hover to mint, underline-on-hover is fine), sized smaller than the primary, placed next to or just under the Apply button. It should read as an optional "go deeper" path for people who want detail, not a co-equal call to action.
+
+Rationale to honor: a first-time franchisee should see one obvious action (Apply). The franchisor who wants to inspect the machine will take the quieter "see how it works" link into the funnel page on their own. Do not put a funnel or "how it works" CTA in the top navigation bar; the nav stays exactly as it is (The Funnel, Results, Services, Launch Lab, About, Apply).
+
+---
+
+## CHANGE 3 — ADD THE EMOTIONAL OPENING TO THE PROBLEM SECTION (Home, `src/pages/Home.tsx`)
+
+The Problem section currently opens with burn data. Add a short emotional scene as the FIRST thing in that section, immediately above the existing data/stat cards. Story first, then the data proves it. Use this copy, set in larger display type (smaller than the hero, larger than body, e.g. text-3xl to text-4xl, var(--app-font-display), bone color), with the sentences broken across lines for pacing:
+
+> You finally get your certificate of occupancy.
+> Your team is fired up. You unlock the doors.
+> And no one walks in.
+> That is how most studios open.
+
+Then a one line transition in body/slate before the existing burn stats:
+> The numbers behind that quiet opening:
+
+Keep all existing Problem-section data, stat cards, and styling exactly as they are, now sitting underneath this opening. Do not duplicate this scene anywhere else on the site (it lives only here).
+
+---
+
+## CHANGE 4 — ABOUT PAGE LEADS WITH THE INSIGHT, NOT CREDENTIALS (`src/pages/About.tsx`)
+
+The About page currently leads with Mike's credentials/stats. Add an insight-led opening ABOVE the existing credential content so the page reads as the origin of an idea, then backs it with credentials. Use this copy as the lead (display type, consistent with other section intros):
+
+> After helping scale hundreds of locations, we kept seeing the same expensive mistake treated as normal. Operators opened their doors before any revenue existed, then spent months paying to stay open. We built Revryze to end that.
+
+Keep the existing credential stats and founder bio below this (the "100+ locations scaled," exits, ops experience cards, Mike's photo and story). They now serve as proof under the insight. Do not remove the credentials, just reorder so the insight comes first. Keep the headshot where it works visually.
+
+---
+
+## CHANGE 5 — REMOVE "RUTHLESS" (`src/pages/Home.tsx`, line ~279)
+
+Find the line: `A ruthless, staged approach to acquiring recurring revenue before you open.`
+Replace with: `A disciplined, staged approach to acquiring recurring revenue before you open.`
+("ruthless" is off-brand. If the word "ruthless" appears anywhere else on the site, replace each instance with "disciplined" or remove it, keeping the sentence natural.)
+
+---
+
+## ACCEPTANCE
+- Home hero H1 is the "opening day" reframe and is the single largest message on the site; no other headline rivals it.
+- Hero primary action is Apply; "See how it works" is a quiet secondary link to /funnel, not a button, and not in the nav.
+- The Problem section opens with the empty-room scene, then the existing data follows. The scene appears only once on the site.
+- About opens with the insight paragraph, credentials follow.
+- The word "ruthless" appears nowhere on the site.
+- No em dashes in any edited copy. No generic AI phrasing.
+- No design, layout, routing, or component changes beyond the copy and the hero CTA restyle described. All other pages untouched.
+- `pnpm run typecheck` and `pnpm run build` pass.

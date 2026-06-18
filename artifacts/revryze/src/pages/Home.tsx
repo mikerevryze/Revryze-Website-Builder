@@ -48,7 +48,7 @@ export default function Home() {
   const statsRef = useRef(null);
   const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
 
-  const stat1 = useCountUp(250, 1500, statsInView);
+  const stat1 = useCountUp(150, 1500, statsInView);
   const stat2 = useCountUp(35, 1500, statsInView);
   const stat3 = useCountUp(10, 1500, statsInView);
 
@@ -133,7 +133,7 @@ export default function Home() {
                   style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
                 >
                   {[
-                    { label: "Founding members per opening", value: `${stat1}–300`, accent: stat1 >= 250 },
+                    { label: "Founding members per opening", value: `${stat1}–300`, accent: stat1 >= 150 },
                     { label: "Median lead-to-sale", value: "3.5 days", accent: false },
                     { label: "Average ROI on engagement", value: `${stat3}×+`, accent: false },
                   ].map((item, i) => (

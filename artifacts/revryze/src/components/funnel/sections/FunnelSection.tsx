@@ -81,14 +81,14 @@ const stages = [
   {
     id: 5,
     label: "Founding members",
-    subline: "250 to 300 before the doors open",
+    subline: "150 to 300 before the doors open",
     widthPct: 16,
     heading: "Founding members",
     body: (
       <div className="space-y-6">
         <p>Founding pricing is the lowest rate the studio will ever offer. As memberships sell, the rate steps up, and once the studio opens, founding pricing closes for good and never comes back. The price structure creates the urgency. The team just has to tell the truth about it.</p>
         <p>The close is prescriptive. The rep has been asking questions since the first conversation, and on the call they recommend one membership built around those answers. One option, presented with confidence. A confused mind makes no decisions, so we never hand a lead decision fatigue.</p>
-        <p>After purchase, the member enters the owner's community pipeline: build updates, social proof, early access. That communication holds 250 people who bought a membership to a studio that does not exist yet.</p>
+        <p>After purchase, the member enters the owner's community pipeline: build updates, social proof, early access. That communication holds the people who bought a membership to a studio that does not exist yet.</p>
         <p>Leads don't expire. Every new offer that enters the market goes out to the whole pipeline, including people who went quiet weeks ago. The wake-up effect in the data section is this mechanic working.</p>
       </div>
     )

@@ -38,7 +38,7 @@ export default function Hero() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 pt-12 border-t border-border/50">
           <div className="flex flex-col space-y-2 border-l-2 border-primary/30 pl-6">
             <div className="text-5xl text-foreground font-bold tracking-tight tabular-nums">
-              250–300
+              150–300
             </div>
             <p className="text-base text-muted-foreground leading-snug">founding members per opening, before the doors open</p>
           </div>

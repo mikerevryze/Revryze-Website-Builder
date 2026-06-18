@@ -15,7 +15,7 @@ import FinalCTA from "@/components/funnel/sections/FinalCTA";
 export default function Funnel() {
   useSEO(
     "Revryze | The Prelaunch Funnel",
-    "How Revryze sells 250 to 300 founding memberships before a studio opens its doors."
+    "How Revryze sells 150 to 300 founding memberships before a studio opens its doors."
   );
 
   useEffect(() => {

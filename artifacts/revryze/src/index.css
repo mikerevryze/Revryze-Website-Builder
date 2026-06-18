@@ -130,6 +130,18 @@
   100% { transform: translateX(-50%); }
 }
 
+.carousel-logo {
+  height: 40px;
+  width: auto;
+  filter: grayscale(100%) brightness(0) invert(0.72);
+  opacity: 0.7;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.carousel-logo:hover {
+  filter: none;
+  opacity: 1;
+}
+
 @keyframes rail-pulse {
   0%, 100% { opacity: 0.6; transform: scale(1); box-shadow: 0 0 8px 2px #2BF0A6; }
   50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 16px 4px #2BF0A6; }

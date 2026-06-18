@@ -6,10 +6,27 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useCountUp } from "@/hooks/use-count-up";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import logoDrybar from "@assets/drybar-Logo_1781741763928.webp";
+import logoHotworx from "@assets/Hotworx_1781741763927.webp";
+import logoBeem from "@assets/310aaa9b2172ae15e54ccf32b1278a80_1781741763929.webp";
+import logoTheTox from "@assets/68c8cfea25bf6d6ebdeee4e1_195768_1781741763931.webp";
+import logoSwet from "@assets/SwetStudio_(1)_1781741763930.avif";
+import logoVoda from "@assets/voda-Logo_1781741763930.webp";
+import logoPhenomenal from "@assets/pbc-Logo_1781741763926.webp";
 
-const logos = [
-  "Strong Pilates", "Drybar", "HOTWORX", "Beem Light Sauna", "The Tox",
-  "Swet Studio", "Health Hax", "Delta Crown", "Voda", "Phenomenal",
+type LogoEntry = { name: string; src?: string };
+
+const logos: LogoEntry[] = [
+  { name: "Strong Pilates" },
+  { name: "Drybar", src: logoDrybar },
+  { name: "HOTWORX", src: logoHotworx },
+  { name: "Beem Light Sauna", src: logoBeem },
+  { name: "The Tox", src: logoTheTox },
+  { name: "Swet Studio", src: logoSwet },
+  { name: "Health Hax" },
+  { name: "Delta Crown" },
+  { name: "Voda", src: logoVoda },
+  { name: "Phenomenal", src: logoPhenomenal },
 ];
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
@@ -197,13 +214,20 @@ export default function Home() {
             >
               {logos.concat(logos).map((logo, index) => (
                 <div key={index} className="flex-shrink-0 px-12 flex items-center justify-center">
-                  {/* LOGO: [Brand] — replace with <img src="/logos/[brand].png"> when owner uploads */}
-                  <span
-                    className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors"
-                    style={{ color: "var(--slate)" }}
-                  >
-                    {logo}
-                  </span>
+                  {logo.src ? (
+                    <img
+                      src={logo.src}
+                      alt={logo.name}
+                      className="carousel-logo"
+                    />
+                  ) : (
+                    <span
+                      className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors"
+                      style={{ color: "var(--slate)" }}
+                    >
+                      {logo.name}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>

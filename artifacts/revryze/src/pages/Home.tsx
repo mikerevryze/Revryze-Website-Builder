@@ -13,18 +13,17 @@ import logoTheTox from "@assets/68c8cfea25bf6d6ebdeee4e1_195768_1781741763931.we
 import logoSwet from "@assets/SwetStudio_(1)_1781741763930.avif";
 import logoVoda from "@assets/voda-Logo_1781741763930.webp";
 import logoPhenomenal from "@assets/pbc-Logo_1781741763926.webp";
+import logoStrongPilates from "@assets/Strong_Tagline_Horizonal_-_Black_1781742029749.png";
 
 type LogoEntry = { name: string; src?: string };
 
 const logos: LogoEntry[] = [
-  { name: "Strong Pilates" },
+  { name: "Strong Pilates", src: logoStrongPilates },
   { name: "Drybar", src: logoDrybar },
   { name: "HOTWORX", src: logoHotworx },
   { name: "Beem Light Sauna", src: logoBeem },
   { name: "The Tox", src: logoTheTox },
   { name: "Swet Studio", src: logoSwet },
-  { name: "Health Hax" },
-  { name: "Delta Crown" },
   { name: "Voda", src: logoVoda },
   { name: "Phenomenal", src: logoPhenomenal },
 ];

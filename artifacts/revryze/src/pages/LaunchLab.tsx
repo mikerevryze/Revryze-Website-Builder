@@ -2,10 +2,12 @@ import React, { useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Layout } from "@/components/layout/Layout";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { useSubmitLead } from "@workspace/api-client-react";
 
 const INK = "#060807";
 const CARBON = "#101513";
@@ -27,6 +29,10 @@ function Calculator() {
   const [avgValue, setAvgValue] = useState(120);
   const [fixedCosts, setFixedCosts] = useState(18000);
   const [openings, setOpenings] = useState(1);
+  const [email, setEmail] = useState("");
+  const [sent, setSent] = useState(false);
+  const [sendError, setSendError] = useState("");
+  const submitLead = useSubmitLead();
 
   const mrr = members * avgValue;
   const monthlyNet = mrr - fixedCosts;
@@ -241,7 +247,78 @@ function Calculator() {
         </div>
       </div>
 
-      <div className="mt-12 text-center">
+      {/* Email capture */}
+      <div
+        className="mt-10 rounded-2xl border p-6"
+        style={{ backgroundColor: INK, borderColor: BORDER }}
+      >
+        <label
+          className="block text-xs font-bold tracking-widest uppercase mb-3"
+          style={{ color: SLATE }}
+        >
+          Email me my numbers
+        </label>
+        {sent ? (
+          <p className="text-sm font-bold" style={{ color: MINT }}>
+            Sent — check your inbox.
+          </p>
+        ) : (
+          <form
+            onSubmit={(e) => {
+              e.preventDefault();
+              if (!email) return;
+              setSendError("");
+              submitLead.mutate(
+                {
+                  data: {
+                    source: "calculator",
+                    fields: { email, members, avgValue, fixedCosts, openings },
+                  },
+                },
+                {
+                  onSuccess: () => {
+                    setSent(true);
+                    setEmail("");
+                  },
+                  onError: () => {
+                    setSendError("Something went wrong — please try again.");
+                  },
+                }
+              );
+            }}
+            className="flex flex-col sm:flex-row gap-3"
+          >
+            <Input
+              type="email"
+              placeholder="you@yourfranchise.com"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="flex-1 rounded-xl border text-sm"
+              style={{
+                backgroundColor: INK,
+                borderColor: BORDER,
+                color: BONE,
+              }}
+            />
+            <Button
+              type="submit"
+              disabled={submitLead.isPending}
+              className="rounded-xl font-bold px-6 active:scale-[0.98] transition-transform"
+              style={{ backgroundColor: MINT, color: INK }}
+            >
+              {submitLead.isPending ? "Sending…" : "Email me my numbers"}
+            </Button>
+          </form>
+        )}
+        {sendError && (
+          <p className="mt-2 text-xs" style={{ color: "#ef4444" }}>
+            {sendError}
+          </p>
+        )}
+      </div>
+
+      <div className="mt-10 text-center">
         <Link href="/apply">
           <Button
             size="lg"

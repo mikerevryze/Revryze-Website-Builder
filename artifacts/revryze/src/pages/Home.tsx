@@ -437,11 +437,12 @@ export default function Home() {
                 We change the math for leading brands.
               </p>
             </div>
-            <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-12">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
               {[
-                { brand: "Drybar", stat: "110", label: "Founding members in 45 days" },
-                { brand: "Beem Light Sauna", stat: "170+", label: "Avg members at launch" },
-                { brand: "Swet Studio", stat: "40 → 170+", label: "Members in 60 days" },
+                { brand: "Drybar", stat: "110", label: "Founding members in 45 days", detail: "" },
+                { brand: "Beem Light Sauna", stat: "50+", label: "Openings", detail: "170+ average members at launch" },
+                { brand: "Swet Studio", stat: "40 → 170+", label: "Members in 60 days", detail: "" },
+                { brand: "Strong Pilates", stat: "300", label: "Members at launch", detail: "" },
               ].map((cs) => (
                 <div
                   key={cs.brand}
@@ -466,6 +467,11 @@ export default function Home() {
                   >
                     {cs.label}
                   </p>
+                  {cs.detail && (
+                    <p className="text-xs mt-2" style={{ color: "var(--slate)" }}>
+                      {cs.detail}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

@@ -439,22 +439,32 @@ export default function Home() {
             </div>
             <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
               {[
-                { brand: "Drybar", stat: "110", label: "Founding members in 45 days", detail: "" },
-                { brand: "Beem Light Sauna", stat: "50+", label: "Openings", detail: "170+ average members at launch" },
-                { brand: "Swet Studio", stat: "40 → 170+", label: "Members in 60 days", detail: "" },
-                { brand: "Strong Pilates", stat: "300", label: "Members at launch", detail: "" },
+                { brand: "Strong Pilates", stat: "300", label: "Members at launch", detail: "", tag: "" },
+                { brand: "Drybar", stat: "110", label: "Founding members in 45 days", detail: "", tag: "" },
+                { brand: "Beem Light Sauna", stat: "170+", label: "Avg members at launch", detail: "across 50+ openings", tag: "" },
+                { brand: "Swet Studio", stat: "40 to 170+", label: "150 memberships sold in 60 days", detail: "", tag: "Relaunch" },
               ].map((cs) => (
                 <div
                   key={cs.brand}
                   className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1"
                   style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
                 >
-                  <h3
-                    className="text-xl font-bold mb-4"
-                    style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-                  >
-                    {cs.brand}
-                  </h3>
+                  <div className="flex items-start justify-between gap-2 mb-4">
+                    <h3
+                      className="text-xl font-bold"
+                      style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+                    >
+                      {cs.brand}
+                    </h3>
+                    {cs.tag && (
+                      <span
+                        className="flex-shrink-0 text-xs font-bold tracking-widest uppercase px-2 py-0.5 rounded-full"
+                        style={{ backgroundColor: "var(--border-subtle)", color: "var(--slate)" }}
+                      >
+                        {cs.tag}
+                      </span>
+                    )}
+                  </div>
                   <div
                     className="font-mono text-3xl font-bold mb-1"
                     style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}

@@ -1,7 +1,23 @@
 import { Router, type IRouter } from "express";
+import type { Logger } from "pino";
 import { SubmitLeadBody } from "@workspace/api-zod";
 
 const router: IRouter = Router();
+
+// Fire-and-forget POST of the lead payload to a configured destination.
+// Never throws — a single failed destination must not break the response
+// to the visitor or stop the other destinations from receiving the lead.
+async function forwardLead(url: string, payload: unknown, label: string, log: Logger) {
+  try {
+    await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+  } catch (err) {
+    log.error({ err }, `Failed to forward lead to ${label}`);
+  }
+}
 
 router.post("/leads", async (req, res) => {
   const parsed = SubmitLeadBody.safeParse(req.body);
@@ -11,20 +27,25 @@ router.post("/leads", async (req, res) => {
   }
 
   const payload = parsed.data;
-  const webhookUrl = process.env["GHL_WEBHOOK_URL"];
+  const ghlWebhookUrl = process.env["GHL_WEBHOOK_URL"];
+  const n8nWebhookUrl = process.env["N8N_WEBHOOK_URL"];
 
-  if (webhookUrl) {
-    try {
-      await fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload),
-      });
-    } catch (err) {
-      req.log.error({ err }, "Failed to forward lead to GHL webhook");
-    }
+  const forwards: Promise<void>[] = [];
+
+  // CRM: forward the lead to GoHighLevel (unchanged behavior).
+  if (ghlWebhookUrl) {
+    forwards.push(forwardLead(ghlWebhookUrl, payload, "GHL webhook", req.log));
+  }
+
+  // Email notification: forward to n8n, which emails the lead to the inbox.
+  if (n8nWebhookUrl) {
+    forwards.push(forwardLead(n8nWebhookUrl, payload, "n8n webhook", req.log));
+  }
+
+  if (forwards.length === 0) {
+    req.log.info({ payload }, "No lead webhooks configured — logging lead payload");
   } else {
-    req.log.info({ payload }, "GHL_WEBHOOK_URL not set — logging lead payload");
+    await Promise.all(forwards);
   }
 
   res.json({ ok: true });

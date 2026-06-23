@@ -11,6 +11,7 @@ A full marketing website for Revryze (revryze.com) — a pre-sale agency that se
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
 - Required env: `GHL_WEBHOOK_URL` — GoHighLevel webhook URL (server-side, never exposed to client)
+- Optional env: `N8N_WEBHOOK_URL` — n8n webhook URL for lead email notifications (server-side). When set, every lead is also POSTed here; an n8n workflow (Webhook → Send Email) emails the lead to the inbox.
 - Optional env: `VITE_GHL_CALENDAR_URL` — GoHighLevel booking calendar embed URL (for /apply thank-you step)
 - Optional env: `DATABASE_URL` — Postgres connection string (not required — leads are forwarded to GHL webhook)
 
@@ -37,7 +38,7 @@ A full marketing website for Revryze (revryze.com) — a pre-sale agency that se
 ## Architecture decisions
 
 - Full dark design system everywhere: ink #060807, carbon #101513, mint #2BF0A6, bone #F4F6F4, slate #8FA39A, border-subtle #1c2821, signal-amber #F0B429, failure-red #ef4444. Space Grotesk display font. Tabular numerals for all stat figures.
-- Lead capture never requires a database — `POST /api/leads` validates with Zod, then proxies to `GHL_WEBHOOK_URL` server-side (webhook URL never exposed to client). Falls back to logging if env not set.
+- Lead capture never requires a database — `POST /api/leads` validates with Zod, then fans the lead out server-side to every configured destination in parallel: `GHL_WEBHOOK_URL` (CRM) and `N8N_WEBHOOK_URL` (email notification). Each forward is fire-and-forget — one failing destination never breaks the response or blocks the others. Falls back to logging if no webhook env is set. Webhook URLs are never exposed to the client.
 - Funnel and Simulator are lazy-loaded (`React.lazy + Suspense`). LaunchLab is also lazy-loaded.
 - Logo carousel uses pure CSS `@keyframes marquee` animation instead of embla-carousel to avoid React duplicate hook issues.
 - No prices anywhere on the site. No "coaching" or "consulting" language. Only Mike Prince as team member.

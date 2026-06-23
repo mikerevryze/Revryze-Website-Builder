@@ -60,6 +60,16 @@ function StatPanel({
 
 const caseStudies = [
   {
+    brand: "Strong Pilates",
+    stats: [
+      { label: "Members at launch", value: "300", accentColor: "var(--mint)", num: 300 },
+      { label: "Operator", value: "Multi-unit", accentColor: "var(--bone)" },
+      { label: "Result", value: "Best opening yet", accentColor: "var(--bone)" },
+    ],
+    narrative:
+      "A seasoned multi-unit Strong Pilates franchisee was opening another location in their portfolio. They had opened before, but this time they brought Revryze in to run the full pre-sale. We deployed the Revryze system end to end: offer architecture, ad buying, and member conversion. The location launched with 300 founding members, the strongest opening across their entire portfolio to date.",
+  },
+  {
     brand: "Drybar",
     stats: [
       { label: "Founding members", value: "110", accentColor: "var(--mint)", num: 110 },
@@ -68,32 +78,26 @@ const caseStudies = [
     ],
     narrative:
       "Drybar locations historically built revenue on day-of foot traffic, not pre-committed recurring members. We installed the Revryze pre-sale system, rebuilt the founding-member offer, and drove concentrated local awareness. 110 recurring members locked in before the doors opened, covering a significant portion of fixed costs from day one.",
-    quote: "The AI-assisted SMS follow-up was faster than anything our team could do manually.",
-    author: "Jackie Paynter, Drybar Franchisee",
   },
   {
     brand: "Beem Light Sauna",
     stats: [
       { label: "Avg members at launch", value: "170+", accentColor: "var(--mint)", num: 170 },
       { label: "Pre-open revenue", value: "$30K+", accentColor: "var(--bone)", num: 30 },
-      { label: "Units delivered", value: "330+", accentColor: "var(--bone)", num: 330 },
+      { label: "Openings", value: "50+", accentColor: "var(--bone)", num: 50 },
     ],
     narrative:
-      "Beem needed a repeatable playbook to ensure every new franchisee opened profitably. Revryze operates as the dedicated pre-sale arm for the franchisor, deploying the full Conversion Engineering suite across locations. Average openings now land at 170+ members, which changes the unit economics and accelerates the timeline to a second lease.",
-    quote: "Revryze fundamentally shifted our opening economics. The guarantee makes it a no-brainer for our franchisees.",
-    author: "Executive team, Beem Light Sauna",
+      "Beem needed a repeatable playbook to ensure every new franchisee opened profitably. Revryze operates as the dedicated pre-sale arm for the franchisor, deploying the full Conversion Engineering suite across locations. Across more than 50 openings, average launch numbers now land at 170+ members, which changes the unit economics and accelerates the timeline to a second lease.",
   },
   {
     brand: "Swet Studio",
     stats: [
-      { label: "Members in 60 days", value: "170+", accentColor: "var(--mint)", num: 170 },
-      { label: "Cost per lead", value: "$10.68", accentColor: "var(--bone)" },
-      { label: "Starting point", value: "40", accentColor: "var(--failure-red)", num: 40 },
+      { label: "Memberships sold in 60 days", value: "150", accentColor: "var(--mint)", num: 150 },
+      { label: "Timeline", value: "60 days", accentColor: "var(--bone)" },
+      { label: "Type", value: "Relaunch", accentColor: "var(--bone)" },
     ],
     narrative:
-      "Swet Studio came to us with a stalled pre-sale: 40 founding members signed, opening day approaching, months of cash burn ahead. We took over ad buying, rebuilt the offer architecture, and ran phone follow-up from day one. 170+ members in 60 days. The launch trajectory reversed completely.",
-    quote: "We were paralyzed. Revryze stepped in and just ran the machine. It saved our launch.",
-    author: "Founder, Swet Studio",
+      "An established Swet Studio location relaunched with Revryze running the pre-sale. We rebuilt the founding-member offer, took over ad buying, and ran phone follow-up from day one. The studio sold 150 memberships in 60 days, delivering a clean relaunch on a compressed timeline.",
   },
 ];
 
@@ -160,39 +164,15 @@ export default function CaseStudies() {
               </div>
             </Section>
 
-            {/* Narrative + quote */}
+            {/* Narrative */}
             <Section
               className="py-16 mb-8 border-b"
               style={{ borderColor: "var(--border-subtle)" }}
             >
-              <div className="container mx-auto px-4 md:px-6">
-                <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl">
-                  <div>
-                    <p className="text-lg leading-relaxed" style={{ color: "var(--slate)" }}>
-                      {study.narrative}
-                    </p>
-                  </div>
-                  <div
-                    className="rounded-3xl p-10 border relative transition-all duration-200 hover:-translate-y-1"
-                    style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                  >
-                    <div
-                      className="text-6xl absolute top-4 left-6 leading-none select-none"
-                      style={{ color: "var(--border-subtle)", fontFamily: "Georgia, serif" }}
-                    >
-                      "
-                    </div>
-                    <blockquote
-                      className="text-2xl font-bold leading-tight relative z-10 mb-6"
-                      style={{ color: "var(--bone)" }}
-                    >
-                      {study.quote}
-                    </blockquote>
-                    <div className="font-semibold" style={{ color: "var(--slate)" }}>
-                      — {study.author}
-                    </div>
-                  </div>
-                </div>
+              <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+                <p className="text-lg leading-relaxed" style={{ color: "var(--slate)" }}>
+                  {study.narrative}
+                </p>
                 <div className="mt-12 text-center">
                   <Link href="/apply">
                     <Button

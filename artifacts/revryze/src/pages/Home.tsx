@@ -442,7 +442,7 @@ export default function Home() {
                 { brand: "Strong Pilates", stat: "300", label: "Members at launch", detail: "", tag: "" },
                 { brand: "Drybar", stat: "110", label: "Founding members in 45 days", detail: "", tag: "" },
                 { brand: "Beem Light Sauna", stat: "170+", label: "Avg members at launch", detail: "across 50+ openings", tag: "" },
-                { brand: "Swet Studio", stat: "40 to 170+", label: "150 memberships sold in 60 days", detail: "", tag: "Relaunch" },
+                { brand: "Swet Studio", stat: "150", label: "Memberships sold in 60 days", detail: "", tag: "Relaunch" },
               ].map((cs) => (
                 <div
                   key={cs.brand}

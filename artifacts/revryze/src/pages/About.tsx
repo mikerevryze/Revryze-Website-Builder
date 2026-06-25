@@ -113,38 +113,6 @@ export default function About() {
           </div>
         </Section>
 
-        {/* Operator credibility stats */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-              {[
-                { label: "Locations scaled", value: "100+", color: "var(--mint)" },
-                { label: "Successful exits", value: "4", color: "var(--bone)" },
-                { label: "In franchise operations", value: "Decades", color: "var(--bone)" },
-              ].map((stat) => (
-                <div
-                  key={stat.label}
-                  className="rounded-2xl p-8 border text-center transition-all duration-200 hover:-translate-y-1"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                >
-                  <div
-                    className="text-xs font-bold tracking-widest uppercase mb-4"
-                    style={{ color: "var(--slate)" }}
-                  >
-                    {stat.label}
-                  </div>
-                  <div
-                    className="font-mono text-6xl font-bold tracking-tight"
-                    style={{ color: stat.color, fontVariantNumeric: "tabular-nums" }}
-                  >
-                    {stat.value}
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Section>
-
         {/* CTA */}
         <Section className="py-24 text-center">
           <div className="container mx-auto px-4 md:px-6">

@@ -11,11 +11,9 @@ export function Navbar() {
   const [location] = useLocation();
 
   const links = [
-    { href: "/funnel", label: "The Funnel" },
-    { href: "/results", label: "Results" },
-    { href: "/services", label: "Services" },
-    { href: "/launch-lab", label: "Launch Lab" },
     { href: "/about", label: "About" },
+    { href: "/services", label: "Services" },
+    { href: "/results", label: "Results" },
   ];
 
   return (

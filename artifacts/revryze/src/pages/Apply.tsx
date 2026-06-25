@@ -298,19 +298,19 @@ export default function Apply() {
                           <FormItem className="space-y-3">
                             <FormLabel style={{ color: "var(--bone)" }}>Operator type *</FormLabel>
                             <FormControl>
-                              <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 {["Franchisee", "Franchisor", "Independent operator", "Other"].map((item) => (
-                                  <FormItem key={item}>
-                                    <FormControl><RadioGroupItem value={item} className="peer sr-only" /></FormControl>
-                                    <Label
-                                      className={`${radioActive} peer-data-[state=checked]:border-[#2BF0A6]`}
-                                      style={field.value === item ? radioActiveStyle : radioInactiveStyle}
-                                    >
-                                      {item}
-                                    </Label>
-                                  </FormItem>
+                                  <button
+                                    key={item}
+                                    type="button"
+                                    onClick={() => field.onChange(item)}
+                                    className="px-5 py-4 rounded-xl border text-left font-semibold transition-all"
+                                    style={field.value === item ? pillActive : pillInactive}
+                                  >
+                                    {item}
+                                  </button>
                                 ))}
-                              </RadioGroup>
+                              </div>
                             </FormControl>
                             <FormMessage />
                           </FormItem>

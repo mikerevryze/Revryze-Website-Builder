@@ -61,8 +61,8 @@ export function Footer() {
         >
           <p>© {new Date().getFullYear()} Revryze. All rights reserved.</p>
           <div className="flex gap-4">
-            <Link href="#" className="hover:text-[#F4F6F4] transition-colors">Privacy policy</Link>
-            <Link href="#" className="hover:text-[#F4F6F4] transition-colors">Terms of service</Link>
+            <Link href="/privacy" className="hover:text-[#F4F6F4] transition-colors">Privacy policy</Link>
+            <Link href="/terms" className="hover:text-[#F4F6F4] transition-colors">Terms of service</Link>
           </div>
         </div>
       </div>

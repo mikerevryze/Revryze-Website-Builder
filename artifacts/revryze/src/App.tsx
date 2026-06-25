@@ -10,6 +10,8 @@ import Services from "@/pages/Services";
 import CaseStudies from "@/pages/CaseStudies";
 import About from "@/pages/About";
 import Apply from "@/pages/Apply";
+import Privacy from "@/pages/Privacy";
+import Terms from "@/pages/Terms";
 import NotFound from "@/pages/not-found";
 
 const Simulator = lazy(() => import("@/pages/Simulator"));
@@ -55,6 +57,9 @@ function Router() {
         <Route path="/simulator">
           <Suspense fallback={suspenseFallback}><Simulator /></Suspense>
         </Route>
+        {/* Legal */}
+        <Route path="/privacy" component={Privacy} />
+        <Route path="/terms" component={Terms} />
         {/* 301-style redirects */}
         <Route path="/how-it-works"><Redirect to="/funnel" /></Route>
         <Route path="/case-studies"><Redirect to="/results" /></Route>

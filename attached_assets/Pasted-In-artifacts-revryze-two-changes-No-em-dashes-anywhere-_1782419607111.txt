@@ -1,0 +1,24 @@
+In artifacts/revryze, two changes. No em dashes anywhere. Run pnpm run build at the end.
+
+=== PART 1: GLOBAL — "16 weeks" ONLY, NEVER "12" ===
+Search the ENTIRE site (all pages and components) for any reference to the construction/campaign window phrased as "12 to 16 weeks", "12-16 weeks", "12–16 weeks", "12 week", or "12 weeks". Replace every instance so it reads "16 weeks" (or "16 week" as an adjective, e.g. "16 week construction window"). The window is always stated as 16 weeks, never a 12 to 16 range and never 12. Check Home, Funnel, Services, About, Apply, Launch Lab, and any shared components or meta descriptions. Report each file you changed.
+
+=== PART 2: ABOUT PAGE COPY (src/pages/About.tsx) ===
+Keep the existing layout, Mike's photo, the dark design system, and the headline "Built by operators, for operators." The voice is brand-first "we," not a first-person founder bio. Mike is a credibility signal, not the subject. Replace the body copy with exactly this:
+
+[Headline stays] Built by operators, for operators.
+
+After helping scale hundreds of locations, we kept seeing the same expensive mistake treated as normal. Operators sign an expensive lease, survive construction, and open to an empty room, then spend months paying to stay open. The industry treats that first-year burn as the cost of doing business. We don't.
+
+Revryze exists to fix the launch. We engineer the offers, run the ads, and turn leads into paying members before your doors open, working through the 16 week construction window so a location opens with revenue already coming in.
+
+Revryze comes out of the executive teams that scaled two national health and wellness brands into hundreds of locations and three exits. Our founder, Mike Prince, saw the same launch problem every time, and built Revryze to fix it.
+
+Keep "We only win when you open full." as a short standalone line (existing pull-quote styling is fine), but it is a brand statement now, not a personal quote.
+
+Keep the contact block as:
+Mike Prince, Founder
+Charlotte, NC
+sales@revryze.com | (980) 369-3243
+
+Remove any remaining first-person "I" copy and the old "SVP of Operations and Finance" line.

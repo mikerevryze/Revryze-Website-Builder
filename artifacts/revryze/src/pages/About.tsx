@@ -41,7 +41,7 @@ export default function About() {
                 className="text-3xl md:text-4xl font-bold leading-snug"
                 style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
               >
-                After helping scale hundreds of locations, we kept seeing the same expensive mistake treated as normal. Operators opened their doors before any revenue existed, then spent months paying to stay open. We built Revryze to end that.
+                After helping scale hundreds of locations, we kept seeing the same expensive mistake treated as normal. Operators sign an expensive lease, survive construction, and open to an empty room, then spend months paying to stay open. The industry treats that first-year burn as the cost of doing business. We don't.
               </p>
             </div>
           </div>
@@ -60,21 +60,17 @@ export default function About() {
                 </h1>
                 <div className="space-y-6 text-lg leading-relaxed" style={{ color: "var(--slate)" }}>
                   <p>
-                    As SVP of Operations and Finance, I scaled two national health and wellness brands into hundreds of locations, with three successful exits.
+                    Revryze exists to fix the launch. We engineer the offers, run the ads, and turn leads into paying members before your doors open, working through the 16 week construction window so a location opens with revenue already coming in.
                   </p>
                   <p>
-                    I watched the same problem repeat at every location: operators sign expensive leases, survive construction, and open to an empty room. They accepted massive first-year burn as normal.
-                  </p>
-                  <p>
-                    Revryze exists to fix the launch. We engineer the offers, run the ads, and close leads over the phone during your 12 to 16 week construction window.
+                    Revryze comes out of the executive teams that scaled two national health and wellness brands into hundreds of locations and three exits. Our founder, Mike Prince, saw the same launch problem every time, and built Revryze to fix it.
                   </p>
                   <p className="font-bold text-xl pt-2" style={{ color: "var(--bone)" }}>
-                    "We only win when you open full."
+                    We only win when you open full.
                   </p>
                 </div>
                 <div className="mt-12 space-y-1">
-                  <p className="font-semibold" style={{ color: "var(--bone)" }}>Mike Prince</p>
-                  <p style={{ color: "var(--slate)" }}>Founder, Revryze</p>
+                  <p className="font-semibold" style={{ color: "var(--bone)" }}>Mike Prince, Founder</p>
                   <p style={{ color: "var(--slate)" }}>Charlotte, NC</p>
                   <div className="pt-4 flex flex-col sm:flex-row gap-4">
                     <a

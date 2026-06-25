@@ -108,7 +108,7 @@ export default function Home() {
                   className="text-xl mb-10 leading-relaxed"
                   style={{ color: "var(--slate)" }}
                 >
-                  We sell founding memberships during your 12 to 16 week build, so you open with members, cash flow, and a waitlist instead of an empty room.
+                  We sell founding memberships during your 16 week build, so you open with members, cash flow, and a waitlist instead of an empty room.
                 </motion.p>
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}

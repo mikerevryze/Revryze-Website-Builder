@@ -10,12 +10,10 @@ import { useSEO } from "@/hooks/use-seo";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 const steps = [
   { id: "about", title: "About you" },
@@ -190,9 +188,6 @@ export default function Apply() {
   const pillActive = { borderColor: "var(--mint)", backgroundColor: "rgba(43,240,166,0.12)", color: "var(--bone)" } as React.CSSProperties;
   const pillInactive = { borderColor: "var(--border-subtle)", backgroundColor: "var(--ink)", color: "var(--slate)" } as React.CSSProperties;
 
-  const radioActive = "h-14 w-full cursor-pointer items-center justify-start px-6 rounded-xl border font-semibold flex transition-all";
-  const radioActiveStyle = { borderColor: "var(--mint)", backgroundColor: "rgba(43,240,166,0.12)", color: "var(--bone)" } as React.CSSProperties;
-  const radioInactiveStyle = { borderColor: "var(--border-subtle)", backgroundColor: "var(--ink)", color: "var(--slate)" } as React.CSSProperties;
 
   return (
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
@@ -303,7 +298,7 @@ export default function Apply() {
                                   <button
                                     key={item}
                                     type="button"
-                                    onClick={() => field.onChange(item)}
+                                    onClick={() => { field.onChange(item); field.onBlur(); }}
                                     className="px-5 py-4 rounded-xl border text-left font-semibold transition-all"
                                     style={field.value === item ? pillActive : pillInactive}
                                   >
@@ -325,7 +320,7 @@ export default function Apply() {
                                   <button
                                     key={item}
                                     type="button"
-                                    onClick={() => field.onChange(item)}
+                                    onClick={() => { field.onChange(item); field.onBlur(); }}
                                     className={pillBase}
                                     style={field.value === item ? pillActive : pillInactive}
                                   >
@@ -378,7 +373,7 @@ export default function Apply() {
                           <FormItem>
                             <FormLabel style={{ color: "var(--bone)" }}>Timeline to next opening *</FormLabel>
                             <FormControl>
-                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <Select onValueChange={(v) => { field.onChange(v); field.onBlur(); }} defaultValue={field.value}>
                                 <SelectTrigger className="h-12" style={inputStyle}><SelectValue placeholder="Select a timeline" /></SelectTrigger>
                                 <SelectContent style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
                                   {["0-3", "3-6", "6-9", "9-12", "12+"].map((v) => (
@@ -418,7 +413,7 @@ export default function Apply() {
                                   <button
                                     key={item}
                                     type="button"
-                                    onClick={() => field.onChange(item)}
+                                    onClick={() => { field.onChange(item); field.onBlur(); }}
                                     className="px-5 py-4 rounded-xl border text-left font-semibold transition-all"
                                     style={field.value === item ? pillActive : pillInactive}
                                   >
@@ -473,7 +468,7 @@ export default function Apply() {
                                   <button
                                     key={item}
                                     type="button"
-                                    onClick={() => field.onChange(item)}
+                                    onClick={() => { field.onChange(item); field.onBlur(); }}
                                     className={pillBase}
                                     style={field.value === item ? pillActive : pillInactive}
                                   >
@@ -515,19 +510,19 @@ export default function Apply() {
                           <FormItem className="space-y-3">
                             <FormLabel style={{ color: "var(--bone)" }}>We operate on a flat fee, not a percentage of ad spend. Is capital allocated for the prelaunch? *</FormLabel>
                             <FormControl>
-                              <RadioGroup onValueChange={field.onChange} defaultValue={field.value} className="grid grid-cols-1 gap-3">
+                              <div className="grid grid-cols-1 gap-3">
                                 {["Yes, we have a budget allocated", "We are finalizing financing", "No, we are still raising capital"].map((item) => (
-                                  <FormItem key={item}>
-                                    <FormControl><RadioGroupItem value={item} className="peer sr-only" /></FormControl>
-                                    <Label
-                                      className={`${radioActive} peer-data-[state=checked]:border-[#2BF0A6]`}
-                                      style={field.value === item ? radioActiveStyle : radioInactiveStyle}
-                                    >
-                                      {item}
-                                    </Label>
-                                  </FormItem>
+                                  <button
+                                    key={item}
+                                    type="button"
+                                    onClick={() => { field.onChange(item); field.onBlur(); }}
+                                    className="px-5 py-4 rounded-xl border text-left font-semibold transition-all"
+                                    style={field.value === item ? pillActive : pillInactive}
+                                  >
+                                    {item}
+                                  </button>
                                 ))}
-                              </RadioGroup>
+                              </div>
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -537,7 +532,7 @@ export default function Apply() {
                           <FormItem>
                             <FormLabel style={{ color: "var(--bone)" }}>Timeline to choose a prelaunch partner *</FormLabel>
                             <FormControl>
-                              <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <Select onValueChange={(v) => { field.onChange(v); field.onBlur(); }} defaultValue={field.value}>
                                 <SelectTrigger className="h-12" style={inputStyle}><SelectValue placeholder="Select a timeline" /></SelectTrigger>
                                 <SelectContent style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
                                   {[["ASAP", "ASAP"], ["1-3", "1-3 months"], ["3-6", "3-6 months"], ["Just researching", "Just researching"]].map(([v, l]) => (

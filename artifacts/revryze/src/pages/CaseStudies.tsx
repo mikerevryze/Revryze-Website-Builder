@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { motion, useInView } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useCountUp } from "@/hooks/use-count-up";
+import { CLIENT_NAMES_PUBLIC, SWET_MEMBERS } from "@/config/site";
+import { BookCallLink } from "@/components/BookCallLink";
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -36,21 +38,28 @@ function StatPanel({
 }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true });
-  const count = useCountUp(targetNum || 0, 1500, inView);
-  const displayValue = targetNum ? value.replace(targetNum.toString(), count.toString()) : value;
+  const reducedMotion = usePrefersReducedMotion();
+  const count = useCountUp(targetNum || 0, 1500, inView && !reducedMotion);
+  // Fallback: show the final value until the animation produces a positive
+  // number, and always for reduced motion, so the stat never reads "0".
+  const animating = inView && !reducedMotion && count > 0;
+  const displayValue =
+    targetNum && animating ? value.replace(targetNum.toString(), count.toString()) : value;
 
   return (
     <div
       ref={ref}
       className="rounded-2xl p-8 border transition-all duration-200 hover:-translate-y-1"
       style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+      aria-label={`${value} ${label}`}
     >
-      <div className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: "var(--slate)" }}>
+      <div className="text-xs font-bold tracking-widest uppercase mb-4" style={{ color: "#B7C4BE" }}>
         {label}
       </div>
       <div
         className="font-mono text-5xl md:text-6xl font-bold tracking-tight"
         style={{ color: accentColor, fontVariantNumeric: "tabular-nums" }}
+        aria-hidden="true"
       >
         {displayValue}
       </div>
@@ -60,51 +69,55 @@ function StatPanel({
 
 const caseStudies = [
   {
-    brand: "Strong Pilates",
+    brand: CLIENT_NAMES_PUBLIC ? "Strong Pilates" : "Boutique fitness franchise",
+    tag: "Flagship pre-launch",
     stats: [
-      { label: "Members at launch", value: "300", accentColor: "var(--mint)", num: 300 },
-      { label: "Operator", value: "Multi-unit", accentColor: "var(--bone)" },
-      { label: "Result", value: "Best opening yet", accentColor: "var(--bone)" },
+      { label: "Members at open", value: "305", accentColor: "var(--mint)", num: 305 },
+      { label: "Blended close", value: "17.5%", accentColor: "var(--bone)" },
+      { label: "Median close", value: "3 days", accentColor: "var(--bone)", num: 3 },
     ],
     narrative:
-      "A seasoned multi-unit Strong Pilates franchisee was opening another location in their portfolio. They had opened before, but this time they brought Revryze in to run the full pre-sale. We deployed the Revryze system end to end: offer architecture, ad buying, and member conversion. The location launched with 300 founding members, the strongest opening across their entire portfolio to date.",
+      "2,233 leads worked through the full pre-open window. Half of all closes happened within three days of first contact. The location opened with 305 founding members.",
   },
   {
-    brand: "Drybar",
+    brand: "Recovery / sauna",
+    tag: "Two openings",
     stats: [
-      { label: "Founding members", value: "110", accentColor: "var(--mint)", num: 110 },
-      { label: "Prelaunch days", value: "45", accentColor: "var(--bone)", num: 45 },
-      { label: "Lead-to-member rate", value: "12%+", accentColor: "var(--bone)", num: 12 },
+      { label: "Opening one", value: "301", accentColor: "var(--mint)", num: 301 },
+      { label: "Opening two", value: "223", accentColor: "var(--mint)", num: 223 },
+      { label: "Close rate", value: "12%", accentColor: "var(--bone)", num: 12 },
     ],
     narrative:
-      "Drybar locations historically built revenue on day-of foot traffic, not pre-committed recurring members. We installed the Revryze pre-sale system, rebuilt the founding-member offer, and drove concentrated local awareness. 110 recurring members locked in before the doors opened, covering a significant portion of fixed costs from day one.",
+      "Founding memberships sold and paid before the doors opened at both locations.",
   },
   {
-    brand: "Beem Light Sauna",
+    brand: "Drybar Ballantyne",
+    tag: "Fourth location",
     stats: [
-      { label: "Avg members at launch", value: "170+", accentColor: "var(--mint)", num: 170 },
-      { label: "Pre-open revenue", value: "$30K+", accentColor: "var(--bone)", num: 30 },
-      { label: "Openings", value: "50+", accentColor: "var(--bone)", num: 50 },
+      { label: "Sold in 8 weeks", value: "110", accentColor: "var(--mint)", num: 110 },
+      { label: "Presale conversion", value: "12%+", accentColor: "var(--bone)", num: 12 },
+      { label: "Vs historical", value: "2x", accentColor: "var(--bone)", num: 2 },
     ],
     narrative:
-      "Beem needed a repeatable playbook to ensure every new franchisee opened profitably. Revryze operates as the dedicated pre-sale arm for the franchisor, deploying the full Conversion Engineering suite across locations. Across more than 50 openings, average launch numbers now land at 170+ members, which changes the unit economics and accelerates the timeline to a second lease.",
+      "An experienced multi-unit owner who had done this three times. Presale conversion still went from under 5% to more than 12%, and the location hit founding goals ahead of schedule.",
   },
   {
-    brand: "Swet Studio",
+    brand: "Swet Recovery",
+    tag: "Relaunch",
     stats: [
-      { label: "Memberships sold in 60 days", value: "150", accentColor: "var(--mint)", num: 150 },
-      { label: "Timeline", value: "60 days", accentColor: "var(--bone)" },
-      { label: "Type", value: "Relaunch", accentColor: "var(--bone)" },
+      { label: "Members in 60 days", value: SWET_MEMBERS, accentColor: "var(--mint)", num: 170 },
+      { label: "Revenue sold", value: "$28K+", accentColor: "var(--bone)", num: 28 },
+      { label: "Close rate", value: "20%+", accentColor: "var(--bone)", num: 20 },
     ],
     narrative:
-      "An established Swet Studio location relaunched with Revryze running the pre-sale. We rebuilt the founding-member offer, took over ad buying, and ran phone follow-up from day one. The studio sold 150 memberships in 60 days, delivering a clean relaunch on a compressed timeline.",
+      "Bought at 40 members. Rebuilt on a tiered founding-member model and past 170 inside sixty days.",
   },
 ];
 
 export default function CaseStudies() {
   useSEO(
     "Results | Revryze",
-    "See how Revryze guarantees membership counts for franchise brands like Drybar and Beem Light Sauna."
+    "Real openings, not projections. 305, 301, 223, and 110 founding members sold before the doors opened. 100+ pre-launches on one methodology."
   );
 
   return (
@@ -124,8 +137,11 @@ export default function CaseStudies() {
             >
               Results that change the math.
             </h1>
-            <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: "var(--slate)" }}>
-              Most launches burn cash for 6 to 12 months. Revryze partners open at break-even or better.
+            <p className="text-xl mb-4 max-w-2xl mx-auto" style={{ color: "var(--slate)" }}>
+              Real openings, not projections. Every number came off a real lead list a real team had to work.
+            </p>
+            <p className="text-lg font-semibold" style={{ color: "var(--mint)" }}>
+              100+ pre-launches on one methodology.
             </p>
           </div>
         </Section>
@@ -138,6 +154,12 @@ export default function CaseStudies() {
               style={{ borderColor: "var(--border-subtle)" }}
             >
               <div className="container mx-auto px-4 md:px-6">
+                <div
+                  className="text-xs font-bold tracking-widest uppercase mb-2"
+                  style={{ color: "var(--mint)" }}
+                >
+                  {study.tag}
+                </div>
                 <h2
                   className="text-3xl md:text-5xl font-bold"
                   style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
@@ -205,15 +227,24 @@ export default function CaseStudies() {
             <p className="text-xl mb-10 max-w-2xl mx-auto" style={{ color: "var(--slate)" }}>
               We guarantee membership counts at opening.
             </p>
-            <Link href="/apply">
-              <Button
-                size="lg"
-                className="h-16 px-10 rounded-full font-bold text-xl shadow-xl active:scale-[0.98] transition-transform"
-                style={{ backgroundColor: "var(--mint)", color: "#000" }}
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/apply">
+                <Button
+                  size="lg"
+                  className="h-16 px-10 rounded-full font-bold text-xl shadow-xl active:scale-[0.98] transition-transform"
+                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
+                >
+                  Apply to work with us
+                </Button>
+              </Link>
+              <BookCallLink
+                placement="results_final"
+                className="text-base font-semibold underline-offset-4 hover:underline"
+                style={{ color: "var(--bone)" }}
               >
-                Apply to work with us
-              </Button>
-            </Link>
+                Book a 30-min call →
+              </BookCallLink>
+            </div>
           </div>
         </Section>
       </Layout>

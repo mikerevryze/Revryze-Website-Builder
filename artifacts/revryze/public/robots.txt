@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://revryze.com/sitemap.xml

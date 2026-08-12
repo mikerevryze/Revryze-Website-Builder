@@ -1,4 +1,5 @@
 import { useSEO } from "@/hooks/use-seo";
+import { CONTACT_EMAIL } from "@/config/site";
 import { Layout } from "@/components/layout/Layout";
 
 const sections = [
@@ -79,11 +80,11 @@ export default function Terms() {
           >
             Growth Point Solutions, LLC dba Revryze. Contact:{" "}
             <a
-              href="mailto:sales@revryze.com"
+              href={`mailto:${CONTACT_EMAIL}`}
               className="transition-colors"
               style={{ color: "var(--mint)" }}
             >
-              sales@revryze.com
+              {CONTACT_EMAIL}
             </a>
           </div>
         </div>

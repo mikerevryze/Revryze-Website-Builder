@@ -1,11 +1,13 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState } from "react";
 import { Link } from "wouter";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { useSEO } from "@/hooks/use-seo";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { useCountUp } from "@/hooks/use-count-up";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { CLIENT_NAMES_PUBLIC, SWET_MEMBERS } from "@/config/site";
+import { BookCallLink } from "@/components/BookCallLink";
 import logoDrybar from "@assets/drybar-Logo_1781741763928.webp";
 import logoHotworx from "@assets/Hotworx_1781741763927.webp";
 import logoBeem from "@assets/310aaa9b2172ae15e54ccf32b1278a80_1781741763929.webp";
@@ -44,29 +46,113 @@ function Section({ children, className = "", style }: { children: React.ReactNod
   );
 }
 
+const heroStats = [
+  { value: "100+", label: "Pre-launches run" },
+  { value: "<60 sec", label: "To first contact" },
+  { value: "3 days", label: "Median close" },
+  { value: "Guaranteed", label: "Member count at opening, in writing" },
+];
+
+const resultCards = [
+  {
+    brand: CLIENT_NAMES_PUBLIC ? "Strong Pilates" : "Boutique fitness franchise",
+    stat: "305",
+    label: "Members at open",
+    detail: "Flagship pre-launch. 2,233 leads worked, 17.5% blended close, 3-day median close.",
+  },
+  {
+    brand: "Recovery / sauna",
+    stat: "301 & 223",
+    label: "Members at two openings",
+    detail: "Founding memberships sold and paid before the doors opened.",
+  },
+  {
+    brand: "Drybar Ballantyne",
+    stat: "110",
+    label: "Sold in 8 weeks",
+    detail: "Fourth location. Presale conversion from under 5% to 12%+, 2x historical.",
+  },
+  {
+    brand: "Swet Recovery",
+    stat: SWET_MEMBERS,
+    label: "Members in 60 days",
+    detail: "Relaunch. Bought at 40 members, rebuilt on a tiered founding-member model, $28K+ sold, 20%+ close.",
+  },
+];
+
+const timelineSteps = [
+  { title: "Kickoff call", when: "Day 1", body: "Target number, offer, timeline, and access to your studio software." },
+  { title: "Brand immersion", when: "Week 1", body: "Voice, pricing, objections, and the local market." },
+  { title: "Build", when: "Week 1–2", body: "Nurture sequences, call scripts, CRM pipelines, and reporting." },
+  { title: "A2P approval", when: "Up to 3 weeks", body: "10DLC registration for the texting number. Filed day one, runs in the background." },
+  { title: "Go live", when: "Week 2–3", body: "Leads hit the queue and the phones start." },
+];
+
+const faqItems = [
+  {
+    q: "Who actually makes the calls?",
+    a: "US-based closers on a real phone, trained on your brand and your offer. Not a chatbot, not an offshore call center.",
+  },
+  {
+    q: "How fast do you reach a lead?",
+    a: "Under 60 seconds to first contact, seven days a week, including nights and weekends. Your front desk cannot do that while teaching a class.",
+  },
+  {
+    q: "How is the guaranteed number set?",
+    a: "Before we start, we look at your fixed costs and the local market and agree on a founding-member target. It goes in writing in the agreement.",
+  },
+  {
+    q: "What if you miss the number?",
+    a: "We keep working at no additional cost until we hit it. A salesperson costs you salary whether they hit the number or not. We only look good if you open full.",
+  },
+  {
+    q: "What does it cost?",
+    a: "A flat fee. No revenue share, no per-lead cost, no percentage of what we sell. One agreed price, one guaranteed outcome.",
+  },
+  {
+    q: "What if construction slips?",
+    a: "Coverage runs through opening plus thirty days, and the plan flexes with your build schedule. Bring your open date to the call and we map it.",
+  },
+];
+
+const integrations = ["Mindbody", "ClubReady", "Glofox", "Hapana", "Zenoti"];
+
+function CTAPair({ placement }: { placement: string }) {
+  return (
+    <>
+      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <Link href="/apply">
+          <Button
+            size="lg"
+            className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
+            style={{ backgroundColor: "var(--mint)", color: "#000" }}
+          >
+            Apply for Full Deploy
+          </Button>
+        </Link>
+        <BookCallLink
+          placement={placement}
+          className="text-base font-semibold underline-offset-4 hover:underline transition-colors"
+          style={{ color: "var(--bone)" }}
+        >
+          Book a 30-min call →
+        </BookCallLink>
+      </div>
+      <p className="mt-4 text-sm" style={{ color: "var(--slate)" }}>
+        Thirty minutes. Bring your open date and your build timeline. No pitch deck.
+      </p>
+    </>
+  );
+}
+
 export default function Home() {
   useSEO(
-    "Revryze | Pre-sale agency for franchise brands",
-    "Most operators think opening day is when revenue begins. Revryze sells founding memberships during construction so you open with paying members, guaranteed."
+    "Revryze | We sell your founding memberships before you open",
+    "Done-for-you prelaunch membership sales for boutique fitness, wellness, beauty, and recovery. US-based closers. Member count guaranteed in writing."
   );
 
   const [paused, setPaused] = useState(false);
-  const [activeStat, setActiveStat] = useState(0);
   const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveStat((prev) => (prev + 1) % 3);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const statsRef = useRef(null);
-  const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
-
-  const stat1 = useCountUp(150, 1500, statsInView);
-  const stat2 = useCountUp(35, 1500, statsInView);
-  const stat3 = useCountUp(10, 1500, statsInView);
 
   return (
     <motion.div
@@ -77,8 +163,7 @@ export default function Home() {
     >
       <Layout>
         {/* 1. HERO */}
-        <section className="relative pt-24 pb-32 overflow-hidden" style={{ backgroundColor: "var(--ink)" }}>
-          {/* Ambient glow */}
+        <section className="relative pt-24 pb-24 overflow-hidden" style={{ backgroundColor: "var(--ink)" }}>
           {!reducedMotion && (
             <motion.div
               className="absolute inset-0 pointer-events-none"
@@ -91,95 +176,70 @@ export default function Home() {
           )}
 
           <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-16 items-center">
-              <div className="max-w-2xl">
-                <motion.h1
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className="text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
-                  style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-                >
-                  Most operators think opening day is when revenue begins. We don't.
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.1 }}
-                  className="text-xl mb-10 leading-relaxed"
-                  style={{ color: "var(--slate)" }}
-                >
-                  We sell founding memberships during your 16 week build, so you open with members, cash flow, and a waitlist instead of an empty room.
-                </motion.p>
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="flex flex-col sm:flex-row items-center gap-4"
-                >
-                  <Link href="/apply">
-                    <Button
-                      size="lg"
-                      className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
-                      style={{ backgroundColor: "var(--mint)", color: "#000" }}
-                    >
-                      Apply
-                    </Button>
-                  </Link>
-                  <Link
-                    href="/funnel"
-                    className="text-base font-medium underline-offset-4 hover:underline transition-colors"
-                    style={{ color: "var(--slate)" }}
-                    onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
-                    onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
-                  >
-                    See how it works →
-                  </Link>
-                </motion.div>
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3 }}
-                className="relative lg:ml-auto w-full max-w-md"
+            <div className="max-w-4xl mx-auto text-center">
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
+                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
               >
-                <div
-                  ref={statsRef}
-                  className="rounded-3xl p-8 border shadow-2xl relative z-10 flex flex-col gap-6"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                >
-                  {[
-                    { label: "Founding members per opening", value: `${stat1}–300`, accent: stat1 >= 150 },
-                    { label: "Median lead-to-sale", value: "3.5 days", accent: false },
-                    { label: "Average ROI on engagement", value: `${stat3}×+`, accent: false },
-                  ].map((item, i) => (
+                Open full. Or open into cash burn.
+              </motion.h1>
+              <motion.p
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.1 }}
+                className="text-xl mb-10 leading-relaxed max-w-3xl mx-auto"
+                style={{ color: "var(--slate)" }}
+              >
+                We sell your founding memberships during the 12 to 16 week build. US-based closers work every lead. You open with a roster, not a hole. We put the member count in writing before we start.
+              </motion.p>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+              >
+                <CTAPair placement="hero" />
+              </motion.div>
+
+              {/* Trust strip */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="mt-10 mx-auto max-w-3xl rounded-2xl border px-6 py-4"
+                style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+              >
+                <p className="text-sm md:text-base font-semibold leading-relaxed" style={{ color: "var(--bone)" }}>
+                  Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 60 seconds. Miss the number and we work free until we hit it.
+                </p>
+              </motion.div>
+
+              {/* Hero stats: high contrast, no count-up so they never read 0 */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.4 }}
+                className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4"
+              >
+                {heroStats.map((item) => (
+                  <div
+                    key={item.label}
+                    className="rounded-2xl p-6 border text-center"
+                    style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                    aria-label={`${item.value} ${item.label}`}
+                  >
                     <div
-                      key={i}
-                      className="rounded-2xl p-6 border transition-all duration-500"
-                      style={{
-                        backgroundColor: "var(--ink)",
-                        borderColor: activeStat === i ? "var(--mint)" : "var(--border-subtle)",
-                        boxShadow: activeStat === i ? "0 0 12px rgba(43,240,166,0.12)" : undefined,
-                      }}
+                      className="font-mono text-3xl md:text-4xl font-bold tracking-tight mb-2"
+                      style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}
                     >
-                      <div
-                        className="text-xs font-bold tracking-widest uppercase mb-2"
-                        style={{ color: "var(--slate)" }}
-                      >
-                        {item.label}
-                      </div>
-                      <div
-                        className="font-mono text-5xl font-bold tracking-tight"
-                        style={{
-                          color: activeStat === i ? "var(--mint)" : "var(--bone)",
-                          fontVariantNumeric: "tabular-nums",
-                        }}
-                      >
-                        {item.value}
-                      </div>
+                      {item.value}
                     </div>
-                  ))}
-                </div>
+                    <div className="text-xs font-bold tracking-widest uppercase" style={{ color: "#B7C4BE" }}>
+                      {item.label}
+                    </div>
+                  </div>
+                ))}
               </motion.div>
             </div>
           </div>
@@ -191,10 +251,7 @@ export default function Home() {
           style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
         >
           <div className="container mx-auto px-4 text-center mb-6">
-            <p
-              className="text-xs font-bold tracking-widest uppercase"
-              style={{ color: "var(--slate)" }}
-            >
+            <p className="text-xs font-bold tracking-widest uppercase" style={{ color: "var(--slate)" }}>
               Trusted by leading franchise brands
             </p>
           </div>
@@ -214,16 +271,9 @@ export default function Home() {
               {logos.concat(logos).map((logo, index) => (
                 <div key={index} className="flex-shrink-0 px-12 flex items-center justify-center">
                   {logo.src ? (
-                    <img
-                      src={logo.src}
-                      alt={logo.name}
-                      className="carousel-logo"
-                    />
+                    <img src={logo.src} alt={logo.name} className="carousel-logo" loading="lazy" />
                   ) : (
-                    <span
-                      className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors"
-                      style={{ color: "var(--slate)" }}
-                    >
+                    <span className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors" style={{ color: "var(--slate)" }}>
                       {logo.name}
                     </span>
                   )}
@@ -233,7 +283,7 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* 3. THE PROBLEM */}
+        {/* 3. THE PROBLEM + 4. COST STATS */}
         <Section className="py-32 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
@@ -288,7 +338,102 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* 4. HOW IT WORKS TEASER */}
+        {/* 5. PROVEN RESULTS */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="text-center mb-16">
+              <h2
+                className="text-4xl font-bold mb-4"
+                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+              >
+                Proven results
+              </h2>
+              <p className="text-xl" style={{ color: "var(--slate)" }}>
+                Real openings, not projections.
+              </p>
+            </div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-10">
+              {resultCards.map((cs) => (
+                <div
+                  key={cs.brand + cs.stat}
+                  className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1"
+                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                >
+                  <h3
+                    className="text-lg font-bold mb-4"
+                    style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+                  >
+                    {cs.brand}
+                  </h3>
+                  <div
+                    className="font-mono text-3xl font-bold mb-1"
+                    style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}
+                    aria-label={`${cs.stat} ${cs.label}`}
+                  >
+                    {cs.stat}
+                  </div>
+                  <p className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "#B7C4BE" }}>
+                    {cs.label}
+                  </p>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
+                    {cs.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-center text-base font-semibold mb-8" style={{ color: "var(--bone)" }}>
+              100+ pre-launches run on one methodology across boutique fitness, recovery, and beauty.
+            </p>
+            <div className="text-center">
+              <Link
+                href="/results"
+                className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
+                style={{ color: "var(--mint)" }}
+              >
+                See all results →
+              </Link>
+            </div>
+          </div>
+        </Section>
+
+        {/* 6. THE GUARANTEE */}
+        <Section className="py-24 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+            <div className="text-center mb-12 max-w-3xl mx-auto">
+              <h2
+                className="text-3xl md:text-5xl font-bold mb-6 leading-tight"
+                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+              >
+                We carry the number. Every other vendor sells you effort and hands you the risk.
+              </h2>
+              <p className="text-xl leading-relaxed" style={{ color: "var(--slate)" }}>
+                We agree on your member count before we start and write it into the agreement. Flat fee. No revenue share, no per-lead cost. If we miss it, that is our problem to fix. Your number is our number.
+              </p>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                { title: "Guaranteed in writing", body: "The member count goes in the agreement before we start." },
+                { title: "Flat fee", body: "No revenue share. No per-lead cost. No percentage of what we sell." },
+                { title: "We keep going", body: "Miss the number by opening day and we work free until we hit it." },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl p-8 border"
+                  style={{ backgroundColor: "var(--ink)", borderColor: "var(--mint)" }}
+                >
+                  <h3 className="text-lg font-bold mb-2" style={{ color: "var(--mint)" }}>
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--bone)" }}>
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 7. HOW IT WORKS */}
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
@@ -304,29 +449,14 @@ export default function Home() {
             </div>
             <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
               {[
-                {
-                  n: 1,
-                  title: "Pre-sell during construction",
-                  body: "We run the ads and make the calls while you manage the build-out.",
-                },
-                {
-                  n: 2,
-                  title: "Open at break-even",
-                  body: "Doors open with enough recurring revenue to cover fixed costs immediately.",
-                },
-                {
-                  n: 3,
-                  title: "Scale the playbook",
-                  body: "Take the proven system and apply it to every new location you open.",
-                },
+                { n: 1, title: "Pre-sell during construction", body: "We run the ads and make the calls while you manage the build-out." },
+                { n: 2, title: "Open at break-even", body: "Doors open with enough recurring revenue to cover fixed costs immediately." },
+                { n: 3, title: "Scale the playbook", body: "Take the proven system and apply it to every new location you open." },
               ].map((card) => (
                 <div
                   key={card.n}
                   className="p-8 border rounded-3xl relative transition-all duration-200 hover:-translate-y-1"
-                  style={{
-                    borderColor: "var(--border-subtle)",
-                    backgroundColor: "var(--carbon)",
-                  }}
+                  style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}
                 >
                   <div
                     className="text-5xl font-extrabold absolute top-4 right-6 select-none"
@@ -334,10 +464,7 @@ export default function Home() {
                   >
                     {card.n}
                   </div>
-                  <h3
-                    className="text-xl font-bold mb-3 relative z-10"
-                    style={{ color: "var(--bone)" }}
-                  >
+                  <h3 className="text-xl font-bold mb-3 relative z-10" style={{ color: "var(--bone)" }}>
                     {card.title}
                   </h3>
                   <p className="relative z-10" style={{ color: "var(--slate)" }}>
@@ -358,7 +485,7 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* 5. SERVICES TEASER */}
+        {/* 8. SERVICES TEASER */}
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}>
           <div className="container mx-auto px-4 md:px-6">
             <div className="text-center mb-16">
@@ -407,11 +534,7 @@ export default function Home() {
                       style={
                         tier.featured
                           ? { backgroundColor: "var(--mint)", color: "#000" }
-                          : {
-                              backgroundColor: "transparent",
-                              border: "1px solid var(--border-subtle)",
-                              color: "var(--bone)",
-                            }
+                          : { backgroundColor: "transparent", border: "1px solid var(--border-subtle)", color: "var(--bone)" }
                       }
                     >
                       Learn more
@@ -423,95 +546,121 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* 6. CASE STUDY STRIP */}
+        {/* 9. SELLING INSIDE THREE WEEKS */}
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16">
+            <div className="text-center mb-16 max-w-3xl mx-auto">
               <h2
                 className="text-4xl font-bold mb-4"
                 style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
               >
-                Proven results
+                Selling inside three weeks
               </h2>
               <p className="text-xl" style={{ color: "var(--slate)" }}>
-                We change the math for leading brands.
+                Kickoff to first pre-sale conversation runs one to three weeks. Every day of that window is build, not waiting.
               </p>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-12">
-              {[
-                { brand: "Strong Pilates", stat: "300", label: "Members at launch", detail: "", tag: "" },
-                { brand: "Drybar", stat: "110", label: "Founding members in 45 days", detail: "", tag: "" },
-                { brand: "Beem Light Sauna", stat: "170+", label: "Avg members at launch", detail: "across 50+ openings", tag: "" },
-                { brand: "Swet Studio", stat: "150", label: "Memberships sold in 60 days", detail: "", tag: "Relaunch" },
-              ].map((cs) => (
+            <div className="grid md:grid-cols-5 gap-4 max-w-6xl mx-auto">
+              {timelineSteps.map((stepItem, i) => (
                 <div
-                  key={cs.brand}
-                  className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1"
+                  key={stepItem.title}
+                  className="rounded-2xl p-6 border relative"
                   style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
                 >
-                  <div className="flex items-start justify-between gap-2 mb-4">
-                    <h3
-                      className="text-xl font-bold"
-                      style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-                    >
-                      {cs.brand}
-                    </h3>
-                    {cs.tag && (
-                      <span
-                        className="flex-shrink-0 text-xs font-bold tracking-widest uppercase px-2 py-0.5 rounded-full"
-                        style={{ backgroundColor: "var(--border-subtle)", color: "var(--slate)" }}
-                      >
-                        {cs.tag}
-                      </span>
-                    )}
-                  </div>
                   <div
-                    className="font-mono text-3xl font-bold mb-1"
-                    style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}
+                    className="text-xs font-bold tracking-widest uppercase mb-1"
+                    style={{ color: "var(--mint)" }}
                   >
-                    {cs.stat}
+                    {i + 1}. {stepItem.when}
                   </div>
-                  <p
-                    className="text-sm font-bold uppercase tracking-widest"
-                    style={{ color: "var(--slate)" }}
-                  >
-                    {cs.label}
+                  <h3 className="text-base font-bold mb-2" style={{ color: "var(--bone)" }}>
+                    {stepItem.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
+                    {stepItem.body}
                   </p>
-                  {cs.detail && (
-                    <p className="text-xs mt-2" style={{ color: "var(--slate)" }}>
-                      {cs.detail}
-                    </p>
-                  )}
                 </div>
               ))}
-            </div>
-            <div className="text-center">
-              <Link
-                href="/results"
-                className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
-                style={{ color: "var(--mint)" }}
-              >
-                See all results →
-              </Link>
             </div>
           </div>
         </Section>
 
-        {/* 7. CALCULATOR HOOK */}
+        {/* 10. WORKS INSIDE YOUR SYSTEM */}
+        <Section className="py-20 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-4xl text-center">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-6"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              Works inside your system
+            </h2>
+            <p className="text-lg mb-10 max-w-3xl mx-auto leading-relaxed" style={{ color: "var(--slate)" }}>
+              Outreach runs in our CRM. The outcome gets written into yours, so your front desk sees it like a walk-in. No parallel spreadsheet, no double entry.
+            </p>
+            <div className="flex flex-wrap justify-center gap-4">
+              {integrations.map((name) => (
+                <span
+                  key={name}
+                  className="px-6 py-3 rounded-full border text-base font-semibold"
+                  style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)", color: "var(--bone)" }}
+                >
+                  {name}
+                </span>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 11. FAQ */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+            <h2
+              className="text-4xl font-bold mb-12 text-center"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              The questions every operator asks
+            </h2>
+            <Accordion type="single" collapsible className="space-y-4">
+              {faqItems.map((item, i) => (
+                <AccordionItem
+                  key={i}
+                  value={`faq-${i}`}
+                  className="rounded-2xl border px-6"
+                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                >
+                  <AccordionTrigger
+                    className="text-left text-lg font-bold hover:no-underline"
+                    style={{ color: "var(--bone)" }}
+                  >
+                    {item.q}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base leading-relaxed" style={{ color: "var(--slate)" }}>
+                    {item.a}
+                  </AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </div>
+        </Section>
+
+        {/* 12. LAUNCH LAB CTA */}
         <Section className="py-24 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6 max-w-4xl text-center">
             <h2
-              className="text-4xl md:text-5xl font-bold mb-8"
+              className="text-4xl md:text-5xl font-bold mb-4"
               style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
             >
               Stress-test your numbers before you sign.
             </h2>
+            <p className="text-lg font-semibold mb-8" style={{ color: "var(--mint)" }}>
+              Not ready to apply? Run your numbers first.
+            </p>
             <div
               className="rounded-3xl p-8 md:p-12 border mb-8 inline-block w-full max-w-2xl transition-all duration-200 hover:-translate-y-1"
               style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)" }}
             >
               <p className="text-xl mb-8" style={{ color: "var(--slate)" }}>
-                Calculate your exact break-even, per-location impact, and network annual burn — then survive the launch simulator.
+                Calculate your exact break-even, per-location impact, and network annual burn. Then survive the launch simulator.
               </p>
               <Link href="/launch-lab">
                 <Button
@@ -525,27 +674,19 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* 8. FINAL CTA */}
+        {/* 13. FINAL CTA */}
         <Section className="py-32 text-center">
           <div className="container mx-auto px-4 md:px-6">
             <h2
-              className="text-4xl md:text-6xl font-bold tracking-tight mb-8"
+              className="text-4xl md:text-6xl font-bold tracking-tight mb-6"
               style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
             >
-              We guarantee membership counts at opening.
+              Stop paying to stay open.
             </h2>
             <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: "var(--slate)" }}>
-              We own the ads, the follow-up, the phone sales, and the offer architecture. You focus on construction.
+              We only win when you open full.
             </p>
-            <Link href="/apply">
-              <Button
-                size="lg"
-                className="text-xl h-16 px-10 rounded-full font-bold shadow-xl active:scale-[0.98] transition-transform"
-                style={{ backgroundColor: "var(--mint)", color: "#000" }}
-              >
-                Apply to work with us
-              </Button>
-            </Link>
+            <CTAPair placement="final_cta" />
           </div>
         </Section>
       </Layout>

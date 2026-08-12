@@ -1,4 +1,6 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
+import { track } from "@/lib/analytics";
+import { BookCallLink } from "@/components/BookCallLink";
 import { Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -92,11 +94,15 @@ export default function Apply() {
 
   const prevStep = () => { setStep((prev) => Math.max(prev - 1, 0)); window.scrollTo({ top: 0, behavior: "smooth" }); };
 
+  useEffect(() => {
+    track("apply_start");
+  }, []);
+
   const onSubmit = (data: FormValues) => {
     submitLead.mutate(
       { data: { source: "apply", fields: data } },
       {
-        onSuccess: () => { setIsSubmitted(true); window.scrollTo({ top: 0, behavior: "smooth" }); },
+        onSuccess: () => { track("apply_submit"); setIsSubmitted(true); window.scrollTo({ top: 0, behavior: "smooth" }); },
         onError: () => {
           toast({ variant: "destructive", title: "Error submitting application", description: "Please try again later." });
         },
@@ -154,7 +160,7 @@ export default function Apply() {
                     className="rounded-xl p-12 border border-dashed font-mono text-sm"
                     style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)", color: "var(--slate)" }}
                   >
-                    Booking calendar — set VITE_GHL_CALENDAR_URL to embed scheduling.
+                    Booking calendar: set VITE_GHL_CALENDAR_URL to embed scheduling.
                   </div>
                 )}
 
@@ -194,6 +200,19 @@ export default function Apply() {
       <Layout>
         <section className="py-24 min-h-screen" style={{ backgroundColor: "var(--ink)" }}>
           <div className="container mx-auto px-4 max-w-3xl">
+            <div
+              className="mb-8 rounded-2xl border px-6 py-4 text-center"
+              style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+            >
+              <BookCallLink
+                placement="apply_banner"
+                className="font-semibold underline-offset-4 hover:underline"
+                style={{ color: "var(--mint)" }}
+              >
+                Prefer to just talk? Book a 30-min call →
+              </BookCallLink>
+            </div>
+
             <div className="mb-12">
               <h1
                 className="text-4xl md:text-5xl font-bold tracking-tight mb-4"
@@ -201,8 +220,11 @@ export default function Apply() {
               >
                 Apply to work with Revryze
               </h1>
-              <p className="text-xl" style={{ color: "var(--slate)" }}>
+              <p className="text-xl mb-2" style={{ color: "var(--slate)" }}>
                 The first step to opening with paying members, guaranteed.
+              </p>
+              <p className="text-base" style={{ color: "var(--slate)" }}>
+                Thirty seconds to start. We only take locations we believe will hit the number, so this helps us both.
               </p>
             </div>
 

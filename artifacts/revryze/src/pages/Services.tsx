@@ -5,6 +5,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { BookCallLink } from "@/components/BookCallLink";
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -32,10 +33,11 @@ const services = [
     description:
       "For operators with a dedicated sales team who need the machine. We install the complete prelaunch operating system into your CRM.",
     features: [
-      "Complete prelaunch OS installed in your CRM",
-      "Pre-built pipelines and automations",
-      "Proven offer architecture",
-      "AI-assisted SMS reply suggestions",
+      "Founding offer architecture and pricing tiers, documented for your team",
+      "CRM build, pipelines, and automations",
+      "Nurture sequences and call scripts written to your brand",
+      "Reporting built against a target number",
+      "You run the ads and the phones with our system",
     ],
     cta: "Apply to see if you qualify",
     popular: false,
@@ -50,9 +52,10 @@ const services = [
       "Everything in the Prelaunch OS, plus active performance management of your team. We engineer the close.",
     features: [
       "Everything in Prelaunch OS",
-      "Weekly sales conversation reviews",
-      "Live working sessions on objection handling",
-      "Offer delivery optimization",
+      "We train your team on the scripts and objection handling",
+      "We build and manage the follow-up cadence",
+      "Media strategy and targeting guidance",
+      "Weekly coaching against the target number",
     ],
     cta: "Apply to see if you qualify",
     popular: false,
@@ -67,10 +70,14 @@ const services = [
       "The flagship done-for-you service. We own the ads, the follow-up, and phone pre-sales through opening +30 days. The member-count guarantee lives at this tier.",
     popular: true,
     features: [
-      "Everything in Conversion Engineering",
-      "Revryze owns ad spend and strategy",
-      "Revryze team handles all phone and text pre-sales",
-      "Guaranteed member count at opening",
+      "Founding offer architecture and pricing tiers",
+      "Media strategy, targeting, and spend",
+      "CRM build, pipelines, and automations",
+      "Community-driven lead generation",
+      "All phone and text pre-sales, closed by US-based reps",
+      "Memberships loaded into your studio software",
+      "Weekly reporting against the target number",
+      "Coverage through opening plus thirty days",
     ],
     cta: "Apply to see if you qualify",
   },
@@ -252,7 +259,7 @@ export default function Services() {
                   {
                     n: "1",
                     title: "We set the number",
-                    body: "Target is based on your actual fixed costs and our market read — not a round number.",
+                    body: "Target is based on your actual fixed costs and our market read, not a round number.",
                   },
                   {
                     n: "2",
@@ -287,6 +294,59 @@ export default function Services() {
               >
                 We only win when you open full. That's the only alignment that works.
               </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Media handling options */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-4xl">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-4"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              Who runs the media? Your call.
+            </h2>
+            <p className="text-lg mb-10" style={{ color: "var(--slate)" }}>
+              Lead generation works three ways. Pick the one that fits how you already operate.
+            </p>
+            <div className="grid md:grid-cols-3 gap-6">
+              {[
+                {
+                  n: "A",
+                  title: "We run the media",
+                  body: "Revryze owns strategy, targeting, and spend. One team accountable for cost per member.",
+                },
+                {
+                  n: "B",
+                  title: "Your vendor runs it",
+                  body: "You keep your current agency. We plug their leads into our follow-up and closing system.",
+                },
+                {
+                  n: "C",
+                  title: "A preferred partner runs it",
+                  body: "We connect you with a media partner we have already worked with and hold them to the target number.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.n}
+                  className="rounded-2xl p-8 border transition-all duration-200 hover:-translate-y-1"
+                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                >
+                  <div
+                    className="text-xs font-bold tracking-widest uppercase mb-3"
+                    style={{ color: "var(--mint)" }}
+                  >
+                    Option {item.n}
+                  </div>
+                  <h3 className="text-lg font-bold mb-2" style={{ color: "var(--bone)" }}>
+                    {item.title}
+                  </h3>
+                  <p className="text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
+                    {item.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
         </Section>
@@ -345,6 +405,30 @@ export default function Services() {
                   </Button>
                 </Link>
               </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Final CTA */}
+        <Section className="py-24 text-center">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/apply">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
+                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
+                >
+                  Apply to work with us
+                </Button>
+              </Link>
+              <BookCallLink
+                placement="services_final"
+                className="text-base font-semibold underline-offset-4 hover:underline"
+                style={{ color: "var(--bone)" }}
+              >
+                Book a 30-min call →
+              </BookCallLink>
             </div>
           </div>
         </Section>

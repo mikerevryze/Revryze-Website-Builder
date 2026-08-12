@@ -8,6 +8,7 @@ import { Layout } from "@/components/layout/Layout";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useSubmitLead } from "@workspace/api-client-react";
+import { track } from "@/lib/analytics";
 
 const INK = "#060807";
 const CARBON = "#101513";
@@ -260,7 +261,7 @@ function Calculator() {
         </label>
         {sent ? (
           <p className="text-sm font-bold" style={{ color: MINT }}>
-            Sent — check your inbox.
+            Sent. Check your inbox.
           </p>
         ) : (
           <form
@@ -277,11 +278,12 @@ function Calculator() {
                 },
                 {
                   onSuccess: () => {
+                    track("launchlab_email_submit");
                     setSent(true);
                     setEmail("");
                   },
                   onError: () => {
-                    setSendError("Something went wrong — please try again.");
+                    setSendError("Something went wrong. Please try again.");
                   },
                 }
               );
@@ -432,7 +434,7 @@ function SimulatorTab() {
         {phase === "running" && strat && (
           <div>
             <div className="text-xs mb-6" style={{ color: MINT }}>
-              &gt; WEEK {week} / {MAX_WEEKS} — {strat.label.toUpperCase()}
+              &gt; WEEK {week} / {MAX_WEEKS} // {strat.label.toUpperCase()}
             </div>
             <div className="grid grid-cols-2 gap-4 mb-8">
               <div className="rounded-xl p-4" style={{ backgroundColor: CARBON }}>
@@ -486,7 +488,7 @@ function SimulatorTab() {
             </div>
             {strat?.key !== "Revryze" && (
               <p className="text-sm mt-4 mb-6" style={{ color: SLATE }}>
-                Imagine this result — guaranteed, with Revryze running the machine.
+                Imagine this result guaranteed, with Revryze running the machine.
               </p>
             )}
             <button onClick={reset} className="text-sm underline" style={{ color: SLATE }}>
@@ -678,7 +680,7 @@ export default function LaunchLab() {
               The numbers don't lie.
             </h2>
             <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: SLATE }}>
-              If you can't reach break-even on day one without us, talk to us now — not six months in.
+              If you can't reach break-even on day one without us, talk to us now, not six months in.
             </p>
             <Link href="/apply">
               <Button

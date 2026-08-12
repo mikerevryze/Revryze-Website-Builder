@@ -17,6 +17,7 @@ import NotFound from "@/pages/not-found";
 const Simulator = lazy(() => import("@/pages/Simulator"));
 const Funnel = lazy(() => import("@/pages/Funnel"));
 const LaunchLab = lazy(() => import("@/pages/LaunchLab"));
+const AlwaysOn = lazy(() => import("@/pages/AlwaysOn"));
 
 const queryClient = new QueryClient();
 
@@ -50,6 +51,9 @@ function Router() {
         <Route path="/services" component={Services} />
         <Route path="/launch-lab">
           <Suspense fallback={suspenseFallback}><LaunchLab /></Suspense>
+        </Route>
+        <Route path="/always-on">
+          <Suspense fallback={suspenseFallback}><AlwaysOn /></Suspense>
         </Route>
         <Route path="/about" component={About} />
         <Route path="/apply" component={Apply} />

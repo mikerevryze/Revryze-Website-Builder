@@ -382,7 +382,7 @@ export default function Simulator() {
                   <div className="grid gap-4">
                     {[
                       { key: "DIY" as const, label: "DIY", sub: "You run ads, you make calls. Lowest cost, lowest conversion.", featured: false },
-                      { key: "Agency" as const, label: "Marketing/Ad Firm", sub: "$800/wk fee. They run ads, you make calls. Better leads — but they stop at ads. You still close.", featured: false },
+                      { key: "Agency" as const, label: "Marketing/Ad Firm", sub: "$800/wk fee. They run ads, you make calls. Better leads, but they stop at ads. You still close.", featured: false },
                       { key: "Revryze" as const, label: "Revryze Full Deploy", sub: "We run ads, we make calls. Highest conversion.", featured: true },
                     ].map((opt) => (
                       <button

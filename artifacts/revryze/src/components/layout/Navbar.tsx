@@ -1,8 +1,11 @@
 import React from "react";
 import { Link, useLocation } from "wouter";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/config/site";
+import { track } from "@/lib/analytics";
+import { BookCallLink } from "@/components/BookCallLink";
 
 import whiteLogo from "@assets/Revryze-01_(2)_1781188314917.png";
 
@@ -14,6 +17,8 @@ export function Navbar() {
     { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
     { href: "/results", label: "Results" },
+    { href: "/always-on", label: "Always On" },
+    { href: "/launch-lab", label: "Launch Lab" },
   ];
 
   return (
@@ -32,7 +37,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6">
             {links.map((link) => (
               <Link
                 key={link.href}
@@ -45,6 +50,20 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <a
+              href={CONTACT_PHONE_TEL}
+              onClick={() => track("phone_click", { placement: "nav" })}
+              className="text-sm font-medium inline-flex items-center gap-1.5 text-[#8FA39A] hover:text-[#F4F6F4] transition-colors"
+            >
+              <Phone size={14} />
+              {CONTACT_PHONE}
+            </a>
+            <BookCallLink
+              placement="nav"
+              className="text-sm font-semibold text-[#F4F6F4] hover:text-[#2BF0A6] transition-colors whitespace-nowrap"
+            >
+              Book a 30-min call
+            </BookCallLink>
             <Link href="/apply">
               <Button
                 className="font-semibold rounded-full px-6 active:scale-[0.98] transition-transform"
@@ -57,9 +76,10 @@ export function Navbar() {
 
           {/* Mobile toggle */}
           <button
-            className="md:hidden p-2"
+            className="lg:hidden p-2"
             style={{ color: "var(--bone)" }}
             onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
           >
             {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -69,7 +89,7 @@ export function Navbar() {
       {/* Mobile menu */}
       {isOpen && (
         <div
-          className="md:hidden border-t"
+          className="lg:hidden border-t"
           style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
         >
           <div className="px-4 py-6 space-y-4">
@@ -86,7 +106,24 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="pt-4">
+            <a
+              href={CONTACT_PHONE_TEL}
+              onClick={() => { track("phone_click", { placement: "mobile_menu" }); setIsOpen(false); }}
+              className="flex items-center gap-2 text-lg font-medium text-[#F4F6F4]"
+            >
+              <Phone size={18} style={{ color: "var(--mint)" }} />
+              {CONTACT_PHONE}
+            </a>
+            <div className="pt-4 space-y-3">
+              <BookCallLink placement="mobile_menu" onNavigate={() => setIsOpen(false)}>
+                <Button
+                  variant="outline"
+                  className="w-full font-semibold rounded-full active:scale-[0.98] transition-transform"
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
+                >
+                  Book a 30-min call
+                </Button>
+              </BookCallLink>
               <Link href="/apply" onClick={() => setIsOpen(false)}>
                 <Button
                   className="w-full font-semibold rounded-full active:scale-[0.98] transition-transform"

@@ -5,6 +5,8 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/config/site";
+import { track } from "@/lib/analytics";
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -74,23 +76,24 @@ export default function About() {
                   <p style={{ color: "var(--slate)" }}>Charlotte, NC</p>
                   <div className="pt-4 flex flex-col sm:flex-row gap-4">
                     <a
-                      href="mailto:sales@revryze.com"
+                      href={`mailto:${CONTACT_EMAIL}`}
                       className="font-medium transition-colors"
                       style={{ color: "var(--slate)" }}
                       onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
                       onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
                     >
-                      sales@revryze.com
+                      {CONTACT_EMAIL}
                     </a>
                     <span className="hidden sm:inline" style={{ color: "var(--border-subtle)" }}>|</span>
                     <a
-                      href="tel:9803693243"
+                      href={CONTACT_PHONE_TEL}
+                      onClick={() => track("phone_click", { placement: "about" })}
                       className="font-medium transition-colors"
                       style={{ color: "var(--slate)" }}
                       onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
                       onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
                     >
-                      (980) 369-3243
+                      {CONTACT_PHONE}
                     </a>
                   </div>
                 </div>
@@ -103,13 +106,61 @@ export default function About() {
                 >
                   <img
                     src="/mike-prince.jpg"
-                    alt="Mike Prince — Founder, Revryze"
+                    alt="Mike Prince, Founder of Revryze"
                     className="w-full h-full object-cover"
                     style={{ objectPosition: "50% 12%" }}
                   />
                 </div>
               </div>
             </div>
+          </div>
+        </Section>
+
+        {/* Why Revryze */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-5xl">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-12"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              Why Revryze
+            </h2>
+            <div className="grid md:grid-cols-2 gap-6 mb-12">
+              {[
+                {
+                  title: "We carry the number.",
+                  body: "The member count is guaranteed in writing. Every other vendor sells you effort and hands you the risk.",
+                },
+                {
+                  title: "US-based closers.",
+                  body: "Every pre-sale conversation is handled by a trained rep on a real phone. Not a chatbot.",
+                },
+                {
+                  title: "Speed nobody in-house can match.",
+                  body: "Under sixty seconds to first contact, seven days a week.",
+                },
+                {
+                  title: "100+ launches on one methodology.",
+                  body: "Run across boutique fitness, recovery, and beauty, from single studios to multi-unit franchise groups.",
+                },
+              ].map((item) => (
+                <div
+                  key={item.title}
+                  className="rounded-2xl p-8 border"
+                  style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)" }}
+                >
+                  <h3 className="text-xl font-bold mb-3" style={{ color: "var(--mint)" }}>
+                    {item.title}
+                  </h3>
+                  <p className="leading-relaxed" style={{ color: "var(--slate)" }}>
+                    {item.body}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <p className="text-lg leading-relaxed max-w-3xl" style={{ color: "var(--bone)" }}>
+              We put a member count in writing, so we only sign locations we believe will hit it. The first call is a discovery call, and we decide together whether this is worth doing.
+            </p>
           </div>
         </Section>
 

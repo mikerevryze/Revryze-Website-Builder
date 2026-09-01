@@ -103,6 +103,7 @@ export default function About() {
                   title: "Founder & CEO",
                   image: "/mike-prince-bw.jpg",
                   alt: "Mike Prince, Founder and CEO of Revryze",
+                  lighterPhoto: false,
                   bio: "Mike has spent the last six years inside high-growth boutique fitness and wellness franchises, rising to Senior VP of Operations while helping scale brands from a handful of locations to national footprints. He watched franchisee after franchisee hand the construction window to a marketing agency, collect a few thousand leads, and then open with 22 members — because generating a lead and selling a membership are different jobs, and nobody was doing the second one. Revryze does it: a real sales team working the funnel months before the doors open.",
                 },
                 {
@@ -110,6 +111,7 @@ export default function About() {
                   title: "Director of Revenue",
                   image: "/craig-warner-bw.jpg",
                   alt: "Craig Warner, Director of Revenue at Revryze",
+                  lighterPhoto: true,
                   bio: "$50M in membership LTV. 120+ locations opened profitable. Craig sold memberships himself in boutique fitness and wellness before he ever sold to a franchisor, which is why the conversation goes differently — he's talking to brands about their lead journey with real data on where it's breaking, not a pitch deck. He owns new business at Revryze, and every deal comes with the number your locations need to hit committed in writing before anyone signs.",
                 },
                 {
@@ -117,6 +119,7 @@ export default function About() {
                   title: "Director of Sales Center",
                   image: "/matthew-cookhorne-bw.jpg",
                   alt: "Matthew Cookhorne, Director of Sales Center at Revryze",
+                  lighterPhoto: false,
                   bio: "Matthew has spent his career building the operational backbone growing teams need. He launched and ran an independent sales office from the ground up, managed franchise development and candidate evaluation on the franchisor side, and built a centralized pre-opening revenue program for emerging locations before joining Revryze. He runs the Sales Center, owning every conversation from first lead response to signed membership.",
                 },
               ].map((member) => (
@@ -125,12 +128,20 @@ export default function About() {
                   className="h-full rounded-2xl overflow-hidden border flex flex-col"
                   style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
                 >
-                  <div className="aspect-square overflow-hidden">
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
                     <img
                       src={member.image}
                       alt={member.alt}
                       className="w-full h-full object-cover"
-                      style={{ objectPosition: "center top" }}
+                      style={{
+                        objectPosition: "center 25%",
+                        filter: `grayscale(100%) contrast(1.05)${member.lighterPhoto ? " brightness(0.92)" : ""}`,
+                      }}
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0"
+                      style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.25) 100%)" }}
+                      aria-hidden="true"
                     />
                   </div>
                   <div className="p-7 flex-1">

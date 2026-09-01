@@ -51,7 +51,7 @@ A full marketing website for Revryze (revryze.com) — a pre-sale agency that se
 - **/** — Home: hero ("See the funnel" primary + "Apply"), logo carousel, problem, funnel teaser, services teaser, results strip, launch lab hook, final CTA
 - **/funnel** — Full funnel page: 5 machine sections + campaign timeline + comparison table + closer
 - **/results** — Drybar, Beem Light Sauna, Swet Studio case studies (ungated)
-- **/services** — Tier selector (Prelaunch OS / Conversion Engineering / Revryze Full Deploy) + guarantee explainer + tier quiz
+- **/services** — Two offerings: Pre-launch and Always On, with terms and discovery CTA
 - **/launch-lab** — Two-tab: "Launch math" (break-even calculator) + "Survival simulator" (game)
 - **/about** — Mike Prince founder page with headshot (`/mike-prince.jpg`)
 - **/apply** — 6-step intake form → POST /api/leads → thank-you + GHL calendar embed

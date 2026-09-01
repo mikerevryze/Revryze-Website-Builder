@@ -13,7 +13,7 @@ The site has too many overlapping pages. New structure, exactly five nav links p
 1. **DELETE the /how-it-works route and nav link.** Redistribute its content:
    - The break-even calculator moves to the new /launch-lab page (see #3).
    - The campaign timeline (3-week onboarding runway → 16-week campaign, lead gen live week 1 day 1 → 30-day post-open) and the DIY vs. firm vs. Revryze comparison move to the BOTTOM of /funnel, after the handoff/guarantee section and before the closer — they're the natural ending of the machine story. Rebuild both in the funnel page's exact visual language so they read as native sections on The Rail.
-   - The "what guaranteed means" explainer moves to /services, placed directly under the Revryze Full Deploy tier.
+   - The "what guaranteed means" explainer moves to /services, placed directly under the Pre-launch offering.
    - Set up a 301-style redirect from /how-it-works to /funnel.
 2. **RENAME /case-studies to /results** (redirect the old path). Nav label "Results."
 3. **CREATE /launch-lab** — one page, two interactive tools, framed as "stress-test your launch before you sign anything":

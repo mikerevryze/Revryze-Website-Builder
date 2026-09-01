@@ -127,7 +127,7 @@ function CTAPair({ placement }: { placement: string }) {
             className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
             style={{ backgroundColor: "var(--mint)", color: "#000" }}
           >
-            Apply for Full Deploy
+            Apply for Pre-launch
           </Button>
         </Link>
         <BookCallLink
@@ -496,48 +496,45 @@ export default function Home() {
                 Services
               </h2>
             </div>
-            <div className="grid md:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+            <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
               {[
-                { title: "Prelaunch OS", sub: "The system, in your hands." },
-                { title: "Conversion Engineering", sub: "We make your team close like ours." },
-                { title: "Revryze Full Deploy", sub: "We run the entire prelaunch.", featured: true },
-              ].map((tier) => (
+                {
+                  title: "Pre-launch",
+                  sub: "Founding membership sales before you open.",
+                  body: "We run the offer, the media, the follow-up, and every phone and text presale from day one through opening plus thirty days. The member count at opening is guaranteed in writing.",
+                },
+                {
+                  title: "Always On",
+                  sub: "Monthly lead handling for locations already open.",
+                  body: "Every lead contacted in under sixty seconds and followed up for weeks, until they're booked into a first class. Your team closes in the room.",
+                },
+              ].map((service) => (
                 <div
-                  key={tier.title}
-                  className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1 relative overflow-hidden"
+                  key={service.title}
+                  className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1 flex flex-col"
                   style={{
                     backgroundColor: "var(--ink)",
-                    borderColor: tier.featured ? "var(--mint)" : "var(--border-subtle)",
-                    boxShadow: tier.featured ? "0 0 24px rgba(43,240,166,0.1)" : undefined,
+                    borderColor: "var(--border-subtle)",
                   }}
                 >
-                  {tier.featured && (
-                    <div
-                      className="absolute top-0 right-0 text-[10px] font-bold px-3 py-1 uppercase tracking-widest rounded-bl-lg"
-                      style={{ backgroundColor: "var(--mint)", color: "#000" }}
-                    >
-                      Most popular
-                    </div>
-                  )}
                   <h3
-                    className="text-2xl font-bold mb-2"
+                    className="text-2xl font-bold mb-3"
                     style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
                   >
-                    {tier.title}
+                    {service.title}
                   </h3>
-                  <p className="mb-6 font-medium" style={{ color: "var(--slate)" }}>
-                    "{tier.sub}"
+                  <p className="mb-5 text-lg font-semibold" style={{ color: "var(--bone)" }}>
+                    {service.sub}
+                  </p>
+                  <p className="mb-8 leading-relaxed flex-1" style={{ color: "var(--slate)" }}>
+                    {service.body}
                   </p>
                   <Link href="/services">
                     <Button
                       className="w-full active:scale-[0.98] transition-transform"
-                      style={
-                        tier.featured
-                          ? { backgroundColor: "var(--mint)", color: "#000" }
-                          : { backgroundColor: "transparent", border: "1px solid var(--border-subtle)", color: "var(--bone)" }
-                      }
+                      style={{ backgroundColor: "transparent", border: "1px solid var(--border-subtle)", color: "var(--bone)" }}
                     >
-                      Learn more
+                      Learn more →
                     </Button>
                   </Link>
                 </div>

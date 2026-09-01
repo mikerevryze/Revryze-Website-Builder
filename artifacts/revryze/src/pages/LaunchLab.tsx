@@ -348,7 +348,7 @@ function SimulatorTab() {
   const strategies: { key: Strategy; label: string; sub: string; weeklySpend: number; leadRate: number; closeRate: number }[] = [
     { key: "DIY", label: "DIY", sub: "You run the ads and make the calls. Low cost, low conversion.", weeklySpend: 400, leadRate: 4, closeRate: 0.07 },
     { key: "Agency", label: "Marketing/Ad Firm", sub: "They run the ads. You still make the calls. Better leads, same close rate.", weeklySpend: 1200, leadRate: 9, closeRate: 0.07 },
-    { key: "Revryze", label: "Revryze Full Deploy", sub: "We run the ads and close the members. Highest conversion.", weeklySpend: 2200, leadRate: 14, closeRate: 0.20 },
+    { key: "Revryze", label: "Pre-launch", sub: "We run the ads and close the members. Highest conversion.", weeklySpend: 2200, leadRate: 14, closeRate: 0.20 },
   ];
 
   const FIXED = 1200;

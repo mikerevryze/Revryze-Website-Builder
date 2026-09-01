@@ -94,7 +94,7 @@ Page-by-page re-skin requirements:
 1. **Global:** nav and footer go ink/carbon with the white+mint wordmark. Sticky CTA bar: carbon surface, mint Apply button, springs in past the hero. Page transitions: quick ~150ms fade. One card system everywhere: carbon surface, 1px subtle border, rounded-2xl, hover lift with mint-tinted border. One spacing scale. Red (#ef4444) survives ONLY as the failure color for burn numbers and red-X comparisons; signal-amber stays exclusive to Be-the-Lead urgency.
 2. **Home:** rebuild the hero in the new system — Space Grotesk headline, mint CTA, dark stat cluster with ambient mint radial glow pulse. Problem section, calculator hook, tiers teaser, case strip: all carbon cards on ink.
 3. **How It Works:** calculator already dark — restyle to exact tokens (mint = surplus/success, red = burn). Timeline uses the corrected structure (3-week onboarding runway dimmed, then 16-week campaign with lead gen live week 1 day 1) drawn in mint as the user scrolls.
-4. **Services:** tier cards in carbon; involvement meters fill in mint; Full Deploy gets the mint border/glow emphasis.
+4. **Services:** offering cards in carbon with equal visual treatment.
 5. **Case Studies:** dark stat panels with mint numbers; light-section intros become ink with bone text.
 6. **Simulator:** already dark — align its tokens exactly (replace any leftover neon green/cyan with mint, surfaces to carbon, fonts to Space Grotesk/Inter).
 7. **Apply:** dark form on ink — carbon step cards, mint progress indicator and pill selections, bone labels. Inputs must remain high-contrast and readable.

@@ -30,7 +30,7 @@ Voice rules, non-negotiable:
 
 Truth and claims guardrails, non-negotiable:
 - Do NOT invent numbers, testimonials, logos, or client names. Use only the exact figures in this brief.
-- "US-based closers" is the ONLY location claim allowed, and ONLY on Pre-launch / Full Deploy pages. Never write "US-based team." Never put any US-based claim on the Always On product (it is delivered by overseas SDRs). If you need a phrase for who does the work on Always On, use "a dedicated booking team" with no location claim.
+- "US-based closers" is the ONLY location claim allowed, and ONLY on Pre-launch pages. Never write "US-based team." Never put any US-based claim on the Always On product (it is delivered by overseas SDRs). If you need a phrase for who does the work on Always On, use "a dedicated booking team" with no location claim.
 - Every scheduling/booking CTA must point to `BOOKING_URL` (or the `/apply` fallback).
 
 Accessibility guardrail:
@@ -65,7 +65,7 @@ The three hero stat cards currently render in dark gray on black and are nearly 
 ### 4.2 Replace the hero content
 - Headline (H1): **Open full. Or open into cash burn.**
 - Subhead: **We sell your founding memberships during the 12 to 16 week build. US-based closers work every lead. You open with a roster, not a hole. We put the member count in writing before we start.**
-- Primary CTA button: **Apply for Full Deploy** → `/apply`
+- Primary CTA button: **Apply for Pre-launch** → `/apply`
 - Secondary CTA: **Book a 30-min call →** → `BOOKING_URL`
 - Micro-line under the two CTAs: **Thirty minutes. Bring your open date and your build timeline. No pitch deck.**
 
@@ -137,26 +137,26 @@ Accordion, 6 items. Questions and answers verbatim:
 ### 4.11 Final CTA section
 - Headline: **Stop paying to stay open.**
 - Line: **We only win when you open full.**
-- Buttons: primary **Apply for Full Deploy** → `/apply`; secondary **Book a 30-min call** → `BOOKING_URL`.
+- Buttons: primary **Apply for Pre-launch** → `/apply`; secondary **Book a 30-min call** → `BOOKING_URL`.
 - Micro-line: **Thirty minutes. Bring your open date and your build timeline. No pitch deck.**
 
 ## SECTION 5 — SERVICES PAGE
 
-Keep the "REVRYZE INVOLVEMENT 1/3, 2/3, 3/3" scale and the three tiers. The problem today is that only Full Deploy has detail. Add a "what's included" list to the other two.
+Replace the old involvement scale and tiers with the current two-offering structure.
 
-- **Prelaunch OS (1/3) — "The system, in your hands."** Add 5 bullets:
+- **Pre-launch** Add 5 bullets:
   - Founding offer architecture and pricing tiers, documented for your team
   - CRM build, pipelines, and automations
   - Nurture sequences and call scripts written to your brand
   - Reporting built against a target number
   - You run the ads and the phones with our system
-- **Conversion Engineering (2/3) — "We make your team close like ours."** Add 5 bullets:
-  - Everything in Prelaunch OS
+- **Always On** Add 5 bullets:
+  - Monthly lead handling for open studios
   - We train your team on the scripts and objection handling
   - We build and manage the follow-up cadence
   - Media strategy and targeting guidance
   - Weekly coaching against the target number
-- **Revryze Full Deploy (3/3, MOST POPULAR) — "We run the entire prelaunch."** Keep existing bullets; confirm they read (from the deck):
+- **Pre-launch** Keep existing bullets; confirm they read (from the deck):
   - Founding offer architecture and pricing tiers
   - Media strategy, targeting, and spend
   - CRM build, pipelines, and automations
@@ -237,7 +237,7 @@ Confirm each of these, and report anything you could not complete:
 - [ ] Every scheduling CTA points to `BOOKING_URL` (or the commented `/apply` fallback), site-wide.
 - [ ] Hero stat panel is high-contrast and passes WCAG AA; no stat ever renders "0" without JS.
 - [ ] Trust strip, guarantee-moved-up, results updated to 305/301/223/110/`SWET_MEMBERS`, onboarding timeline, integrations strip, and FAQ all present on home.
-- [ ] "US-based" appears only on Pre-launch/Full Deploy/About, never on Always On, never as "US-based team."
+- [ ] "US-based" appears only on Pre-launch/About, never on Always On, never as "US-based team."
 - [ ] Phone and email are identical everywhere and match `CONTACT_PHONE` / `CONTACT_EMAIL`; click-to-call works.
 - [ ] No unverified numbers or brand names remain (respect `CLIENT_NAMES_PUBLIC`); Swet shows `SWET_MEMBERS` everywhere.
 - [ ] `/always-on` exists, is in nav + footer + sitemap, and has the "3 months free" banner.

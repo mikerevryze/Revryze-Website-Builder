@@ -68,7 +68,7 @@ Routing via wouter. Global layout: sticky top nav (logo left; links: How It Work
 2. **Logo carousel (light):** "Trusted by leading franchise brands" + auto-scrolling logo strip (embla-carousel is installed).
 3. **The Problem (dark):** "Most locations open empty." Three red stat cards: months of burn, cash lost, the % of membership franchises unprofitable at launch. End with: "A weak prelaunch means you pay to stay open."
 4. **How it works teaser (light):** 3 steps — Pre-sell during construction → Open at break-even → Scale the playbook. Link to /how-it-works.
-5. **Tiers teaser (light):** three cards (Prelaunch OS / Conversion Engineering / Revryze Full Deploy), one-liner each, link to /services.
+5. **Services teaser (light):** two equal cards (Pre-launch / Always On), one-liner each, link to /services.
 6. **Case study strip (light):** three result cards (Drybar, Beem, Swet — numbers below) linking to /case-studies.
 7. **Calculator hook (dark):** "What does opening empty cost YOU?" with a mini inline version of the calculator (members + price sliders → live burn/surplus number) and a "Run your full numbers →" link to the full calculator on /how-it-works.
 8. **Final CTA (light):** guarantee restated + Apply button.
@@ -85,9 +85,8 @@ This page is a generic, un-branded version of Revryze's winning sales-proposal n
 ### 4.3 SERVICES `/services`
 Three tiers, escalating Revryze involvement. Interactive tier selector: three large clickable cards in a row; selecting one expands a detail panel below (smooth animated transition). Each tier card shows name, one-line promise, "Revryze involvement" meter (1/3, 2/3, 3/3 filled in brand green), and included-features checklist.
 
-1. **Prelaunch OS** — "The system, in your hands." The complete Revryze prelaunch operating system installed in the client's CRM: pre-built pipelines, automations, proven copy, and AI-assisted SMS replies — when a lead texts, the team gets a suggested reply optimized to convert. Client runs it; Revryze installs it. For operators with a sales team who need the machine.
-2. **Conversion Engineering** — "We make your team close like ours." Everything in Prelaunch OS, plus Revryze reviews the client's sales conversations and runs weekly working sessions on objection handling and offer delivery. NEVER use the words "coaching" or "consulting" anywhere on the site — the framing is engineering: "we instrument your sales process and tune it."
-3. **Revryze Full Deploy** — "We run the entire prelaunch." Flagship done-for-you: Revryze owns ads, offer architecture, follow-up, and phone/text pre-sales through opening +30 days. The member-count guarantee lives at THIS tier. Visually emphasized (brand-green border/glow, "Most popular" badge).
+1. **Pre-launch** — Founding membership sales before opening. Revryze owns ads, offer architecture, follow-up, and phone/text presales through opening +30 days.
+2. **Always On** — Monthly lead handling for locations already open.
 
 PRICING IS GATED: no prices anywhere on the site. Every tier's CTA is "Apply to see if you qualify" → /apply. Below the tiers: a short "Which tier fits?" 3-question inline quiz (Do you have a dedicated sales team? How many openings in the next 12 months? Have you run a prelaunch before?) that recommends a tier and deep-links to /apply.
 

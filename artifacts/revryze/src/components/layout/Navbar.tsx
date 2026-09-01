@@ -16,6 +16,7 @@ export function Navbar() {
   const links = [
     { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
+    { href: "/how-it-works", label: "How It Works" },
     { href: "/results", label: "Results" },
     { href: "/always-on", label: "Always On" },
     { href: "/launch-lab", label: "Launch Lab" },

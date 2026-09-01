@@ -211,7 +211,7 @@ export default function Home() {
                 style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
               >
                 <p className="text-sm md:text-base font-semibold leading-relaxed" style={{ color: "var(--bone)" }}>
-                  Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 60 seconds. Miss the number and we work free until we hit it.
+                  Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 60 seconds. Miss the number and we keep working until we hit it.
                 </p>
               </motion.div>
 
@@ -414,7 +414,7 @@ export default function Home() {
               {[
                 { title: "Guaranteed in writing", body: "The member count goes in the agreement before we start." },
                 { title: "Flat fee", body: "No revenue share. No per-lead cost. No percentage of what we sell." },
-                { title: "We keep going", body: "Miss the number by opening day and we work free until we hit it." },
+                { title: "We keep going", body: "Miss the number by opening day and we keep working until we hit it." },
               ].map((item) => (
                 <div
                   key={item.title}

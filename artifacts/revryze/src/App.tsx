@@ -14,10 +14,10 @@ import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import NotFound from "@/pages/not-found";
 
-const Simulator = lazy(() => import("@/pages/Simulator"));
 const Funnel = lazy(() => import("@/pages/Funnel"));
 const LaunchLab = lazy(() => import("@/pages/LaunchLab"));
 const AlwaysOn = lazy(() => import("@/pages/AlwaysOn"));
+const HowItWorks = lazy(() => import("@/pages/HowItWorks"));
 
 const queryClient = new QueryClient();
 
@@ -57,15 +57,14 @@ function Router() {
         </Route>
         <Route path="/about" component={About} />
         <Route path="/apply" component={Apply} />
-        {/* Simulator still accessible directly */}
-        <Route path="/simulator">
-          <Suspense fallback={suspenseFallback}><Simulator /></Suspense>
-        </Route>
+        <Route path="/simulator"><Redirect to="/" /></Route>
         {/* Legal */}
         <Route path="/privacy" component={Privacy} />
         <Route path="/terms" component={Terms} />
         {/* 301-style redirects */}
-        <Route path="/how-it-works"><Redirect to="/funnel" /></Route>
+        <Route path="/how-it-works">
+          <Suspense fallback={suspenseFallback}><HowItWorks /></Suspense>
+        </Route>
         <Route path="/case-studies"><Redirect to="/results" /></Route>
         <Route component={NotFound} />
       </Switch>

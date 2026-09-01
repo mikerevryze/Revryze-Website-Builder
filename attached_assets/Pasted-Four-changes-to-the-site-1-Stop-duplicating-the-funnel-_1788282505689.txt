@@ -1,0 +1,108 @@
+Four changes to the site.
+
+1. Stop duplicating the funnel. "How it works" and /funnel are currently the same content. Leave /funnel as the interactive funnel only. Rewrite the "How it works" page from scratch using the copy below.
+
+2. Hide the prelaunch simulator. Remove "Prelaunch simulator" from the footer Interactive list and from anywhere else it's linked. Keep the code in the repo, but make the route redirect to the homepage so a direct URL doesn't surface it.
+
+3. No free offers anywhere. Do not use the words "free," "no cost," "complimentary," or "trial" on any page. If any existing copy offers a free period, remove it.
+
+4. Rewrite "How it works" and "Services" with the copy below. Match the existing dark theme, type scale, and section rhythm. Use the copy as written.
+
+HOW IT WORKS PAGE
+
+Headline: Two programs. One before you open, one after.
+
+Intro: Revryze runs the sales function most locations never staff. Before you open, we sell your founding memberships. Once you're open, we work every lead that comes in. Both run on the same method, the same US-based closers, and the same flat fee.
+
+Section: Pre-launch — Founding membership sales
+
+The problem. The lease gets signed and the meter starts. Rent, build-out, and payroll all run for months before you collect a dollar. The only thing that closes that gap is a full roster on day one — and nobody on the payroll is built to sell it. The owner is buried in permits and hiring. The staff was brought on to teach class. So the presale slides to next week, every week, and the doors open under-membered against full rent.
+
+What we do. We own the offer, the media, the follow-up, and every phone and text presale from the day we start through opening plus thirty days. You handle build-out, hiring, and inspection.
+
+The guarantee. We agree on a member count at opening before the engagement starts, and it goes in the agreement. Flat fee. No revenue share, no per-lead cost, no percentage of what we sell. A salesperson costs you salary whether they hit the number or not. We only look good if you open full.
+
+Engagement: 12–16 weeks, plus opening +30 days. Selling starts one to three weeks after kickoff.
+
+Section: Always On — Monthly lead handling for open studios
+
+The problem. A percentage of your members cancel every month, and that number never takes a month off. Nobody on the floor is responsible for replacing it. The front desk is checking someone in, the coach is mid-session, and the lead that came in at 7:40 on a Tuesday night sits in the CRM until somebody finds a free minute tomorrow. By then they've booked somewhere that called back.
+
+What we do. We take every lead you generate, reach them in under sixty seconds, follow up for weeks, and book them into a first class. Your team sells the membership in the room, where they're strongest. We make sure somebody is standing in front of them.
+
+Coverage: seven days, nights and weekends included. Flat monthly fee, no per-lead cost, no revenue share.
+
+Shared section: How the ads get handled
+
+Creative has to look local or it doesn't convert. Not a stock library, not a national brand reel. The build, the neighborhood, the owner, the coaches getting hired. That footage comes from your side because nobody else can shoot it, and the locations that shoot it outsell the ones that don't. We tell you exactly what to capture and what each asset has to do.
+
+Media buying goes one of three ways, your call:
+
+We run the media — strategy, targeting, and spend managed by our team
+Your vendor runs it — we work alongside your existing ad partner and feed them what the phones are hearing
+A preferred partner runs it — we bring in an ad partner we already work with and manage the relationship
+Shared section: Works inside your system
+
+Outreach runs in our CRM and the outcome gets written into yours, so your front desk sees it the same way they would if the person had walked in and asked. No parallel spreadsheet, no double entry. Mindbody, ClubReady, Glofox, Hapana, Zenoti, and most other studio management platforms.
+
+Shared section: Live inside three weeks
+
+Five-step horizontal timeline:
+
+Kickoff call — Day 1. Target number, offer, timeline, and access to your studio software.
+Brand immersion — Week 1. Voice, pricing, objections, and the local market. Everything our reps need to sound like your studio.
+Build — Week 1–2. Nurture sequences, call scripts, CRM pipelines, and reporting built to your brand.
+A2P approval — up to 3 weeks. A2P 10DLC registration for the texting number. Filed day one, runs in the background.
+Go live — Week 2–3. Leads hit the queue and the phones start.
+SERVICES PAGE
+
+Headline: What we sell.
+
+Two service blocks, side by side on desktop, stacked on mobile.
+
+Pre-launch
+
+Done-for-you founding membership sales, with the member count guaranteed in writing.
+
+Founding offer architecture and pricing tiers
+Media strategy, targeting, and spend
+CRM build, pipelines, and automations
+Community-driven lead generation
+All phone and text presales, closed by US-based reps
+Memberships loaded into your studio software
+Weekly reporting against the target number
+Coverage through opening plus thirty days
+
+Terms: 12–16 week engagement. Flat fee. Member count at opening guaranteed in the agreement.
+
+Always On
+
+Monthly lead handling for locations already open. Two levels — the difference is whether we touch the ads.
+
+Booking — you bring the leads, we fill the classes.
+
+Sub-60-second text and call on every new lead
+Nurture sequence written to your brand
+Multi-week follow-up on anyone unbooked
+Reactivation of aged and cold leads
+Bookings written into your studio software
+Monthly reporting on every metric
+
+Full Funnel — we run the media and the bookings.
+
+Everything in Booking
+Media strategy, targeting, and spend
+Offer and promotion calendar
+Creative direction and testing plan
+One team accountable for cost per booked class
+Monthly performance review
+
+Terms: flat monthly fee. No per-lead cost, no revenue share.
+
+Closing block, both pages
+
+We don't take every location. We put a member count in writing, so we only sign locations we believe will hit it. The first call is a discovery call — we look at the market, the build timeline, the price point, and the operator, and decide together whether this is worth doing.
+
+CTA button: Book a discovery call → same destination as the existing Apply button.
+
+Sub-line: Thirty minutes. Bring your open date and your build timeline. You'll leave knowing whether we're a fit and exactly what happens next. No pitch dec

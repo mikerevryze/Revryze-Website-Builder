@@ -157,26 +157,6 @@ export default function AlwaysOn() {
           </div>
         </Section>
 
-        {/* 3 months free banner */}
-        <Section className="py-16 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6 max-w-4xl">
-            <div
-              className="rounded-3xl p-8 md:p-12 border text-center"
-              style={{ backgroundColor: "var(--ink)", borderColor: "var(--mint)", boxShadow: "0 0 30px rgba(43,240,166,0.12)" }}
-            >
-              <h2
-                className="text-3xl md:text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--mint)" }}
-              >
-                First three months free for new Always On partners.
-              </h2>
-              <p className="text-lg leading-relaxed max-w-2xl mx-auto" style={{ color: "var(--bone)" }}>
-                Long enough to watch what happens to your booking rate when every lead gets answered in under a minute. Nothing to unwind if it doesn't move.
-              </p>
-            </div>
-          </div>
-        </Section>
-
         {/* Problem */}
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6 max-w-4xl">

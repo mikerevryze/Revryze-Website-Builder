@@ -513,7 +513,7 @@ export default function Simulator() {
                   <div className="font-mono text-2xl mb-2" style={{ color: bone }}>MRR: ${currentMRR.toLocaleString()}</div>
                   <div className="font-mono text-2xl" style={{ color: red }}>Cash remaining: $0</div>
                 </div>
-                <p className="text-xl" style={{ color: bone }}>This is how most launches actually go. The difference is, this one was free.</p>
+                <p className="text-xl" style={{ color: bone }}>This is how most launches actually go. The difference is, this one was only a simulation.</p>
               </>
             ) : (
               <>

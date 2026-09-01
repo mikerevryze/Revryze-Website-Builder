@@ -79,7 +79,7 @@ export default function TheMachine() {
                   "Be the mayor of your town."
                 </blockquote>
                 <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
-                  "Raffle leads want free stuff. Community leads want a membership."
+                  "Raffle leads want giveaways. Community leads want a membership."
                 </blockquote>
               </div>
             </div>

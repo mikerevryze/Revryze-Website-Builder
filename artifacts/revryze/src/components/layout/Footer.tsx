@@ -45,6 +45,7 @@ export function Footer() {
             </h4>
             <ul className="space-y-3 text-sm" style={{ color: "var(--slate)" }}>
               <li><Link href="/about" className="hover:text-[#F4F6F4] transition-colors">About</Link></li>
+              <li><Link href="/how-it-works" className="hover:text-[#F4F6F4] transition-colors">How it works</Link></li>
               <li><Link href="/services" className="hover:text-[#F4F6F4] transition-colors">Services</Link></li>
               <li><Link href="/results" className="hover:text-[#F4F6F4] transition-colors">Results</Link></li>
               <li><Link href="/always-on" className="hover:text-[#F4F6F4] transition-colors">Always On</Link></li>
@@ -58,7 +59,6 @@ export function Footer() {
             <ul className="space-y-3 text-sm" style={{ color: "var(--slate)" }}>
               <li><Link href="/launch-lab" className="hover:text-[#F4F6F4] transition-colors">Launch Lab</Link></li>
               <li><Link href="/funnel" className="hover:text-[#F4F6F4] transition-colors">Inside the funnel</Link></li>
-              <li><Link href="/simulator" className="hover:text-[#F4F6F4] transition-colors">Prelaunch simulator</Link></li>
               <li><Link href="/apply" className="hover:text-[#F4F6F4] transition-colors">Apply to work with us</Link></li>
             </ul>
           </div>

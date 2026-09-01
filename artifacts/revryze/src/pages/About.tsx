@@ -101,17 +101,17 @@ export default function About() {
                 {
                   name: "Mike Prince",
                   title: "Founder & CEO",
-                  image: "/mike-prince-bw.jpg",
+                  image: "/team/mike-prince.jpg",
                   alt: "Mike Prince, Founder and CEO of Revryze",
-                  lighterPhoto: false,
+                  lighterPhoto: true,
                   bio: "Mike has spent the last six years inside high-growth boutique fitness and wellness franchises, rising to Senior VP of Operations while helping scale brands from a handful of locations to national footprints. He watched franchisee after franchisee hand the construction window to a marketing agency, collect a few thousand leads, and then open with 22 members — because generating a lead and selling a membership are different jobs, and nobody was doing the second one. Revryze does it: a real sales team working the funnel months before the doors open.",
                 },
                 {
                   name: "Craig Warner",
                   title: "Director of Revenue",
-                  image: "/craig-warner-bw.jpg",
+                  image: "/team/craig-warner.jpg",
                   alt: "Craig Warner, Director of Revenue at Revryze",
-                  lighterPhoto: true,
+                  lighterPhoto: false,
                   bio: "$50M in membership LTV. 120+ locations opened profitable. Craig sold memberships himself in boutique fitness and wellness before he ever sold to a franchisor, which is why the conversation goes differently — he's talking to brands about their lead journey with real data on where it's breaking, not a pitch deck. He owns new business at Revryze, and every deal comes with the number your locations need to hit committed in writing before anyone signs.",
                 },
                 {

@@ -5,8 +5,6 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { motion } from "framer-motion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "@/config/site";
-import { track } from "@/lib/analytics";
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -35,22 +33,8 @@ export default function About() {
       transition={{ duration: 0.15 }}
     >
       <Layout>
-        {/* Insight lead */}
-        <Section className="py-20 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="max-w-3xl">
-              <p
-                className="text-3xl md:text-4xl font-bold leading-snug"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                After helping scale hundreds of locations, we kept seeing the same expensive mistake treated as normal. Operators sign an expensive lease, survive construction, and open to an empty room, then spend months paying to stay open. The industry treats that first-year burn as the cost of doing business. We don't.
-              </p>
-            </div>
-          </div>
-        </Section>
-
         {/* Intro */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+        <Section className="pt-28 pb-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid md:grid-cols-2 gap-16 items-center">
               <div>
@@ -71,29 +55,16 @@ export default function About() {
                     We only win when you open full.
                   </p>
                 </div>
-                <div className="mt-12 space-y-1">
-                  <p className="font-semibold" style={{ color: "var(--bone)" }}>Mike Prince, Founder</p>
-                  <p style={{ color: "var(--slate)" }}>Charlotte, NC</p>
-                  <div className="pt-4 flex flex-col sm:flex-row gap-4">
+                <div className="mt-12">
+                  <div>
                     <a
-                      href={`mailto:${CONTACT_EMAIL}`}
+                      href="mailto:sales@revryze.com"
                       className="font-medium transition-colors"
                       style={{ color: "var(--slate)" }}
                       onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
                       onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
                     >
-                      {CONTACT_EMAIL}
-                    </a>
-                    <span className="hidden sm:inline" style={{ color: "var(--border-subtle)" }}>|</span>
-                    <a
-                      href={CONTACT_PHONE_TEL}
-                      onClick={() => track("phone_click", { placement: "about" })}
-                      className="font-medium transition-colors"
-                      style={{ color: "var(--slate)" }}
-                      onMouseOver={(e) => (e.currentTarget.style.color = "var(--mint)")}
-                      onMouseOut={(e) => (e.currentTarget.style.color = "var(--slate)")}
-                    >
-                      {CONTACT_PHONE}
+                      sales@revryze.com
                     </a>
                   </div>
                 </div>
@@ -112,6 +83,69 @@ export default function About() {
                   />
                 </div>
               </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* Team */}
+        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className="container mx-auto px-4 md:px-6 max-w-6xl">
+            <h2
+              className="text-3xl md:text-4xl font-bold mb-12"
+              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+            >
+              Who We Are
+            </h2>
+            <div className="grid md:grid-cols-3 gap-8">
+              {[
+                {
+                  name: "Mike Prince",
+                  title: "Founder & CEO",
+                  image: "/mike-prince-bw.jpg",
+                  alt: "Mike Prince, Founder and CEO of Revryze",
+                  bio: "Mike has spent the last six years inside high-growth boutique fitness and wellness franchises, rising to Senior VP of Operations while helping scale brands from a handful of locations to national footprints. He watched franchisee after franchisee hand the construction window to a marketing agency, collect a few thousand leads, and then open with 22 members — because generating a lead and selling a membership are different jobs, and nobody was doing the second one. Revryze does it: a real sales team working the funnel months before the doors open.",
+                },
+                {
+                  name: "Craig Warner",
+                  title: "Director of Revenue",
+                  image: "/craig-warner-bw.jpg",
+                  alt: "Craig Warner, Director of Revenue at Revryze",
+                  bio: "$50M in membership LTV. 120+ locations opened profitable. Craig sold memberships himself in boutique fitness and wellness before he ever sold to a franchisor, which is why the conversation goes differently — he's talking to brands about their lead journey with real data on where it's breaking, not a pitch deck. He owns new business at Revryze, and every deal comes with the number your locations need to hit committed in writing before anyone signs.",
+                },
+                {
+                  name: "Matthew Cookhorne",
+                  title: "Director of Sales Center",
+                  image: "/matthew-cookhorne-bw.jpg",
+                  alt: "Matthew Cookhorne, Director of Sales Center at Revryze",
+                  bio: "Matthew has spent his career building the operational backbone growing teams need. He launched and ran an independent sales office from the ground up, managed franchise development and candidate evaluation on the franchisor side, and built a centralized pre-opening revenue program for emerging locations before joining Revryze. He runs the Sales Center, owning every conversation from first lead response to signed membership.",
+                },
+              ].map((member) => (
+                <article
+                  key={member.name}
+                  className="h-full rounded-2xl overflow-hidden border flex flex-col"
+                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                >
+                  <div className="aspect-square overflow-hidden">
+                    <img
+                      src={member.image}
+                      alt={member.alt}
+                      className="w-full h-full object-cover"
+                      style={{ objectPosition: "center top" }}
+                    />
+                  </div>
+                  <div className="p-7 flex-1">
+                    <h3 className="text-xl font-bold mb-1" style={{ color: "var(--bone)" }}>
+                      {member.name}
+                    </h3>
+                    <p className="font-semibold mb-5" style={{ color: "var(--mint)" }}>
+                      {member.title}
+                    </p>
+                    <p className="leading-relaxed" style={{ color: "var(--slate)" }}>
+                      {member.bio}
+                    </p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </Section>

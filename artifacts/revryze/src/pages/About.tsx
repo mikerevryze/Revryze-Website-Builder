@@ -105,7 +105,7 @@ export default function About() {
                   alt: "Mike Prince, Founder and CEO of Revryze",
                   imageStyle: {
                     objectPosition: "center 25%",
-                    transform: "scale(1)",
+                    transform: "translateY(3.5%) scale(0.9)",
                     transformOrigin: "50% 25%",
                     filter: "grayscale(100%) contrast(1.05) brightness(0.92)",
                   },
@@ -131,7 +131,7 @@ export default function About() {
                   alt: "Matthew Cookhorne, Director of Sales Center at Revryze",
                   imageStyle: {
                     objectPosition: "center 25%",
-                    transform: "scale(1.6)",
+                    transform: "translateY(3.5%) scale(1.44)",
                     transformOrigin: "50% 24%",
                     filter: "grayscale(100%) contrast(1.12) brightness(0.82)",
                   },

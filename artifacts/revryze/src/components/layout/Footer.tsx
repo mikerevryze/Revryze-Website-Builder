@@ -57,7 +57,16 @@ export function Footer() {
               Interactive
             </h4>
             <ul className="space-y-3 text-sm" style={{ color: "var(--slate)" }}>
-              <li><Link href="/launch-lab" className="hover:text-[#F4F6F4] transition-colors">Launch Lab</Link></li>
+              <li>
+                <a
+                  href="https://studiocalculator.revryze.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-[#F4F6F4] transition-colors"
+                >
+                  Studio calculator
+                </a>
+              </li>
               <li><Link href="/funnel" className="hover:text-[#F4F6F4] transition-colors">Inside the funnel</Link></li>
               <li><Link href="/apply" className="hover:text-[#F4F6F4] transition-colors">Apply to work with us</Link></li>
             </ul>

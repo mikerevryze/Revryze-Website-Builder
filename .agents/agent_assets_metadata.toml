@@ -28,3 +28,17 @@ mtime_ms = 1788280580747
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:238768c4-f59a-4988-a9d6-af09f7924cf1/d447d606-c449-40b3-a599-ce54e67b7c42/2d65b80b-6ffd-4f21-8183-fb58c6fb037d"
 storage_version_token = "1788280588492986"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "DbBIdmBnlm8ZdZIvq7N6e"
+uri = "file://screenshots/who-we-are-crown-eye-verified.jpg"
+type = "image"
+title = "Who We Are crop verification"
+description = "Final desktop screenshot showing identical 4:5 photo frames, crown spacing in the 7–9% target band, and eye lines aligned within two percentage points."
+logical_id = "3c544903-a354-4e63-acc8-999a4cc7bf3a"
+content_hash = "sha256:b0d709cb397559e910fdbd88dfd7061d8c38ed374aa57c27a42e89edfa1759b0"
+size = 217036
+mtime_ms = 1788281173739
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:238768c4-f59a-4988-a9d6-af09f7924cf1/3c544903-a354-4e63-acc8-999a4cc7bf3a/ea5905f1-e583-4f09-a671-77ff608c8e9b"
+storage_version_token = "1788281181929556"
+content_type = "image/jpeg"

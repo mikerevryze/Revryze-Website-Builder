@@ -96,14 +96,19 @@ export default function About() {
             >
               Who We Are
             </h2>
-            <div className="grid md:grid-cols-3 gap-8">
+            <div className="grid md:grid-cols-[repeat(3,minmax(0,1fr))] gap-8">
               {[
                 {
                   name: "Mike Prince",
                   title: "Founder & CEO",
                   image: "/team/mike-prince.jpg",
                   alt: "Mike Prince, Founder and CEO of Revryze",
-                  lighterPhoto: true,
+                  imageStyle: {
+                    objectPosition: "center 25%",
+                    transform: "scale(1)",
+                    transformOrigin: "50% 25%",
+                    filter: "grayscale(100%) contrast(1.05) brightness(0.92)",
+                  },
                   bio: "Mike has spent the last six years inside high-growth boutique fitness and wellness franchises, rising to Senior VP of Operations while helping scale brands from a handful of locations to national footprints. He watched franchisee after franchisee hand the construction window to a marketing agency, collect a few thousand leads, and then open with 22 members — because generating a lead and selling a membership are different jobs, and nobody was doing the second one. Revryze does it: a real sales team working the funnel months before the doors open.",
                 },
                 {
@@ -111,7 +116,12 @@ export default function About() {
                   title: "Director of Revenue",
                   image: "/team/craig-warner.jpg",
                   alt: "Craig Warner, Director of Revenue at Revryze",
-                  lighterPhoto: false,
+                  imageStyle: {
+                    objectPosition: "center 25%",
+                    transform: "scale(1.15)",
+                    transformOrigin: "50% 50%",
+                    filter: "grayscale(100%) contrast(1.05)",
+                  },
                   bio: "$50M in membership LTV. 120+ locations opened profitable. Craig sold memberships himself in boutique fitness and wellness before he ever sold to a franchisor, which is why the conversation goes differently — he's talking to brands about their lead journey with real data on where it's breaking, not a pitch deck. He owns new business at Revryze, and every deal comes with the number your locations need to hit committed in writing before anyone signs.",
                 },
                 {
@@ -119,7 +129,12 @@ export default function About() {
                   title: "Director of Sales Center",
                   image: "/matthew-cookhorne-bw.jpg",
                   alt: "Matthew Cookhorne, Director of Sales Center at Revryze",
-                  lighterPhoto: false,
+                  imageStyle: {
+                    objectPosition: "center 25%",
+                    transform: "scale(1.6)",
+                    transformOrigin: "50% 24%",
+                    filter: "grayscale(100%) contrast(1.12) brightness(0.82)",
+                  },
                   bio: "Matthew has spent his career building the operational backbone growing teams need. He launched and ran an independent sales office from the ground up, managed franchise development and candidate evaluation on the franchisor side, and built a centralized pre-opening revenue program for emerging locations before joining Revryze. He runs the Sales Center, owning every conversation from first lead response to signed membership.",
                 },
               ].map((member) => (
@@ -137,10 +152,7 @@ export default function About() {
                         src={member.image}
                         alt={member.alt}
                         className="w-full h-full object-cover"
-                        style={{
-                          objectPosition: "center 25%",
-                          filter: `grayscale(100%) contrast(1.05)${member.lighterPhoto ? " brightness(0.92)" : ""}`,
-                        }}
+                        style={member.imageStyle}
                       />
                       <div
                         className="pointer-events-none absolute inset-0"

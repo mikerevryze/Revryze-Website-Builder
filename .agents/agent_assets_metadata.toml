@@ -1,0 +1,16 @@
+uploads = []
+generated = []
+
+[[outputs]]
+id = "LlspN-3-iECZD2jvz_3mg"
+uri = "file://screenshots/who-we-are-alignment-final.jpg"
+type = "image"
+title = "Who We Are alignment check"
+description = "Desktop screenshot showing the final head scale, eye-line alignment, equal-width cards, and photo treatment."
+logical_id = "d4344f9a-84ac-403f-b732-22e34740e084"
+content_hash = "sha256:b398df418f109a6ff3e5a7e00937589467e4d1e74501fa17658e6e7e55badb87"
+size = 218440
+mtime_ms = 1788280083231
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:238768c4-f59a-4988-a9d6-af09f7924cf1/d4344f9a-84ac-403f-b732-22e34740e084/657f236b-8b6a-4e2e-9ffc-68dc7b321c58"
+storage_version_token = "1788280089987460"
+content_type = "image/jpeg"

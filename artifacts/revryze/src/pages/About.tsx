@@ -128,21 +128,26 @@ export default function About() {
                   className="h-full rounded-2xl overflow-hidden border flex flex-col"
                   style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
                 >
-                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-t-2xl">
-                    <img
-                      src={member.image}
-                      alt={member.alt}
-                      className="w-full h-full object-cover"
-                      style={{
-                        objectPosition: "center 25%",
-                        filter: `grayscale(100%) contrast(1.05)${member.lighterPhoto ? " brightness(0.92)" : ""}`,
-                      }}
-                    />
-                    <div
-                      className="pointer-events-none absolute inset-0"
-                      style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.25) 100%)" }}
-                      aria-hidden="true"
-                    />
+                  <div
+                    className="group aspect-[4/5] w-full overflow-hidden rounded-t-2xl border p-1 transition-colors duration-200 hover:border-[#2BF0A6]"
+                    style={{ borderColor: "rgba(255, 255, 255, 0.15)" }}
+                  >
+                    <div className="relative h-full w-full overflow-hidden rounded-[calc(1rem-4px)]">
+                      <img
+                        src={member.image}
+                        alt={member.alt}
+                        className="w-full h-full object-cover"
+                        style={{
+                          objectPosition: "center 25%",
+                          filter: `grayscale(100%) contrast(1.05)${member.lighterPhoto ? " brightness(0.92)" : ""}`,
+                        }}
+                      />
+                      <div
+                        className="pointer-events-none absolute inset-0"
+                        style={{ background: "linear-gradient(to bottom, transparent 55%, rgba(0, 0, 0, 0.25) 100%)" }}
+                        aria-hidden="true"
+                      />
+                    </div>
                   </div>
                   <div className="p-7 flex-1">
                     <h3 className="text-xl font-bold mb-1" style={{ color: "var(--bone)" }}>

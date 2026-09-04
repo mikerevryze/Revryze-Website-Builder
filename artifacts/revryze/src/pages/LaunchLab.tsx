@@ -101,7 +101,7 @@ function Calculator() {
         throw new Error(responseText || `HTTP ${response.status} ${response.statusText}`);
       }
 
-      track("launchlab_email_submit");
+      track("launchlab_email_submit", { form_name: "launch_lab_numbers" });
       setSent(true);
     } catch (error) {
       setSendError(error instanceof Error ? error.message : String(error));

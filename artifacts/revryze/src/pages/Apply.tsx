@@ -189,7 +189,7 @@ export default function Apply() {
         throw new Error(responseText || `HTTP ${response.status} ${response.statusText}`);
       }
 
-      track("apply_submit", { interestedIn: form.interestedIn });
+      track("apply_submit", { interested_in: form.interestedIn });
       setIsSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {

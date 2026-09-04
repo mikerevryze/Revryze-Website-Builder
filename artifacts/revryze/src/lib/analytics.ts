@@ -1,12 +1,6 @@
-// Lightweight analytics event dispatcher.
-//
-// Fires distinct conversion events: apply_start, apply_submit,
-// book_call_click, launchlab_email_submit, phone_click.
-//
-// TODO: No GA4 / retargeting pixel is installed yet. When one is added to
-// index.html (site-wide via the shared layout), these events will flow into
-// gtag/dataLayer automatically. Until then they are queued on dataLayer and
-// logged in dev.
+// Shared conversion-event dispatcher. Replit injects Umami on published
+// website artifacts when Project Analytics is enabled. The dataLayer/gtag
+// bridge remains available for future advertising analytics integrations.
 
 export type AnalyticsEvent =
   | "apply_start"
@@ -15,16 +9,25 @@ export type AnalyticsEvent =
   | "launchlab_email_submit"
   | "phone_click";
 
+type AnalyticsValue = string | number | boolean;
+type AnalyticsData = Record<string, AnalyticsValue>;
+
 declare global {
   interface Window {
-    dataLayer?: Record<string, unknown>[];
+    umami?: {
+      track(name: string, data?: AnalyticsData): void;
+    };
+    dataLayer?: Record<string, AnalyticsValue>[];
     gtag?: (...args: unknown[]) => void;
   }
 }
 
-export function track(event: AnalyticsEvent, params: Record<string, unknown> = {}) {
+export function track(event: AnalyticsEvent, params: AnalyticsData = {}) {
   try {
     if (typeof window === "undefined") return;
+
+    window.umami?.track(event, params);
+
     if (typeof window.gtag === "function") {
       window.gtag("event", event, params);
     } else {

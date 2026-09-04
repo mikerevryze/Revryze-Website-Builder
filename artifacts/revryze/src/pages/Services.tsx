@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { BookCallLink } from "@/components/BookCallLink";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
@@ -60,10 +61,34 @@ export default function Services() {
     <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
       <Layout>
         <Section className="pt-28 pb-20 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <h1 className="text-5xl md:text-7xl font-bold tracking-tight" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>
-              What we sell.
+          <div className="container mx-auto px-4 md:px-6 max-w-5xl text-center">
+            <h1 className="text-5xl md:text-7xl font-bold tracking-tight mb-6" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>
+              We sell memberships.
             </h1>
+            <p className="text-xl md:text-2xl leading-relaxed max-w-4xl mx-auto mb-10" style={{ color: "var(--slate)" }}>
+              That is the whole company. US-based closers on the phone, working your offer, filling your room. Flat fee, no percentage of what we sell.
+            </p>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <BookCallLink placement="services_hero">
+                <Button
+                  size="lg"
+                  className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
+                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
+                >
+                  Book a 30-min call
+                </Button>
+              </BookCallLink>
+              <Link
+                href="/apply"
+                className="text-base font-semibold underline-offset-4 hover:underline transition-colors"
+                style={{ color: "var(--bone)" }}
+              >
+                Apply
+              </Link>
+            </div>
+            <p className="mt-4 text-sm" style={{ color: "var(--slate)" }}>
+              Thirty minutes. Bring your open date and your build timeline. No pitch deck.
+            </p>
           </div>
         </Section>
 

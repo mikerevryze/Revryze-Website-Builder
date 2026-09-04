@@ -10,8 +10,8 @@ You are working on the Revryze marketing website (revryze.com). Revryze is a don
 
 Create or update a single config/constants file (e.g. `src/config/site.ts` or equivalent for this stack) and reference these everywhere instead of hardcoding. Set these values:
 
-1. `CONTACT_EMAIL` = "mike@revryze.com"  → the site currently uses sales@revryze.com in places. Pick ONE canonical public email and use it site-wide. Default here matches the sales deck.
-2. `CONTACT_PHONE` = "704-915-0704"  → the site currently shows (980) 369-3243 in places. Pick ONE canonical public phone and use it site-wide. Default matches the deck.
+1. `CONTACT_EMAIL` = "sales@revryze.com" → use this canonical public email site-wide.
+2. `CONTACT_PHONE` = "980-446-8699" → use this canonical public phone site-wide.
 3. `CLIENT_NAMES_PUBLIC` = false  → set to `true` ONLY if these brand names are cleared for public use on the website: "Strong Pilates", "Beem Light Sauna". If `false`, anonymize those two results (see Results page). "Drybar Ballantyne" and "Swet" are already used in the sales deck; keep them named.
 4. `SWET_MEMBERS` = "170+"  → the deck says 170+ in 60 days; the current site says 150. Use 170+ everywhere unless told otherwise.
 5. `BOOKING_URL` = "REPLACE_WITH_SCHEDULING_LINK"  → the Calendly / GoHighLevel / HubSpot scheduling link for the 30-minute discovery call. If you do not have one yet, wire every "Book a 30-min call" button to route to `/apply` as a temporary fallback and leave a clearly-commented TODO.

@@ -1,11 +1,11 @@
 // Site-wide constants. Reference these everywhere instead of hardcoding.
 
 /** Canonical public email, used site-wide. */
-export const CONTACT_EMAIL = "mike@revryze.com";
+export const CONTACT_EMAIL = "sales@revryze.com";
 
 /** Canonical public phone, used site-wide. */
-export const CONTACT_PHONE = "704-915-0704";
-export const CONTACT_PHONE_TEL = "tel:7049150704";
+export const CONTACT_PHONE = "980-446-8699";
+export const CONTACT_PHONE_TEL = "tel:9804468699";
 
 /**
  * Set to true ONLY if these brand names are cleared for public use on the

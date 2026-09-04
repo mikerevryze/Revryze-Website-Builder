@@ -15,10 +15,7 @@ export function Footer() {
               Revryze
             </h3>
             <p className="mb-4 max-w-sm text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
-              We sell founding memberships during your construction window. Your location opens at break-even, not burning cash.
-            </p>
-            <p className="mb-6 max-w-sm text-sm font-semibold" style={{ color: "var(--bone)" }}>
-              US-based closers. Member count guaranteed in writing.
+              We sell memberships. Founding members before you open, and every lead after. US-based closers, flat fee, no percentage of what we sell.
             </p>
             <div className="space-y-2 text-sm" style={{ color: "var(--slate)" }}>
               <p>Charlotte, NC</p>
@@ -48,7 +45,6 @@ export function Footer() {
               <li><Link href="/how-it-works" className="hover:text-[#F4F6F4] transition-colors">How it works</Link></li>
               <li><Link href="/services" className="hover:text-[#F4F6F4] transition-colors">Services</Link></li>
               <li><Link href="/results" className="hover:text-[#F4F6F4] transition-colors">Results</Link></li>
-              <li><Link href="/always-on" className="hover:text-[#F4F6F4] transition-colors">Always On</Link></li>
             </ul>
           </div>
 
@@ -68,6 +64,7 @@ export function Footer() {
                 </a>
               </li>
               <li><Link href="/funnel" className="hover:text-[#F4F6F4] transition-colors">Inside the funnel</Link></li>
+              <li><Link href="/services#always-on" className="hover:text-[#F4F6F4] transition-colors">Always On</Link></li>
               <li><Link href="/apply" className="hover:text-[#F4F6F4] transition-colors">Apply to work with us</Link></li>
             </ul>
           </div>

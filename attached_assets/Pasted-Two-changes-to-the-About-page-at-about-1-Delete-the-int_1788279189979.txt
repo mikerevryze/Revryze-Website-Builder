@@ -8,7 +8,7 @@ Adjust the top padding on the "Built by operators" section so it has proper brea
 
 2. Add a team section directly below the "Built by operators, for operators." section, above the section that follows it.
 
-In that existing block, remove the "Mike Prince, Founder / Charlotte, NC" signature lines and remove the phone number (980) 369-3243. Keep "We only win when you open full." and keep sales@revryze.com as the only contact.
+In that existing block, remove the "Mike Prince, Founder / Charlotte, NC" signature lines and remove the phone number. Keep "We only win when you open full." and keep sales@revryze.com as the only contact.
 
 Section heading: Who We Are
 

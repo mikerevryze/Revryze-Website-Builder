@@ -1,4 +1,4 @@
-import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { BookCallLink } from "@/components/BookCallLink";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
@@ -53,6 +53,12 @@ function validate(values: FormState): FormErrors {
   if (!values.industry) errors.industry = "Choose an industry.";
   if (!values.interestedIn) errors.interestedIn = "Choose what you are interested in.";
   return errors;
+}
+
+function isFieldValid(name: FieldName, value: string): boolean {
+  const trimmed = value.trim();
+  if (name === "email") return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+  return trimmed.length > 0;
 }
 
 function FieldError({ id, message }: { id: string; message?: string }) {
@@ -125,6 +131,7 @@ export default function Apply() {
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const submissionInFlight = useRef(false);
 
   useEffect(() => {
     track("apply_start");
@@ -133,7 +140,7 @@ export default function Apply() {
   const setField = (name: FieldName, value: string) => {
     setForm((current) => ({ ...current, [name]: value }));
     setErrors((current) => {
-      if (!current[name]) return current;
+      if (!current[name] || !isFieldValid(name, value)) return current;
       const next = { ...current };
       delete next[name];
       return next;
@@ -155,7 +162,9 @@ export default function Apply() {
     setSubmitError("");
 
     if (Object.keys(validationResult).length > 0) return;
+    if (submissionInFlight.current) return;
 
+    submissionInFlight.current = true;
     setIsSubmitting(true);
     try {
       const query = new URLSearchParams(window.location.search);
@@ -166,6 +175,7 @@ export default function Apply() {
           source: "apply",
           fields: {
             ...form,
+            formName: "Application",
             sourcePage: window.location.pathname,
             utmSource: query.get("utm_source") ?? "",
             utmMedium: query.get("utm_medium") ?? "",
@@ -186,6 +196,7 @@ export default function Apply() {
       const message = error instanceof Error ? error.message : String(error);
       setSubmitError(message);
     } finally {
+      submissionInFlight.current = false;
       setIsSubmitting(false);
     }
   };

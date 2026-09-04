@@ -4,14 +4,9 @@ import { SubmitLeadBody } from "@workspace/api-zod";
 
 const router: IRouter = Router();
 
-type ApplyWebhookPayload = {
-  name: string;
+type LeadPayload = Record<string, unknown> & {
+  formName: string;
   email: string;
-  phone: string;
-  company: string;
-  operatorType: string;
-  industry: string;
-  interestedIn: string;
   submittedAt: string;
   sourcePage: string;
   utmSource: string;
@@ -24,44 +19,32 @@ function stringField(fields: Record<string, unknown>, key: string): string {
   return typeof value === "string" ? value : "";
 }
 
-function toApplyPayload(fields: Record<string, unknown>): ApplyWebhookPayload {
+function toLeadPayload(
+  source: "apply" | "calculator" | "simulator",
+  fields: Record<string, unknown>,
+): LeadPayload {
   return {
-    name: stringField(fields, "name"),
+    ...fields,
+    formName: stringField(fields, "formName") || source,
     email: stringField(fields, "email"),
-    phone: stringField(fields, "phone"),
-    company: stringField(fields, "company"),
-    operatorType: stringField(fields, "operatorType"),
-    industry: stringField(fields, "industry"),
-    interestedIn: stringField(fields, "interestedIn"),
     submittedAt: new Date().toISOString(),
-    sourcePage: stringField(fields, "sourcePage") || "/apply",
+    sourcePage: stringField(fields, "sourcePage"),
     utmSource: stringField(fields, "utmSource"),
     utmMedium: stringField(fields, "utmMedium"),
     utmCampaign: stringField(fields, "utmCampaign"),
   };
 }
 
-function formatLeadEmail(payload: ApplyWebhookPayload): string {
-  return [
-    "New Revryze application",
-    "",
-    `Name: ${payload.name}`,
-    `Email: ${payload.email}`,
-    `Phone: ${payload.phone}`,
-    `Company: ${payload.company}`,
-    `Operator type: ${payload.operatorType}`,
-    `Industry: ${payload.industry}`,
-    `Interested in: ${payload.interestedIn}`,
-    `Submitted at: ${payload.submittedAt}`,
-    `Source page: ${payload.sourcePage}`,
-    `UTM source: ${payload.utmSource || "(none)"}`,
-    `UTM medium: ${payload.utmMedium || "(none)"}`,
-    `UTM campaign: ${payload.utmCampaign || "(none)"}`,
-  ].join("\n");
+function formatLeadEmail(payload: LeadPayload): string {
+  const fields = Object.entries(payload).map(([key, value]) => {
+    const display = value === "" || value == null ? "(none)" : String(value);
+    return `${key}: ${display}`;
+  });
+  return [`New Revryze lead: ${payload.formName}`, "", ...fields].join("\n");
 }
 
 async function sendLeadEmail(
-  payload: ApplyWebhookPayload,
+  payload: LeadPayload,
 ): Promise<{ ok: true; status: number } | { ok: false; status: number; responseText: string }> {
   const connectors = new ReplitConnectors();
   const send = async (from: string) => {
@@ -71,8 +54,8 @@ async function sendLeadEmail(
       body: JSON.stringify({
         from,
         to: ["sales@revryze.com"],
-        reply_to: payload.email,
-        subject: `New Revryze application: ${payload.company || payload.name}`,
+        ...(payload.email ? { reply_to: payload.email } : {}),
+        subject: `New Revryze lead: ${payload.formName}`,
         text: formatLeadEmail(payload),
       }),
     });
@@ -104,121 +87,78 @@ router.post("/leads", async (req, res) => {
   }
 
   const requestPayload = parsed.data;
-  const payload =
-    requestPayload.source === "apply"
-      ? toApplyPayload(requestPayload.fields)
-      : requestPayload;
-  const submittedAt =
-    requestPayload.source === "apply"
-      ? (payload as ApplyWebhookPayload).submittedAt
-      : new Date().toISOString();
+  const payload = toLeadPayload(requestPayload.source, requestPayload.fields);
+  const submittedAt = payload.submittedAt;
 
   req.log.info(
     { submittedAt, source: requestPayload.source, payload },
     "LEAD SUBMISSION RECEIVED",
   );
 
-  if (requestPayload.source === "apply") {
-    const applyPayload = payload as ApplyWebhookPayload;
-    const webhookUrl = process.env["VITE_LEAD_WEBHOOK_URL"];
+  const webhookUrl = process.env["VITE_LEAD_WEBHOOK_URL"];
 
-    if (!webhookUrl) {
-      req.log.warn(
-        { submittedAt, payload },
-        "LEAD WEBHOOK UNCONFIGURED — submission preserved in server logs",
-      );
-    } else {
-      try {
-        const webhookResponse = await fetch(webhookUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        });
-
-        if (!webhookResponse.ok) {
-          const responseText = await webhookResponse.text();
-          req.log.error(
-            {
-              submittedAt,
-              status: webhookResponse.status,
-              statusText: webhookResponse.statusText,
-              responseText,
-              payload,
-            },
-            "LEAD WEBHOOK FAILED — applicant still shown success",
-          );
-        } else {
-          req.log.info(
-            { submittedAt, status: webhookResponse.status },
-            "Lead forwarded to configured webhook",
-          );
-        }
-      } catch (err) {
-        req.log.error(
-          { err, submittedAt, payload },
-          "LEAD WEBHOOK FAILED — applicant still shown success",
-        );
-      }
-    }
-
-    try {
-      const emailResult = await sendLeadEmail(applyPayload);
-      if (emailResult.ok) {
-        req.log.info(
-          { submittedAt, status: emailResult.status, to: "sales@revryze.com" },
-          "Lead notification email sent",
-        );
-      } else {
-        req.log.error(
-          {
-            submittedAt,
-            status: emailResult.status,
-            responseText: emailResult.responseText,
-            payload,
-          },
-          "LEAD EMAIL FAILED — applicant still shown success",
-        );
-      }
-    } catch (err) {
-      req.log.error(
-        { err, submittedAt, payload },
-        "LEAD EMAIL FAILED — applicant still shown success",
-      );
-    }
+  if (!webhookUrl) {
+    req.log.warn(
+      { submittedAt, payload },
+      "LEAD WEBHOOK UNCONFIGURED — submission preserved in server logs",
+    );
   } else {
-    const webhookUrl = process.env["GHL_WEBHOOK_URL"];
-    if (!webhookUrl) {
-      req.log.warn(
-        { submittedAt, payload },
-        "Legacy lead webhook unconfigured — submission preserved in server logs",
-      );
-      res.json({ ok: true });
-      return;
-    }
-
     try {
       const webhookResponse = await fetch(webhookUrl, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
+
       if (!webhookResponse.ok) {
+        const responseText = await webhookResponse.text();
         req.log.error(
           {
             submittedAt,
             status: webhookResponse.status,
             statusText: webhookResponse.statusText,
+            responseText,
             payload,
           },
-          "Legacy lead webhook failed — applicant still shown success",
+          "LEAD WEBHOOK FAILED — applicant still shown success",
+        );
+      } else {
+        req.log.info(
+          { submittedAt, status: webhookResponse.status },
+          "Lead forwarded to configured webhook",
         );
       }
     } catch (err) {
       req.log.error(
         { err, submittedAt, payload },
-        "Legacy lead webhook failed — applicant still shown success",
+        "LEAD WEBHOOK FAILED — applicant still shown success",
       );
     }
+  }
+
+  try {
+    const emailResult = await sendLeadEmail(payload);
+    if (emailResult.ok) {
+      req.log.info(
+        { submittedAt, status: emailResult.status, to: "sales@revryze.com" },
+        "Lead notification email sent",
+      );
+    } else {
+      req.log.error(
+        {
+          submittedAt,
+          status: emailResult.status,
+          responseText: emailResult.responseText,
+          payload,
+        },
+        "LEAD EMAIL FAILED — applicant still shown success",
+      );
+    }
+  } catch (err) {
+    req.log.error(
+      { err, submittedAt, payload },
+      "LEAD EMAIL FAILED — applicant still shown success",
+    );
   }
 
   res.json({ ok: true });

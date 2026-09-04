@@ -1,9 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useSEO } from "@/hooks/use-seo";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { useSubmitLead } from "@workspace/api-client-react";
 
 type GameState = "email" | "intro" | "setup" | "loop" | "end";
 
@@ -48,10 +47,13 @@ const funding: FundingConfig[] = [
 export default function Simulator() {
   useSEO("Prelaunch survival simulator | Revryze", "Can you open profitably? Play the franchise launch simulator.");
 
-  const submitLead = useSubmitLead();
   const [gameState, setGameState] = useState<GameState>("email");
   const [email, setEmail] = useState("");
   const [name, setName] = useState("");
+  const [emailError, setEmailError] = useState("");
+  const [submitError, setSubmitError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const submissionInFlight = useRef(false);
 
   const [selectedStudio, setSelectedStudio] = useState<StudioConfig>(studios[1]);
   const [selectedLease, setSelectedLease] = useState<LeaseConfig>(leases[1]);
@@ -70,10 +72,52 @@ export default function Simulator() {
   const [salesHelp, setSalesHelp] = useState(false);
   const [offerPrice, setOfferPrice] = useState(129);
 
-  const startGame = () => {
-    if (!email) return;
-    submitLead.mutate({ data: { source: "simulator", fields: { email, name } } });
-    setGameState("intro");
+  const startGame = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const currentEmail = email.trim();
+    const validationError = !currentEmail
+      ? "Email is required."
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(currentEmail)
+        ? "Enter a valid email."
+        : "";
+
+    console.log("[Revryze Simulator] state", { email: currentEmail, name });
+    console.log("[Revryze Simulator] validation result", validationError);
+    setEmailError(validationError);
+    setSubmitError("");
+    if (validationError || submissionInFlight.current) return;
+
+    submissionInFlight.current = true;
+    setIsSubmitting(true);
+    try {
+      const query = new URLSearchParams(window.location.search);
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "simulator",
+          fields: {
+            formName: "Simulator gate",
+            email: currentEmail,
+            name: name.trim(),
+            sourcePage: window.location.pathname,
+            utmSource: query.get("utm_source") ?? "",
+            utmMedium: query.get("utm_medium") ?? "",
+            utmCampaign: query.get("utm_campaign") ?? "",
+          },
+        }),
+      });
+      const responseText = await response.text();
+      if (!response.ok) {
+        throw new Error(responseText || `HTTP ${response.status} ${response.statusText}`);
+      }
+      setGameState("intro");
+    } catch (error) {
+      setSubmitError(error instanceof Error ? error.message : String(error));
+    } finally {
+      submissionInFlight.current = false;
+      setIsSubmitting(false);
+    }
   };
 
   const finalizeSetup = () => {
@@ -182,8 +226,9 @@ export default function Simulator() {
           >
             <h2 className="text-2xl font-bold mb-4" style={{ color: bone }}>Initialize sequence</h2>
             <p className="text-sm mb-6" style={{ color: slate }}>Enter credentials to begin the simulation.</p>
-            <div className="space-y-4">
+            <form onSubmit={startGame} noValidate className="space-y-4">
               <Input
+                name="name"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Operator name"
@@ -191,22 +236,41 @@ export default function Simulator() {
                 style={{ backgroundColor: ink, borderColor: border, color: bone } as React.CSSProperties}
               />
               <Input
+                name="email"
                 value={email}
-                onChange={(e) => setEmail(e.target.value)}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e.target.value.trim())) {
+                    setEmailError("");
+                  }
+                  setSubmitError("");
+                }}
                 placeholder="Email address"
                 type="email"
+                aria-invalid={Boolean(emailError)}
+                aria-describedby={emailError ? "simulator-email-error" : undefined}
                 className="rounded-none font-mono"
                 style={{ backgroundColor: ink, borderColor: border, color: bone } as React.CSSProperties}
               />
               <Button
-                onClick={startGame}
-                disabled={!email || submitLead.isPending}
+                type="submit"
+                disabled={isSubmitting}
                 className="w-full rounded-none font-bold tracking-widest uppercase h-12"
                 style={{ backgroundColor: mint, color: "#000" }}
               >
-                {submitLead.isPending ? "Connecting..." : "Start game"}
+                {isSubmitting ? "Connecting..." : "Start game"}
               </Button>
-            </div>
+              {emailError && (
+                <p id="simulator-email-error" className="text-sm" style={{ color: "#ef4444" }} role="alert">
+                  {emailError}
+                </p>
+              )}
+              {submitError && (
+                <p className="text-sm" style={{ color: "#ef4444" }} role="alert">
+                  {submitError}
+                </p>
+              )}
+            </form>
           </div>
         )}
 

@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
@@ -7,7 +7,6 @@ import { Slider } from "@/components/ui/slider";
 import { Layout } from "@/components/layout/Layout";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { useSubmitLead } from "@workspace/api-client-react";
 import { track } from "@/lib/analytics";
 
 const INK = "#060807";
@@ -33,7 +32,9 @@ function Calculator() {
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [sendError, setSendError] = useState("");
-  const submitLead = useSubmitLead();
+  const [emailError, setEmailError] = useState("");
+  const [isSending, setIsSending] = useState(false);
+  const submissionInFlight = useRef(false);
 
   const mrr = members * avgValue;
   const monthlyNet = mrr - fixedCosts;
@@ -41,6 +42,74 @@ function Calculator() {
   const annualNetwork = annualPerOpening * openings;
   const isSurplus = monthlyNet >= 0;
   const atBreakEven = Math.abs(monthlyNet) < 100;
+
+  const handleEmailChange = (value: string) => {
+    setEmail(value);
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) {
+      setEmailError("");
+    }
+    setSendError("");
+  };
+
+  const handleEmailSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const currentEmail = email.trim();
+    const validationError = !currentEmail
+      ? "Email is required."
+      : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(currentEmail)
+        ? "Enter a valid email."
+        : "";
+
+    console.log("[Revryze Launch Lab] state", {
+      email: currentEmail,
+      members,
+      avgValue,
+      fixedCosts,
+      openings,
+    });
+    console.log("[Revryze Launch Lab] validation result", validationError);
+
+    setEmailError(validationError);
+    setSendError("");
+    if (validationError || submissionInFlight.current) return;
+
+    submissionInFlight.current = true;
+    setIsSending(true);
+    try {
+      const query = new URLSearchParams(window.location.search);
+      const response = await fetch("/api/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "calculator",
+          fields: {
+            formName: "Launch Lab numbers",
+            email: currentEmail,
+            members,
+            avgValue,
+            fixedCosts,
+            openings,
+            sourcePage: window.location.pathname,
+            utmSource: query.get("utm_source") ?? "",
+            utmMedium: query.get("utm_medium") ?? "",
+            utmCampaign: query.get("utm_campaign") ?? "",
+          },
+        }),
+      });
+      const responseText = await response.text();
+      if (!response.ok) {
+        throw new Error(responseText || `HTTP ${response.status} ${response.statusText}`);
+      }
+
+      track("launchlab_email_submit");
+      setSent(true);
+    } catch (error) {
+      setSendError(error instanceof Error ? error.message : String(error));
+    } finally {
+      submissionInFlight.current = false;
+      setIsSending(false);
+    }
+  };
 
   const inputs = [
     {
@@ -265,37 +334,17 @@ function Calculator() {
           </p>
         ) : (
           <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              if (!email) return;
-              setSendError("");
-              submitLead.mutate(
-                {
-                  data: {
-                    source: "calculator",
-                    fields: { email, members, avgValue, fixedCosts, openings },
-                  },
-                },
-                {
-                  onSuccess: () => {
-                    track("launchlab_email_submit");
-                    setSent(true);
-                    setEmail("");
-                  },
-                  onError: () => {
-                    setSendError("Something went wrong. Please try again.");
-                  },
-                }
-              );
-            }}
+            onSubmit={handleEmailSubmit}
+            noValidate
             className="flex flex-col sm:flex-row gap-3"
           >
             <Input
               type="email"
               placeholder="you@yourfranchise.com"
               value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              required
+              onChange={(e) => handleEmailChange(e.target.value)}
+              aria-invalid={Boolean(emailError)}
+              aria-describedby={emailError ? "launch-lab-email-error" : undefined}
               className="flex-1 rounded-xl border text-sm"
               style={{
                 backgroundColor: INK,
@@ -305,13 +354,18 @@ function Calculator() {
             />
             <Button
               type="submit"
-              disabled={submitLead.isPending}
+              disabled={isSending}
               className="rounded-xl font-bold px-6 active:scale-[0.98] transition-transform"
               style={{ backgroundColor: MINT, color: INK }}
             >
-              {submitLead.isPending ? "Sending…" : "Email me my numbers"}
+              {isSending ? "Sending…" : "Email me my numbers"}
             </Button>
           </form>
+        )}
+        {emailError && !sent && (
+          <p id="launch-lab-email-error" className="mt-2 text-xs" style={{ color: RED }} role="alert">
+            {emailError}
+          </p>
         )}
         {sendError && (
           <p className="mt-2 text-xs" style={{ color: "#ef4444" }}>

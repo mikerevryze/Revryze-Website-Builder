@@ -1,4 +1,5 @@
 import { Router, type IRouter } from "express";
+import { ReplitConnectors } from "@replit/connectors-sdk";
 import { SubmitLeadBody } from "@workspace/api-zod";
 
 const router: IRouter = Router();
@@ -40,6 +41,61 @@ function toApplyPayload(fields: Record<string, unknown>): ApplyWebhookPayload {
   };
 }
 
+function formatLeadEmail(payload: ApplyWebhookPayload): string {
+  return [
+    "New Revryze application",
+    "",
+    `Name: ${payload.name}`,
+    `Email: ${payload.email}`,
+    `Phone: ${payload.phone}`,
+    `Company: ${payload.company}`,
+    `Operator type: ${payload.operatorType}`,
+    `Industry: ${payload.industry}`,
+    `Interested in: ${payload.interestedIn}`,
+    `Submitted at: ${payload.submittedAt}`,
+    `Source page: ${payload.sourcePage}`,
+    `UTM source: ${payload.utmSource || "(none)"}`,
+    `UTM medium: ${payload.utmMedium || "(none)"}`,
+    `UTM campaign: ${payload.utmCampaign || "(none)"}`,
+  ].join("\n");
+}
+
+async function sendLeadEmail(
+  payload: ApplyWebhookPayload,
+): Promise<{ ok: true; status: number } | { ok: false; status: number; responseText: string }> {
+  const connectors = new ReplitConnectors();
+  const send = async (from: string) => {
+    const response = await connectors.proxy("resend", "/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from,
+        to: ["sales@revryze.com"],
+        reply_to: payload.email,
+        subject: `New Revryze application: ${payload.company || payload.name}`,
+        text: formatLeadEmail(payload),
+      }),
+    });
+    const responseText = await response.text();
+    return { response, responseText };
+  };
+
+  let result = await send("Revryze Applications <applications@revryze.com>");
+  if (!result.response.ok) {
+    result = await send("Revryze Applications <onboarding@resend.dev>");
+  }
+
+  if (!result.response.ok) {
+    return {
+      ok: false,
+      status: result.response.status,
+      responseText: result.responseText,
+    };
+  }
+
+  return { ok: true, status: result.response.status };
+}
+
 router.post("/leads", async (req, res) => {
   const parsed = SubmitLeadBody.safeParse(req.body);
   if (!parsed.success) {
@@ -63,6 +119,7 @@ router.post("/leads", async (req, res) => {
   );
 
   if (requestPayload.source === "apply") {
+    const applyPayload = payload as ApplyWebhookPayload;
     const webhookUrl = process.env["VITE_LEAD_WEBHOOK_URL"];
 
     if (!webhookUrl) {
@@ -102,6 +159,31 @@ router.post("/leads", async (req, res) => {
           "LEAD WEBHOOK FAILED — applicant still shown success",
         );
       }
+    }
+
+    try {
+      const emailResult = await sendLeadEmail(applyPayload);
+      if (emailResult.ok) {
+        req.log.info(
+          { submittedAt, status: emailResult.status, to: "sales@revryze.com" },
+          "Lead notification email sent",
+        );
+      } else {
+        req.log.error(
+          {
+            submittedAt,
+            status: emailResult.status,
+            responseText: emailResult.responseText,
+            payload,
+          },
+          "LEAD EMAIL FAILED — applicant still shown success",
+        );
+      }
+    } catch (err) {
+      req.log.error(
+        { err, submittedAt, payload },
+        "LEAD EMAIL FAILED — applicant still shown success",
+      );
     }
   } else {
     const webhookUrl = process.env["GHL_WEBHOOK_URL"];

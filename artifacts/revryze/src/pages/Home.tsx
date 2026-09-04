@@ -8,6 +8,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { CLIENT_NAMES_PUBLIC, SWET_MEMBERS } from "@/config/site";
 import { BookCallLink } from "@/components/BookCallLink";
+import { CTA_MICROCOPY_DEFAULT } from "@/content/site";
 import logoDrybar from "@assets/drybar-Logo_1781741763928.webp";
 import logoHotworx from "@assets/Hotworx_1781741763927.webp";
 import logoBeem from "@assets/310aaa9b2172ae15e54ccf32b1278a80_1781741763929.webp";
@@ -139,7 +140,7 @@ function CTAPair({ placement }: { placement: string }) {
         </Link>
       </div>
       <p className="mt-4 text-sm" style={{ color: "var(--slate)" }}>
-        Thirty minutes. Bring your open date and your build timeline. No pitch deck.
+        {CTA_MICROCOPY_DEFAULT}
       </p>
     </>
   );

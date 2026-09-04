@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { track } from "@/lib/analytics";
 import { BookCallLink } from "@/components/BookCallLink";
+import { CTA_MICROCOPY_APPLY } from "@/content/site";
 import { Link } from "wouter";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -209,7 +210,7 @@ export default function Apply() {
                 className="font-semibold underline-offset-4 hover:underline"
                 style={{ color: "var(--mint)" }}
               >
-                Prefer to just talk? Book a 30-min call →
+                {CTA_MICROCOPY_APPLY}
               </BookCallLink>
             </div>
 

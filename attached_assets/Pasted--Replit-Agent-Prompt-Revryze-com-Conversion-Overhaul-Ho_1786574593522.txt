@@ -67,7 +67,7 @@ The three hero stat cards currently render in dark gray on black and are nearly 
 - Subhead: **We sell your founding memberships during the 12 to 16 week build. US-based closers work every lead. You open with a roster, not a hole. We put the member count in writing before we start.**
 - Primary CTA button: **Apply for Pre-launch** → `/apply`
 - Secondary CTA: **Book a 30-min call →** → `BOOKING_URL`
-- Micro-line under the two CTAs: **Thirty minutes. Bring your open date and your build timeline. No pitch deck.**
+- Micro-line under the two CTAs: **Thirty minutes. Bring your numbers. You leave knowing whether we can fill your room and what it takes.**
 
 ### 4.3 Add a trust strip directly under the hero CTAs
 One line, high contrast, small caps or pill style:
@@ -138,7 +138,7 @@ Accordion, 6 items. Questions and answers verbatim:
 - Headline: **Stop paying to stay open.**
 - Line: **We only win when you open full.**
 - Buttons: primary **Apply for Pre-launch** → `/apply`; secondary **Book a 30-min call** → `BOOKING_URL`.
-- Micro-line: **Thirty minutes. Bring your open date and your build timeline. No pitch deck.**
+- Micro-line: **Thirty minutes. Bring your numbers. You leave knowing whether we can fill your room and what it takes.**
 
 ## SECTION 5 — SERVICES PAGE
 

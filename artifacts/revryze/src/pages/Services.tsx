@@ -4,6 +4,7 @@ import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { BookCallLink } from "@/components/BookCallLink";
+import { CTA_MICROCOPY_DEFAULT } from "@/content/site";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 
@@ -47,7 +48,7 @@ function ClosingBlock() {
           </Button>
         </Link>
         <p className="mt-5 leading-relaxed" style={{ color: "var(--slate)" }}>
-          Thirty minutes. Bring your open date and your build timeline. You'll leave knowing whether we're a fit and exactly what happens next. No pitch deck.
+          {CTA_MICROCOPY_DEFAULT}
         </p>
       </div>
     </Section>
@@ -87,7 +88,7 @@ export default function Services() {
               </Link>
             </div>
             <p className="mt-4 text-sm" style={{ color: "var(--slate)" }}>
-              Thirty minutes. Bring your open date and your build timeline. No pitch deck.
+              {CTA_MICROCOPY_DEFAULT}
             </p>
           </div>
         </Section>

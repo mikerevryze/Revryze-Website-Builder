@@ -5,6 +5,7 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { CTA_MICROCOPY_DEFAULT } from "@/content/site";
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
   const reducedMotion = usePrefersReducedMotion();
@@ -109,7 +110,7 @@ export default function HowItWorks() {
           <div className="container mx-auto px-4 md:px-6 max-w-4xl">
             <p className="text-xl md:text-2xl leading-relaxed mb-10" style={{ color: "var(--bone)" }}>We don't take every location. We put a member count in writing, so we only sign locations we believe will hit it. The first call is a discovery call — we look at the market, the build timeline, the price point, and the operator, and decide together whether this is worth doing.</p>
             <Link href="/apply"><Button size="lg" className="h-14 px-8 rounded-full font-bold text-lg" style={{ backgroundColor: "var(--mint)", color: "#000" }}>Book a discovery call →</Button></Link>
-            <p className="mt-5 leading-relaxed" style={{ color: "var(--slate)" }}>Thirty minutes. Bring your open date and your build timeline. You'll leave knowing whether we're a fit and exactly what happens next. No pitch deck.</p>
+            <p className="mt-5 leading-relaxed" style={{ color: "var(--slate)" }}>{CTA_MICROCOPY_DEFAULT}</p>
           </div>
         </Section>
       </Layout>

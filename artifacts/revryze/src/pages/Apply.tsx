@@ -2,7 +2,6 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { BookCallLink } from "@/components/BookCallLink";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { CONTACT_EMAIL } from "@/config/site";
 import { useSEO } from "@/hooks/use-seo";
 import { track } from "@/lib/analytics";
 
@@ -159,6 +158,7 @@ export default function Apply() {
 
     setIsSubmitting(true);
     try {
+      const query = new URLSearchParams(window.location.search);
       const response = await fetch("/api/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -166,7 +166,10 @@ export default function Apply() {
           source: "apply",
           fields: {
             ...form,
-            notificationEmail: CONTACT_EMAIL,
+            sourcePage: window.location.pathname,
+            utmSource: query.get("utm_source") ?? "",
+            utmMedium: query.get("utm_medium") ?? "",
+            utmCampaign: query.get("utm_campaign") ?? "",
           },
         }),
       });

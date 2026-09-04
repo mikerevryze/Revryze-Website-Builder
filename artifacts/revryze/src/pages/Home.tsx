@@ -121,22 +121,22 @@ function CTAPair({ placement }: { placement: string }) {
   return (
     <>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <Link href="/apply">
+        <BookCallLink placement={placement}>
           <Button
             size="lg"
             className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
             style={{ backgroundColor: "var(--mint)", color: "#000" }}
           >
-            Apply for Pre-launch
+            Book a 30-min call
           </Button>
-        </Link>
-        <BookCallLink
-          placement={placement}
+        </BookCallLink>
+        <Link
+          href="/apply"
           className="text-base font-semibold underline-offset-4 hover:underline transition-colors"
           style={{ color: "var(--bone)" }}
         >
-          Book a 30-min call →
-        </BookCallLink>
+          Apply
+        </Link>
       </div>
       <p className="mt-4 text-sm" style={{ color: "var(--slate)" }}>
         Thirty minutes. Bring your open date and your build timeline. No pitch deck.
@@ -220,18 +220,24 @@ export default function Home() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.4 }}
-                className="mt-12 grid grid-cols-2 lg:grid-cols-4 gap-4"
+                className="mt-12 grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-4"
               >
                 {heroStats.map((item) => (
                   <div
                     key={item.label}
-                    className="rounded-2xl p-6 border text-center"
+                    className="rounded-2xl p-6 border text-center min-w-0 h-full flex flex-col items-center justify-center"
                     style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
                     aria-label={`${item.value} ${item.label}`}
                   >
                     <div
-                      className="font-mono text-3xl md:text-4xl font-bold tracking-tight mb-2"
-                      style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}
+                      className="font-mono font-bold tracking-tight mb-2 min-w-0 text-center whitespace-nowrap origin-center scale-x-[0.64]"
+                      style={{
+                        color: "var(--mint)",
+                        fontVariantNumeric: "tabular-nums",
+                        fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)",
+                        whiteSpace: "nowrap",
+                        overflowWrap: "normal",
+                      }}
                     >
                       {item.value}
                     </div>
@@ -239,6 +245,49 @@ export default function Home() {
                       {item.label}
                     </div>
                   </div>
+                ))}
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.5 }}
+                className="mt-8 grid md:grid-cols-2 gap-4 text-left"
+              >
+                {[
+                  {
+                    eyebrow: "OPENING A NEW LOCATION",
+                    title: "Pre-launch",
+                    line: "We sell your founding memberships during the 12 to 16 week build. Member count guaranteed in writing.",
+                    href: "/services#pre-launch",
+                    cta: "See Pre-launch →",
+                  },
+                  {
+                    eyebrow: "ALREADY OPEN",
+                    title: "Always On",
+                    line: "We work every lead you generate, answer in under 60 seconds, and book them into a first class. First three months free.",
+                    href: "/services#always-on",
+                    cta: "See Always On →",
+                  },
+                ].map((product) => (
+                  <article
+                    key={product.title}
+                    className="rounded-2xl border p-6 flex flex-col"
+                    style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                  >
+                    <p className="text-xs font-bold tracking-widest mb-3" style={{ color: "var(--mint)" }}>
+                      {product.eyebrow}
+                    </p>
+                    <h2 className="text-2xl font-bold mb-3" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>
+                      {product.title}
+                    </h2>
+                    <p className="leading-relaxed mb-5 flex-1" style={{ color: "var(--slate)" }}>
+                      {product.line}
+                    </p>
+                    <Link href={product.href} className="font-bold" style={{ color: "var(--bone)" }}>
+                      {product.cta}
+                    </Link>
+                  </article>
                 ))}
               </motion.div>
             </div>

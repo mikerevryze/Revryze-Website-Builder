@@ -43,17 +43,17 @@ export function StickyCTA() {
             <div className="flex items-center gap-3 w-full md:w-auto">
               <BookCallLink placement="sticky_cta" className="w-1/2 md:w-auto">
                 <Button
-                  variant="outline"
                   className="w-full font-semibold rounded-full px-5 whitespace-nowrap active:scale-[0.98] transition-transform"
-                  style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
+                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
                   Book a 30-min call
                 </Button>
               </BookCallLink>
               <Link href="/apply" className="w-1/2 md:w-auto">
                 <Button
+                  variant="outline"
                   className="w-full font-semibold rounded-full px-8 active:scale-[0.98] transition-transform"
-                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
                 >
                   Apply
                 </Button>

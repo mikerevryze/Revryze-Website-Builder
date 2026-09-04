@@ -18,12 +18,8 @@ export const CLIENT_NAMES_PUBLIC = false;
 /** Swet result figure. The deck says 170+ in 60 days. */
 export const SWET_MEMBERS = "170+";
 
-/**
- * TODO: Replace with the real scheduling link (Calendly / GoHighLevel /
- * HubSpot) for the 30-minute discovery call. Until then, every
- * "Book a 30-min call" button routes to /apply as a temporary fallback.
- */
-export const BOOKING_URL = "/apply";
+/** Canonical scheduling link for every booking CTA. */
+export const BOOKING_URL = "https://api.leadconnectorhq.com/widget/bookings/revryze-intro-call-w-craig";
 
 /** True once BOOKING_URL points at a real external scheduler. */
 export const BOOKING_URL_IS_EXTERNAL = BOOKING_URL.startsWith("http");

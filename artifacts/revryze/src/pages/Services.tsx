@@ -69,7 +69,7 @@ export default function Services() {
 
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6 max-w-6xl grid lg:grid-cols-2 gap-8 items-stretch">
-            <article className="rounded-3xl border p-8 md:p-10 flex flex-col" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
+            <article id="pre-launch" className="rounded-3xl border p-8 md:p-10 flex flex-col scroll-mt-28" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
               <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Pre-launch</h2>
               <p className="text-xl leading-relaxed mb-8" style={{ color: "var(--slate)" }}>
                 Done-for-you founding membership sales, with the member count guaranteed in writing.
@@ -89,7 +89,7 @@ export default function Services() {
               </p>
             </article>
 
-            <article className="rounded-3xl border p-8 md:p-10 flex flex-col" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--mint)" }}>
+            <article id="always-on" className="rounded-3xl border p-8 md:p-10 flex flex-col scroll-mt-28" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--mint)" }}>
               <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Always On</h2>
               <p className="text-xl leading-relaxed mb-8" style={{ color: "var(--slate)" }}>
                 Monthly lead handling for locations already open. Two levels — the difference is whether we touch the ads.

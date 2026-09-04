@@ -228,22 +228,22 @@ export default function CaseStudies() {
               We guarantee membership counts at opening.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Link href="/apply">
+              <BookCallLink placement="results_final">
                 <Button
                   size="lg"
                   className="h-16 px-10 rounded-full font-bold text-xl shadow-xl active:scale-[0.98] transition-transform"
                   style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
-                  Apply to work with us
+                  Book a 30-min call
                 </Button>
-              </Link>
-              <BookCallLink
-                placement="results_final"
+              </BookCallLink>
+              <Link
+                href="/apply"
                 className="text-base font-semibold underline-offset-4 hover:underline"
                 style={{ color: "var(--bone)" }}
               >
-                Book a 30-min call →
-              </BookCallLink>
+                Apply
+              </Link>
             </div>
           </div>
         </Section>

@@ -118,7 +118,7 @@ export default function AlwaysOn() {
                   className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
                   style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
-                  Book 30 minutes
+                  Book a 30-min call
                 </Button>
               </BookCallLink>
               <Link href="/apply">
@@ -315,7 +315,7 @@ export default function AlwaysOn() {
                   className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
                   style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
-                  Book 30 minutes
+                  Book a 30-min call
                 </Button>
               </BookCallLink>
               <Link href="/apply">

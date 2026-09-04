@@ -61,18 +61,12 @@ export function Navbar() {
             </a>
             <BookCallLink
               placement="nav"
-              className="text-sm font-semibold text-[#F4F6F4] hover:text-[#2BF0A6] transition-colors whitespace-nowrap"
+              className="inline-flex items-center rounded-full px-5 py-2.5 text-sm font-semibold whitespace-nowrap active:scale-[0.98] transition-transform"
+              style={{ backgroundColor: "var(--mint)", color: "#000" }}
             >
               Book a 30-min call
             </BookCallLink>
-            <Link href="/apply">
-              <Button
-                className="font-semibold rounded-full px-6 active:scale-[0.98] transition-transform"
-                style={{ backgroundColor: "var(--mint)", color: "#000" }}
-              >
-                Apply
-              </Button>
-            </Link>
+            <Link href="/apply" className="text-sm font-semibold text-[#F4F6F4] hover:text-[#2BF0A6] transition-colors">Apply</Link>
           </div>
 
           {/* Mobile toggle */}
@@ -118,17 +112,17 @@ export function Navbar() {
             <div className="pt-4 space-y-3">
               <BookCallLink placement="mobile_menu" onNavigate={() => setIsOpen(false)}>
                 <Button
-                  variant="outline"
                   className="w-full font-semibold rounded-full active:scale-[0.98] transition-transform"
-                  style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
+                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
                   Book a 30-min call
                 </Button>
               </BookCallLink>
               <Link href="/apply" onClick={() => setIsOpen(false)}>
                 <Button
+                  variant="outline"
                   className="w-full font-semibold rounded-full active:scale-[0.98] transition-transform"
-                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
+                  style={{ borderColor: "var(--border-subtle)", color: "var(--bone)", backgroundColor: "transparent" }}
                 >
                   Apply
                 </Button>

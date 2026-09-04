@@ -96,7 +96,8 @@ export default function Services() {
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
           <div className="container mx-auto px-4 md:px-6 max-w-6xl grid lg:grid-cols-2 gap-8 items-stretch">
             <article id="pre-launch" className="rounded-3xl border p-8 md:p-10 flex flex-col scroll-mt-28" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
-              <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Pre-launch</h2>
+              <p className="text-sm font-bold tracking-widest uppercase mb-3" style={{ color: "var(--mint)" }}>Pre-launch</p>
+              <h2 className="text-3xl md:text-4xl font-bold mb-4" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Open full. Or open into cash burn.</h2>
               <p className="text-xl leading-relaxed mb-8" style={{ color: "var(--slate)" }}>
                 Done-for-you founding membership sales, with the member count guaranteed in writing.
               </p>

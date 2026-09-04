@@ -148,8 +148,8 @@ function CTAPair({ placement }: { placement: string }) {
 
 export default function Home() {
   useSEO(
-    "Revryze | We sell your founding memberships before you open",
-    "Done-for-you prelaunch membership sales for boutique fitness, wellness, beauty, and recovery. US-based closers. Member count guaranteed in writing."
+    "Revryze | We sell memberships",
+    "Membership sales for boutique fitness, wellness, and recovery locations opening soon or already open. US-based closers, flat fee, and no revenue share."
   );
 
   const [paused, setPaused] = useState(false);
@@ -184,7 +184,8 @@ export default function Home() {
                 className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
                 style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
               >
-                Open full. Or open into cash burn.
+                Rooms don't fill<br />
+                themselves.
               </motion.h1>
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
@@ -193,7 +194,7 @@ export default function Home() {
                 className="text-xl mb-10 leading-relaxed max-w-3xl mx-auto"
                 style={{ color: "var(--slate)" }}
               >
-                We sell your founding memberships during the 12 to 16 week build. US-based closers work every lead. You open with a roster, not a hole. We put the member count in writing before we start.
+                Revryze sells memberships for boutique fitness, wellness, and recovery. US-based closers work every lead on a real phone, before you open and every month after. Flat fee, no percentage of what we sell.
               </motion.p>
               <motion.div
                 initial={{ opacity: 0, y: 20 }}

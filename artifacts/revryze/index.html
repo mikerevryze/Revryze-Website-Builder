@@ -21,11 +21,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Organization JSON-LD is injected at runtime from src/config/site.ts (single source of contact info). -->
-    <!-- TODO: Analytics / retargeting pixel placeholder.
-         No GA4 or Meta/Google pixel is installed yet. When ready, add the
-         gtag.js or pixel snippet here. The app already fires these events into
-         window.dataLayer / gtag: apply_start, apply_submit, book_call_click,
-         launchlab_email_submit, phone_click. -->
+    <script type="text/javascript">
+      (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+      })(window, document, "clarity", "script", "yd3hfp2nei");
+    </script>
   </head>
   <body>
     <div id="root"></div>

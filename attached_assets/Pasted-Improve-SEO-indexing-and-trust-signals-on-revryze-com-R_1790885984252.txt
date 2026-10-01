@@ -1,0 +1,115 @@
+Improve SEO, indexing and trust signals on revryze.com (React + Vite SPA, wouter). Work the phases in order. DO NOT publish or deploy at any point.
+
+Ground rules
+No invented stats, client names, testimonials, ratings, prices, badges or logos. Keep existing stats except the 60-second claim (2c). No other copy changes.
+Keep GA4 (G-JYE520TK8T) and Clarity working.
+Sources of truth: src/config/site.ts (contact, CTAs, SOCIAL_PROFILES), src/seo/routes.ts (per-route SEO).
+Canonical = https://revryze.com + path, no trailing slash. Home = https://revryze.com/.
+Don't touch www, WordPress or DNS (handled at GoDaddy).
+FACTS:
+NAP: Revryze, 9820 Northcross Center Ct, Ste 57b, Huntersville, NC 28078 · 980-446-8699 · sales@revryze.com. Copy may say "Charlotte area".
+PRIMARY_CTA: "Book a 30-min call" → https://api.leadconnectorhq.com/widget/bookings/revryze-intro-call-w-craig
+SECONDARY_CTA: "Apply" → /apply
+LinkedIn: https://www.linkedin.com/company/revryze
+PRE-LAUNCH: founding-membership presales over the 12–16 weeks before opening and through the first 30 days open. Flat fee, member count guaranteed in writing.
+ALWAYS ON: US-based closers call and text every new lead in under 5 minutes and sell them a membership. Booking tier (studio brings the leads) or Full Funnel (we also run paid media).
+Verticals: boutique fitness, wellness, recovery, beauty/med spa, pickleball.
+Phase 1: Discovery + plan (no code changes), then CHECKPOINT
+Write REPORT-plan.md: deployment type, build/run commands, output dir and .replit; any server; router/React/Vite versions; where routes, titles and the runtime JSON-LD live; all routes (incl. /simulator, /case-studies, NotFound); render-time window/document/localStorage use; chunk sizes and why /funnel is large; where the nav, footer, CTAs and /results logos live; every 60-second claim with file:line (search "60 sec", "60 seconds", "sixty", "60-second", "Sub-60"); plan and risks for Phases 2–12.
+
+If Static, flag that Phase 3 needs Autoscale (Static can't send Location/Content-Encoding). STOP and wait for Mike's go-ahead.
+
+Phase 2: Prerender (SSG), head tags, claim fix
+2a. Use a custom build-time prerender on Vite's SSR build (no router swap, no vite-react-ssg, no headless browser).
+
+src/entry-server.tsx renders <Router ssrPath={path} ssrContext={ctx}><App/></Router> with renderToString.
+scripts/prerender.mjs writes dist/index.html and dist/<route>.html (nested: dist/press/<slug>.html): HTML in #root, plus title, description and og/twitter title+description from routes.ts ({path,title,description,indexable,sources[]}), which the client title helper also uses.
+NotFound → dist/404.html with <meta name="robots" content="noindex">.
+hydrateRoot. Guard browser-only code (no hydration warnings).
+Skip /simulator and /case-studies.
+npm run build runs it all.
+2b. Titles ≤60 and descriptions ≤155, all unique. Exactly one H1 per page; keep existing H1s.
+
+Titles: / "Revryze | Membership Sales for Boutique Fitness Studios" · /services "Pre-Launch Presales & Always On Membership Sales | Revryze" · /always-on "Always On: Membership Sales for Open Studios | Revryze" · /how-it-works "How Founding Membership Presales Work | Revryze" · /results "Studio Pre-Launch Results | Revryze" · /about "About Revryze & Founder Mike Prince | Charlotte Area" · /apply "Apply to Work With Revryze". Other pages keep their current titles.
+Descriptions: write each from FACTS plus that page's existing copy (5-minute wording, "US-based closers"), and list them in the summary.
+2c. Replace every 60-second claim with 5-minute wording, keeping each sentence otherwise intact: "<60 sec" → "<5 min"; "in under 60 seconds" / "under sixty seconds" → "in under 5 minutes"; "Sub-60-second text and call on every new lead" → "Text and call on every new lead in under 5 minutes".
+
+Where Always On copy says leads are only booked, add that closers sell the membership ("...in under 5 minutes and sell them a membership, or book them into a first class"). Use "US-based closers". Log every edit, before → after.
+
+Phase 3: Node server
+Use Autoscale with a minimal Express or Hono server (Node 20+), or extend the existing one.
+
+Serve dist with extensions:["html"], redirect:false, and no index.html catch-all.
+301s (server/redirects.ts), one hop, keeping the query string: /simulator → /; /case-studies → /results; /index.html → /; trailing slash → no slash.
+Unknown paths → 404 with dist/404.html. Missing /assets/* → plain 404.
+robots.txt as text/plain; sitemap.xml as application/xml.
+Precompress .br and .gz at build; serve brotli-first with Vary: Accept-Encoding.
+Cache headers: /assets/* public, max-age=31536000, immutable; HTML, sitemap and robots no-cache.
+Lazy-load /funnel; move funnel-only libraries out of the main entry (still prerendered). Before/after sizes → REPORT-bundle.md.
+Phase 4: Canonicals + absolute OG (prerender only, never in the shared template)
+Each indexable page gets exactly one canonical (its clean URL), og:url (same), og:site_name "Revryze", og:image and twitter:image https://revryze.com/opengraph.jpg, and measured og:image:width/height.
+Update on client navigation. No canonical on 404.
+Phase 5: JSON-LD + footer
+Replace the runtime JSON-LD with static JSON-LD built from site.ts.
+
+Every page: WebSite + Organization (@id https://revryze.com/#organization, name, url https://revryze.com/, logo https://revryze.com/logo.png, email, telephone +1-980-446-8699, areaServed US, PostalAddress per NAP, founder Person @id https://revryze.com/about#mike-prince "Mike Prince" "Cofounder & CEO", sameAs = SOCIAL_PROFILES: LinkedIn only for now, commented placeholders for Crunchbase/Clutch/G2/GoodFirms).
+/logo.png: square ≥512px from an existing repo brand asset; if none, ask (don't redraw).
+Service blocks (provider = org @id, areaServed US, descriptions from FACTS; no offers, prices or ratings): "Pre-launch founding-membership presales" on /services and /how-it-works; "Always On membership sales" on /services and /always-on; both on each vertical page with audience = that vertical.
+/about: Person (same @id), worksFor the org, image /team/mike-prince.jpg. sameAs from MIKE_LINKEDIN_URL; omit it if empty.
+Footer: visible NAP; LinkedIn icon (target _blank, rel noopener, aria-label "Revryze on LinkedIn"); "Who we work with" (5 vertical pages); "Press".
+Phase 6: Sitemap on build
+scripts/sitemap.mjs runs after prerender and writes dist/sitemap.xml with every indexable route (incl. verticals, /press/, /insights/) as absolute canonical URLs. It excludes the 404 page, redirects and noindex pages.
+lastmod = latest git commit date across each route's sources, falling back to routes.ts. Never stamp the build time on every URL.
+Delete the old static sitemap. Keep robots.txt (allow all + Sitemap line).
+Phase 7: CTA consistency
+All CTAs read PRIMARY_CTA or SECONDARY_CTA. Replace /services' "Book a discovery call →" (which links to /apply) with PRIMARY_CTA.
+PRIMARY_CTA goes in the header, each hero, each closing section and the footer, as a real <a href> in prerendered HTML. Fire the existing analytics helper with "cta_book_call_click" + path (no new vendors). Report other mismatches.
+Phase 8: Five vertical pages
+Prerendered in the existing design system, each with a self-canonical, Service blocks and a sitemap entry. Link from the nav ("Who we work with", or the footer if the nav is full) and from /services.
+
+Section order: Hero (H1, subhead, both CTAs) → "Before you open: Pre-launch" → "After you open: Always On" → "How it works" → FAQ (plain HTML, no FAQPage schema) → closing CTA "Opening soon or already open? Book a 30-min call."
+Pre-launch and Always On sections: the FACTS as short bullets, plus "Flat fee, no percentage of what we sell." How it works: "Book a 30-min call." → "We agree on your member target and timeline, in writing." → "Our closers start working your leads."
+Descriptions ≤155, unique, from H1/subhead + FACTS only.
+Per page (title · H1 · subhead · FAQ):
+/boutique-fitness · "Founding Membership Sales for Boutique Fitness | Revryze" · "Founding memberships sold before you open. Every lead closed after." · "The membership sales team for boutique fitness studios: Pilates, strength, HIIT, cycle, yoga and boxing." · "Do you work with franchise locations?" → "Yes. We work with independent studios and franchise locations, and follow your brand's guidelines."
+/wellness-studios · "Membership Sales for Wellness Studios | Revryze" · "Membership sales for wellness studios, before and after you open." · "We sell memberships for wellness studios and multi-service wellness centers." · "Do your closers give health advice?" → "No. They sell memberships and book visits. Health questions go to your team."
+/recovery-studios · "Membership Sales for Recovery Studios | Revryze" · "Fill your recovery studio's memberships before day one." · "We sell memberships for recovery studios (sauna, cold plunge, compression and more), before you open and every month after." · same FAQ as wellness.
+/med-spa-beauty · "Membership Sales for Med Spas & Beauty Studios | Revryze" · "Membership sales for med spas and beauty studios." · "We sell memberships and book consultations for med spas, lash, brow, blowout and skin studios." · "Do your closers discuss treatments or results?" → "No. They sell memberships and book consultations. Clinical questions go to your licensed providers."
+/pickleball-clubs · "Founding Memberships for Pickleball Clubs | Revryze" · "Founding memberships for pickleball clubs, sold before you open." · "Opening an indoor pickleball club? We sell founding memberships during your build. Already open? Our closers call every new lead in under 5 minutes and sell the membership." · extra line: "Built for indoor clubs opening soon, operating clubs, and multi-location club brands."
+No other claims.
+Phase 9: /press
+Data in src/content/press.ts: releases {slug,title,date,summary,bodyMarkdown,published}, podcasts {show,host,date,url,published}, mediaPartnerships {outlet,url,label:"Media partnership",items[],published}, featuredIn {outlet,logoSrc,url,type:"earned",permissionConfirmed}.
+Order: H1 "Press & Media" → Releases (newest first; each a prerendered /press/<slug> with Article JSON-LD, canonical, sitemap entry) → Podcasts → Media partnership → "As featured in" (earned + permissionConfirmed only; paid/sponsored items appear only under Media partnership) → Media kit (boilerplate, /logo.png, /team/mike-prince.jpg, sales@revryze.com). Empty sections render nothing.
+Seed data (published:false): The Owner Seat (Albert Ramos, 2026-09-20); Flock & Gather (Allan Share); Athletech News media partnership.
+Boilerplate: "Revryze sells memberships for boutique fitness, wellness, recovery, beauty and pickleball businesses." + PRE-LAUNCH and ALWAYS ON in third person + "Revryze is based in Huntersville, NC, in the Charlotte area."
+Phase 10: Empty-state slots + logo flags
+src/content/caseStudies.ts {slug,studioDisplayName,vertical,product,summary,metrics:[{label,value,sourceNote}],quote?,writtenPermission:{onFile,date?},published}: render only if published AND writtenPermission.onFile; never render sourceNote. Add a /case-studies/<slug> template; keep the 301 until the first one is published.
+src/content/badges.ts {name,imageSrc,href,earnedDate,verifyUrl}: the footer BadgeStrip renders only if non-empty. Official embeds only; never make badge art.
+Move the /results logos to src/content/clientLogos.ts as {name,src,show:true} and skip show:false. Everything defaults to true (no visible change). List every logo and brand name in the summary. Add no new names.
+Phase 11: /insights skeleton (no content)
+content/insights/<slug>.md (front matter: title, description, date, updated, author "Mike Prince", draft). Prerender the index and articles; each article gets a canonical, Article JSON-LD (author Person @id, publisher org @id) and PRIMARY_CTA at the end. Drafts are excluded everywhere. With zero published articles, /insights returns 404 and nothing links to it. lastmod = updated, or date.
+Phase 12: IndexNow
+Read the key from env INDEXNOW_KEY (Mike will paste it from Bing Webmaster Tools into Replit Secrets). NEVER generate, guess or hardcode one. If it's unset, skip with a log message.
+The server answers GET /<INDEXNOW_KEY>.txt with the key (text/plain, 200).
+npm run indexnow: diff dist/sitemap.xml against the committed .indexnow/last-sitemap.xml; POST new or changed URLs to https://api.indexnow.org/indexnow as {host:"revryze.com",key,keyLocation:"https://revryze.com/<key>.txt",urlList}; log the status (200/202 OK, 403 key, 422 mismatch, 429 rate limit). Manual only, run by Mike after publishing; never on boot.
+Acceptance tests
+Run against the preview (BASE=<preview URL>) and paste the output into REPORT-tests.md:
+
+R="/ /about /services /always-on /how-it-works /results /launch-lab /funnel /apply /privacy /terms /boutique-fitness /wellness-studios /recovery-studios /med-spa-beauty /pickleball-clubs /press"
+for p in $R; do H=$(curl -s $BASE$p); echo "== $p h1=$(echo "$H"|grep -o '<h1'|wc -l) cta=$(echo "$H"|grep -c revryze-intro-call-w-craig) ld=$(echo "$H"|grep -c 'application/ld+json') words=$(echo "$H"|sed 's/<[^>]*>/ /g'|wc -w)"; echo "$H"|grep -oE '<title>[^<]+</title>|<meta name="description" content="[^"]+"|<link rel="canonical" href="[^"]+"'; done
+for p in $R; do curl -s $BASE$p|grep -o '<title>[^<]*</title>'; done|sort|uniq -d   # nothing
+for p in $R; do curl -s $BASE$p|grep -oiE '(60|sixty)[ -]?sec'; done   # nothing
+curl -s $BASE/nonexistent-xyz -w "\n%{http_code}\n"|grep -cE 'content="noindex|^404$'   # 2
+for u in /simulator /case-studies "/about/?x=1"; do curl -sI "$BASE$u"|grep -iE '^HTTP|^location'; done   # 301 to /, /results, /about?x=1
+MAIN=$(curl -s $BASE/|grep -oE '/assets/index-[^"]+\.js'|head -1); curl -s -o /dev/null -D - -H 'Accept-Encoding: br' $BASE$MAIN|grep -iE '^content-encoding|^cache-control'
+curl -s $BASE/|grep -oE 'og:image" content="[^"]+"|9820 Northcross Center Ct|linkedin.com/company/revryze'|sort -u
+curl -s $BASE/sitemap.xml|xmllint --noout - && for u in $(curl -s $BASE/sitemap.xml|grep -oE '<loc>[^<]+'|sed "s#<loc>https://revryze.com#$BASE#"); do echo "$(curl -s -o /dev/null -w '%{http_code}' $u) $u"; done   # all 200
+curl -s $BASE/sitemap.xml|grep -c '<lastmod>'; curl -s $BASE/press|grep -ciE 'as featured in|owner seat'   # =URL count; 0
+curl -s -o /dev/null -w "%{http_code}\n" $BASE/insights; [ -n "$INDEXNOW_KEY" ] && curl -s $BASE/$INDEXNOW_KEY.txt   # 404; key if set
+
+Also: validate JSON-LD on /, /about and /pickleball-clubs at validator.schema.org; confirm no hydration warnings, GA4 and Clarity fire, the booking widget opens, and no badge or case-study markup appears.
+
+Finish: DO NOT publish
+REPORT-summary.md: changes by phase + git diff --stat; every copy edit (before → after); final titles and descriptions; the /results logo/brand list for Mike's permission review; deployment change and cost/ops notes; bundle sizes; open issues.
+
+Then STOP. Don't deploy, publish or run npm run indexnow until Mike has reviewed REPORT-summary.md and REPORT-tests.md and says go.

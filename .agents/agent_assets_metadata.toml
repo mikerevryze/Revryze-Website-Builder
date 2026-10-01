@@ -42,3 +42,17 @@ mtime_ms = 1788281173739
 storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:238768c4-f59a-4988-a9d6-af09f7924cf1/3c544903-a354-4e63-acc8-999a4cc7bf3a/ea5905f1-e583-4f09-a671-77ff608c8e9b"
 storage_version_token = "1788281181929556"
 content_type = "image/jpeg"
+
+[[outputs]]
+id = "alZCKqCwU2YOLy53Z6U-q"
+uri = "file://REPORT-plan.md"
+type = "text"
+title = "Revryze SEO — Phase 1 Plan"
+description = "Read-only discovery report, current architecture and route audit, timed-claim inventory, and ordered plans and risks for Phases 2–12."
+logical_id = "3b8f229f-6fb1-44d1-b415-3b82823e82c4"
+content_hash = "sha256:ed1d1d435e80e6112489802beea885c746fa7dd8ad7c92335d06031d67f19d58"
+size = 21241
+mtime_ms = 1790886217510
+storage_uri = "gcs://replit-rams-assets-janeway/rams/assets/repl:238768c4-f59a-4988-a9d6-af09f7924cf1/3b8f229f-6fb1-44d1-b415-3b82823e82c4/0cd46caf-bddc-4f8d-a01b-1b02350f2757"
+storage_version_token = "1790886368669339"
+content_type = "text/markdown"

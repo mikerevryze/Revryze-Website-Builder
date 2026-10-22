@@ -3,3 +3,7 @@
 
 # No need to store the pnpm store twice.
 .local
+
+# Call audio is served from App Storage; omit source and conversion files.
+/generated-artifacts/
+/attached_assets/*-Call-1-Q326_*.wav

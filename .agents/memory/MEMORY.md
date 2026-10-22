@@ -1,1 +1,2 @@
 - [Product claims and scope](product-claims-and-scope.md) — lead response claim is under 3 minutes; GoHighLevel setup was explicitly excluded.
+- [Unlisted recordings](unlisted-recordings.md) — listening pages must stay out of navigation, internal links, sitemaps, and recording indexes.

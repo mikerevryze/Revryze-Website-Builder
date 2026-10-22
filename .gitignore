@@ -47,3 +47,7 @@ Thumbs.db
 # Replit
 .cache/
 .local/
+
+# Converted call audio lives in App Storage, not Git.
+/generated-artifacts/
+/attached_assets/*-Call-1-Q326_*.wav

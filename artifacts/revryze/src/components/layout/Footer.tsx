@@ -18,7 +18,7 @@ export function Footer() {
               We sell memberships. Founding members before you open, and every lead after. US-based closers, flat fee, no percentage of what we sell.
             </p>
             <div className="space-y-2 text-sm" style={{ color: "var(--slate)" }}>
-              <p>Charlotte, NC</p>
+              <p>9820 Northcross Center Ct<br />Huntersville, NC 28078</p>
               <p>
                 <a href={`mailto:${CONTACT_EMAIL}`} className="hover:text-[#F4F6F4] transition-colors">
                   {CONTACT_EMAIL}

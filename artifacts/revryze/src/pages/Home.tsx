@@ -17,6 +17,10 @@ import logoSwet from "@assets/SwetStudio_(1)_1781741763930.avif";
 import logoVoda from "@assets/voda-Logo_1781741763930.webp";
 import logoPhenomenal from "@assets/pbc-Logo_1781741763926.webp";
 import logoStrongPilates from "@assets/Strong_Tagline_Horizonal_-_Black_1781742029749.png";
+import logoF45 from "@/assets/logos/f45-training.svg";
+import logoFS8 from "@/assets/logos/fs8.svg";
+import logoPerspire from "@/assets/logos/perspire-sauna-studio.svg";
+import logoMaxStrength from "@/assets/logos/max-strength-fitness.png";
 
 type LogoEntry = { name: string; src?: string };
 
@@ -29,6 +33,10 @@ const logos: LogoEntry[] = [
   { name: "Swet Studio", src: logoSwet },
   { name: "Voda", src: logoVoda },
   { name: "Phenomenal", src: logoPhenomenal },
+  { name: "F45 Training", src: logoF45 },
+  { name: "FS8", src: logoFS8 },
+  { name: "Perspire Sauna Studio", src: logoPerspire },
+  { name: "MAX Strength & Fitness", src: logoMaxStrength },
 ];
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
@@ -49,7 +57,7 @@ function Section({ children, className = "", style }: { children: React.ReactNod
 
 const heroStats = [
   { value: "100+", label: "Pre-launches run" },
-  { value: "<60 sec", label: "To first contact" },
+  { value: "< 3 min", label: "To first contact" },
   { value: "3 days", label: "Median close" },
   { value: "Guaranteed", label: "Member count at opening, in writing" },
 ];
@@ -96,7 +104,7 @@ const faqItems = [
   },
   {
     q: "How fast do you reach a lead?",
-    a: "Under 60 seconds to first contact, seven days a week, including nights and weekends. Your front desk cannot do that while teaching a class.",
+    a: "Under 3 minutes to first contact, seven days a week, including nights and weekends. Your front desk cannot do that while teaching a class.",
   },
   {
     q: "How is the guaranteed number set?",
@@ -213,7 +221,7 @@ export default function Home() {
                 style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
               >
                 <p className="text-sm md:text-base font-semibold leading-relaxed" style={{ color: "var(--bone)" }}>
-                  Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 60 seconds. Miss the number and we keep working until we hit it.
+                  Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 3 minutes. Miss the number and we keep working until we hit it.
                 </p>
               </motion.div>
 
@@ -267,7 +275,7 @@ export default function Home() {
                   {
                     eyebrow: "ALREADY OPEN",
                     title: "Always On",
-                    line: "We work every lead you generate, answer in under 60 seconds, and book them into a first class. First three months free.",
+                    line: "We work every lead you generate, answer in under 3 minutes, and book them into a first class. First three months free.",
                     href: "/services#always-on",
                     cta: "See Always On →",
                   },
@@ -557,7 +565,7 @@ export default function Home() {
                 {
                   title: "Always On",
                   sub: "Monthly lead handling for locations already open.",
-                  body: "Every lead contacted in under sixty seconds and followed up for weeks, until they're booked into a first class. Your team closes in the room.",
+                  body: "Every lead contacted in under 3 minutes and followed up for weeks, until they're booked into a first class. Your team closes in the room.",
                 },
               ].map((service) => (
                 <div
@@ -640,10 +648,10 @@ export default function Home() {
               className="text-3xl md:text-4xl font-bold mb-6"
               style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
             >
-              Works inside your system
+              Works alongside your system
             </h2>
             <p className="text-lg mb-10 max-w-3xl mx-auto leading-relaxed" style={{ color: "var(--slate)" }}>
-              Outreach runs in our CRM. The outcome gets written into yours, so your front desk sees it like a walk-in. No parallel spreadsheet, no double entry.
+              Outreach runs in our CRM. When a lead becomes a member, the outcome gets written into yours, so your front desk sees it like a walk-in. No parallel spreadsheet, no double entry.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               {integrations.map((name) => (

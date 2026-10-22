@@ -29,7 +29,7 @@ const stages = [
     heading: "Engaged conversations",
     body: (
       <div className="space-y-6">
-        <p>Every lead gets a text and a phone call within the first minute. A real rep, not an autoresponder. Community leads get an intentional delay of a few hours so the first touch does not land while they are still out at the event.</p>
+        <p>Every lead gets a text and a phone call in under 3 minutes. A real rep, not an autoresponder. Community leads get an intentional delay of a few hours so the first touch does not land while they are still out at the event.</p>
         <div className="bg-[#222] text-white p-4 rounded-2xl rounded-tl-sm w-fit max-w-[85%] text-sm leading-relaxed">
           Hey Jordan, Alex from the studio here. Founding memberships just opened at the lowest rate we will ever offer, and spots are limited. Want me to hold one for you?
         </div>

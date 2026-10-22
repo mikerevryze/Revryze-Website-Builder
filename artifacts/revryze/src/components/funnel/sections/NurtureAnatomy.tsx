@@ -110,7 +110,7 @@ export default function NurtureAnatomy() {
                 </div>
                 <MessagePanel id="sms1" />
                 <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                  Text and dial inside the first minute. A second dial before day one ends.
+                  Text and dial in under 3 minutes. A second dial before day one ends.
                 </p>
               </div>
             </div>

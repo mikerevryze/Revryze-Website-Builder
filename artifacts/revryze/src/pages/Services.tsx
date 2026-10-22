@@ -125,7 +125,7 @@ export default function Services() {
                 <div>
                   <h3 className="text-xl font-bold mb-5" style={{ color: "var(--mint)" }}>Booking — you bring the leads, we fill the classes.</h3>
                   <CheckList items={[
-                    "Sub-60-second text and call on every new lead",
+                    "Text and call on every new lead in under 3 minutes",
                     "Nurture sequence written to your brand",
                     "Multi-week follow-up on anyone unbooked",
                     "Reactivation of aged and cold leads",

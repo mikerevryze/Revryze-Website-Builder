@@ -21,7 +21,7 @@ const phases = [
     desc: "Ads are live on day one of the engagement. CDL motion live. Speed-to-lead and the full nurture machine running from the very first lead.",
     metric: "$16–20 paid CPL. CDLs closing at 3.5× paid rate.",
     what: "Paid social live. CDL outreach live. CRM, rep, and AI layer running from lead 1.",
-    memberSees: "Ads in feed. A text from Alex within seconds of clicking.",
+    memberSees: "Ads in feed. A text from Alex in under 3 minutes of clicking.",
     ownerDoes: "CDL motion, partnerships, events, QR drops. Daily pipeline check-ins.",
   },
   {

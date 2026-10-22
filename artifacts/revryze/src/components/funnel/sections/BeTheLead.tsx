@@ -127,7 +127,7 @@ const BEATS: Record<string, Beat> = {
     ],
   },
   rep2: {
-    mc: "Any reply, any time, exits the drip and puts Alex back in the conversation within seconds.",
+    mc: "Any reply, any time, exits the drip and puts Alex back in the conversation in under 3 minutes.",
     events: [
       { t: "sms", from: "jordan", text: "How long does the founders rate actually last?" },
       { t: "sms", from: "alex", text: "For life. The day we open, pricing steps up for everyone after you and never comes back down. Ten minutes on a call and I'll show you the exact numbers: [link]" },
@@ -199,7 +199,7 @@ const BEATS: Record<string, Beat> = {
     ],
   },
   callme: {
-    mc: "A reply beats a click. Alex sees it in seconds and the call gets scheduled on the spot.",
+    mc: "A reply beats a click. Alex sees it in under 3 minutes and the call gets scheduled on the spot.",
     events: [
       { t: "sms", from: "jordan", text: "call me" },
       { t: "sms", from: "alex", text: "On it. Grab whichever time works and I'll call you then: [link]" },

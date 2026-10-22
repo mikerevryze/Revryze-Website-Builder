@@ -16,8 +16,10 @@ jsonLd.textContent = JSON.stringify({
   email: CONTACT_EMAIL,
   address: {
     "@type": "PostalAddress",
-    addressLocality: "Charlotte",
+    streetAddress: "9820 Northcross Center Ct",
+    addressLocality: "Huntersville",
     addressRegion: "NC",
+    postalCode: "28078",
     addressCountry: "US",
   },
 });

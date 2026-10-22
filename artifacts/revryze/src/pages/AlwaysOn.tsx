@@ -28,7 +28,7 @@ function Section({ children, className = "", style }: { children: React.ReactNod
 }
 
 const statRow = [
-  { value: "<60 sec", label: "Speed to lead" },
+  { value: "< 3 min", label: "Speed to lead" },
   { value: "7 days", label: "Coverage, including nights and weekends" },
   { value: "Weeks", label: "Of follow-up" },
   { value: "Flat monthly", label: "No per-lead cost, no revenue share" },
@@ -40,7 +40,7 @@ const tiers = [
     involvement: "1 / 2",
     tagline: "You bring the leads. We fill the classes.",
     features: [
-      "Sub-60-second text and call on new leads",
+      "Text and call on new leads in under 3 minutes",
       "Nurture sequence written to your brand",
       "Multi-week follow-up on anyone unbooked",
       "Reactivation of aged and cold leads",
@@ -88,7 +88,7 @@ const integrations = ["Mindbody", "ClubReady", "Glofox", "Hapana", "Zenoti"];
 export default function AlwaysOn() {
   useSEO(
     "Always On | Revryze",
-    "A monthly program for open locations. Every lead reached in under 60 seconds, followed up for weeks, and booked into a first class. Flat monthly fee."
+    "A monthly program for open locations. Every lead reached in under 3 minutes, followed up for weeks, and booked into a first class. Flat monthly fee."
   );
 
   return (
@@ -109,7 +109,7 @@ export default function AlwaysOn() {
               Every lead worked. Every month.
             </h1>
             <p className="text-xl mb-10 max-w-3xl mx-auto leading-relaxed" style={{ color: "var(--slate)" }}>
-              Always On is a monthly program for open locations. We take every lead you generate, reach them in under 60 seconds, follow up for weeks, and book them into a first class. Your team sells the membership in the room.
+              Always On is a monthly program for open locations. We take every lead you generate, reach them in under 3 minutes, follow up for weeks, and book them into a first class. Your team sells the membership in the room.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
               <BookCallLink placement="always_on_hero">

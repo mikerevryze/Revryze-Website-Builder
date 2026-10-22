@@ -58,7 +58,7 @@ export default function HowItWorks() {
             <article className="rounded-3xl border p-8 md:p-10 space-y-7" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--mint)" }}>
               <h2 className="text-3xl md:text-4xl font-bold" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Always On — Monthly lead handling for open studios</h2>
               <Detail label="The problem.">A percentage of your members cancel every month, and that number never takes a month off. Nobody on the floor is responsible for replacing it. The front desk is checking someone in, the coach is mid-session, and the lead that came in at 7:40 on a Tuesday night sits in the CRM until somebody finds time tomorrow. By then they've booked somewhere that called back.</Detail>
-              <Detail label="What we do.">We take every lead you generate, reach them in under sixty seconds, follow up for weeks, and book them into a first class. Your team sells the membership in the room, where they're strongest. We make sure somebody is standing in front of them.</Detail>
+              <Detail label="What we do.">We take every lead you generate, reach them in under 3 minutes, follow up for weeks, and book them into a first class. Your team sells the membership in the room, where they're strongest. We make sure somebody is standing in front of them.</Detail>
               <Detail label="Coverage:">seven days, nights and weekends included. Flat monthly fee, no per-lead cost, no revenue share.</Detail>
             </article>
           </div>
@@ -86,8 +86,8 @@ export default function HowItWorks() {
 
         <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}>
           <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-            <h2 className="text-3xl md:text-4xl font-bold mb-7" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Works inside your system</h2>
-            <p className="text-lg leading-relaxed" style={{ color: "var(--slate)" }}>Outreach runs in our CRM and the outcome gets written into yours, so your front desk sees it the same way they would if the person had walked in and asked. No parallel spreadsheet, no double entry. Mindbody, ClubReady, Glofox, Hapana, Zenoti, and most other studio management platforms.</p>
+            <h2 className="text-3xl md:text-4xl font-bold mb-7" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>Works alongside your system</h2>
+            <p className="text-lg leading-relaxed" style={{ color: "var(--slate)" }}>Outreach runs in our CRM. When a lead becomes a member, the outcome gets written into yours, so your front desk sees it like a walk-in. No parallel spreadsheet, no double entry.</p>
           </div>
         </Section>
 

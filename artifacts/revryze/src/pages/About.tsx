@@ -199,7 +199,7 @@ export default function About() {
                 },
                 {
                   title: "Speed nobody in-house can match.",
-                  body: "Under sixty seconds to first contact, seven days a week.",
+                  body: "Under 3 minutes to first contact, seven days a week.",
                 },
                 {
                   title: "100+ launches on one methodology.",

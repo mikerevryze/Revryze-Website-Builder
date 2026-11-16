@@ -21,8 +21,9 @@ import logoF45 from "@/assets/logos/f45-training.svg";
 import logoFS8 from "@/assets/logos/fs8.svg";
 import logoPerspire from "@/assets/logos/perspire-sauna-studio.svg";
 import logoMaxStrength from "@/assets/logos/max-strength-fitness.png";
+import logoPicklr from "@/assets/logos/the-picklr.png";
 
-type LogoEntry = { name: string; src?: string };
+type LogoEntry = { name: string; src?: string; height?: number };
 
 const logos: LogoEntry[] = [
   { name: "Strong Pilates", src: logoStrongPilates },
@@ -37,6 +38,7 @@ const logos: LogoEntry[] = [
   { name: "FS8", src: logoFS8 },
   { name: "Perspire Sauna Studio", src: logoPerspire },
   { name: "MAX Strength & Fitness", src: logoMaxStrength },
+  { name: "The Picklr", src: logoPicklr, height: 64 },
 ];
 
 function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
@@ -330,7 +332,7 @@ export default function Home() {
               {logos.concat(logos).map((logo, index) => (
                 <div key={index} className="flex-shrink-0 px-12 flex items-center justify-center">
                   {logo.src ? (
-                    <img src={logo.src} alt={logo.name} className="carousel-logo" loading="lazy" />
+                    <img src={logo.src} alt={logo.name} className="carousel-logo" style={logo.height ? { height: logo.height } : undefined} loading="lazy" />
                   ) : (
                     <span className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors" style={{ color: "var(--slate)" }}>
                       {logo.name}

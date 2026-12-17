@@ -45,7 +45,7 @@ export default function Booked() {
   useEffect(() => {
     if (appointmentScheduledFired) return;
     appointmentScheduledFired = true;
-    window.oaiq && window.oaiq("measure", "appointment_scheduled");
+    window.oaiq && window.oaiq("measure", "appointment_scheduled", { type: "customer_action" });
   }, []);
 
   return (

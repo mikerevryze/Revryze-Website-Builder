@@ -10,6 +10,7 @@ import Services from "@/pages/Services";
 import CaseStudies from "@/pages/CaseStudies";
 import About from "@/pages/About";
 import Apply from "@/pages/Apply";
+import Booked from "@/pages/Booked";
 import Privacy from "@/pages/Privacy";
 import Terms from "@/pages/Terms";
 import NotFound from "@/pages/not-found";
@@ -57,6 +58,7 @@ function Router() {
         </Route>
         <Route path="/about" component={About} />
         <Route path="/apply" component={Apply} />
+        <Route path="/booked" component={Booked} />
         <Route path="/simulator"><Redirect to="/" /></Route>
         {/* Legal */}
         <Route path="/privacy" component={Privacy} />

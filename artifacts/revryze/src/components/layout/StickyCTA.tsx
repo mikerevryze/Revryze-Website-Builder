@@ -6,6 +6,7 @@ import { BookCallLink } from "@/components/BookCallLink";
 
 export function StickyCTA() {
   const [isVisible, setIsVisible] = useState(false);
+  const [mediaOnScreen, setMediaOnScreen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,9 +21,26 @@ export function StickyCTA() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Step aside while a player is on screen so the bar never covers its controls.
+  useEffect(() => {
+    const onScreen = new Set<Element>();
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) onScreen.add(entry.target);
+          else onScreen.delete(entry.target);
+        });
+        setMediaOnScreen(onScreen.size > 0);
+      },
+      { threshold: 0.3 },
+    );
+    document.querySelectorAll("[data-media]").forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && !mediaOnScreen && (
         <motion.div
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}

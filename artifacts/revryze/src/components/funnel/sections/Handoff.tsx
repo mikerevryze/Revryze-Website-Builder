@@ -1,12 +1,12 @@
 export default function Handoff() {
   return (
-    <section id="handoff" className="px-6 md:px-12 py-32 bg-card/40 border-t border-border">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-16 text-center text-foreground">What happens after the campaign.</h2>
+    <section id="handoff" className="px-5 md:px-12 py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-4xl md:text-5xl leading-[1.1] text-balance tracking-tight mb-16 text-foreground">What happens after the campaign.</h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-20">
-          <div className="bg-card border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors group">
-            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4 mb-16 md:mb-24">
+          <div className="bg-card p-6 md:p-8 rounded-2xl">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
               <div className="w-4 h-4 bg-primary rounded-full"></div>
             </div>
             <h3 className="text-2xl font-bold text-foreground mb-4">Open with momentum</h3>
@@ -15,8 +15,8 @@ export default function Handoff() {
             </p>
           </div>
 
-          <div className="bg-card border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors group">
-            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+          <div className="bg-card p-6 md:p-8 rounded-2xl">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
             </div>
             <h3 className="text-2xl font-bold text-foreground mb-4">Everything transfers</h3>
@@ -25,8 +25,8 @@ export default function Handoff() {
             </p>
           </div>
 
-          <div className="bg-card border border-border p-8 rounded-2xl hover:border-primary/50 transition-colors group">
-            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+          <div className="bg-card p-6 md:p-8 rounded-2xl">
+            <div className="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-6">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-primary"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             </div>
             <h3 className="text-2xl font-bold text-foreground mb-4">Your team finishes ready</h3>
@@ -37,7 +37,7 @@ export default function Handoff() {
         </div>
 
         <div className="text-center">
-          <blockquote className="text-3xl md:text-5xl text-foreground font-medium tracking-tight italic inline-block relative">
+          <blockquote className="text-3xl md:text-5xl leading-tight text-foreground font-display text-balance inline-block">
             <span className="text-primary">"</span>Open with members. Open with momentum. Open profitable.<span className="text-primary">"</span>
           </blockquote>
         </div>

@@ -18,6 +18,13 @@ export const CLIENT_NAMES_PUBLIC = false;
 /** Swet result figure. The deck says 170+ in 60 days. */
 export const SWET_MEMBERS = "170+";
 
+/**
+ * Shows the "Survival simulator" tab on Launch Lab. Hidden for now: with its
+ * current numbers no strategy can win, including Revryze. Rebalance it in
+ * pages/LaunchLab.tsx (SimulatorTab), then set this to true to bring it back.
+ */
+export const SHOW_SIMULATOR: boolean = false;
+
 /** Canonical scheduling link for every booking CTA. */
 export const BOOKING_URL = "https://api.leadconnectorhq.com/widget/bookings/revryze-intro-call-w-craig";
 

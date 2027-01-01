@@ -1,6 +1,6 @@
 import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
+import { PILL_MINT } from "@/components/site";
 
 export default function NotFound() {
   return (
@@ -11,7 +11,7 @@ export default function NotFound() {
       >
         <div className="container mx-auto px-4 md:px-6 text-center max-w-2xl">
           <div
-            className="font-mono text-8xl md:text-9xl font-bold mb-6 leading-none"
+            className="font-display tabular-nums text-8xl md:text-9xl font-bold mb-6 leading-none"
             style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}
           >
             404
@@ -25,14 +25,8 @@ export default function NotFound() {
           <p className="text-lg mb-12" style={{ color: "var(--slate)" }}>
             The page you are looking for does not exist or has moved.
           </p>
-          <Link href="/">
-            <Button
-              size="lg"
-              className="h-14 px-10 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
-              style={{ backgroundColor: "var(--mint)", color: "var(--ink)" }}
-            >
-              Back to home
-            </Button>
+          <Link href="/" className={PILL_MINT}>
+            Back to home
           </Link>
         </div>
       </section>

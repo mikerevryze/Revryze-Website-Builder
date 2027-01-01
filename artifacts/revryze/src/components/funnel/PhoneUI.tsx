@@ -248,14 +248,6 @@ export default function PhoneUI({ screen, messages, chips, onChip, onReset }: Ph
                 Rate locked for life. Gear, first access, and founders perks stacked on top. Built around what you told me.
               </p>
             </div>
-            <button
-              onClick={() =>
-                document.getElementById("data-audio")?.scrollIntoView({ behavior: "smooth" })
-              }
-              className="mt-auto text-white/30 text-xs underline underline-offset-4 text-center pt-4"
-            >
-              Hear a real call
-            </button>
           </div>
         )}
 

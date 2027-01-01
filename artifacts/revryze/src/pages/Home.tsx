@@ -1,14 +1,16 @@
-import React, { useState } from "react";
-import { Link } from "wouter";
+import React, { useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { useSEO } from "@/hooks/use-seo";
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
-import { CLIENT_NAMES_PUBLIC, SWET_MEMBERS } from "@/config/site";
-import { BookCallLink } from "@/components/BookCallLink";
-import { CTA_MICROCOPY_DEFAULT } from "@/content/site";
+import { CLIENT_NAMES_PUBLIC, SHOW_SIMULATOR, SWET_MEMBERS } from "@/config/site";
+import { FounderVideo } from "@/components/FounderVideo";
+import { HeroCall } from "@/components/HeroCall";
+import { HeroPhone, PhoneCord } from "@/components/PhoneCord";
+import { StudioClip } from "@/components/StudioClip";
+import { RollingNumber } from "@/components/RollingNumber";
+import { CTAPair, blend, H2, PillLink, Section, SplitHeading, WRAP, display } from "@/components/site";
 import logoDrybar from "@assets/drybar-Logo_1781741763928.webp";
 import logoHotworx from "@assets/Hotworx_1781741763927.webp";
 import logoBeem from "@assets/310aaa9b2172ae15e54ccf32b1278a80_1781741763929.webp";
@@ -40,22 +42,6 @@ const logos: LogoEntry[] = [
   { name: "MAX Strength & Fitness", src: logoMaxStrength },
   { name: "The Picklr", src: logoPicklr, height: 64 },
 ];
-
-function Section({ children, className = "", style }: { children: React.ReactNode; className?: string; style?: React.CSSProperties }) {
-  const reducedMotion = usePrefersReducedMotion();
-  return (
-    <motion.section
-      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.4 }}
-      className={className}
-      style={style}
-    >
-      {children}
-    </motion.section>
-  );
-}
 
 const heroStats = [
   { value: "100+", label: "Pre-launches run" },
@@ -91,11 +77,48 @@ const resultCards = [
   },
 ];
 
+const offers = [
+  {
+    title: "Pre-launch",
+    who: "For studios opening soon",
+    accent: "var(--mint)",
+    steps: [
+      { label: "Facebook and Instagram ads", body: "We run the ads that bring in your founding-member leads." },
+      {
+        label: "Calls, texts, and emails",
+        body: "US-based closers reach every lead in under 3 minutes and sell them the membership.",
+      },
+      { label: "By opening day", body: "You open with your member count, guaranteed in writing." },
+    ],
+    terms: "12 to 16 weeks. Flat fee.",
+    href: "/services#pre-launch",
+  },
+  {
+    title: "Always On",
+    who: "For studios already open",
+    accent: "var(--lilac)",
+    steps: [
+      { label: "Facebook and Instagram ads", body: "We run your ads for you, or work the leads you already get." },
+      {
+        label: "Calls, texts, and emails",
+        body: "We reach every lead in under 3 minutes and keep following up for weeks.",
+      },
+      { label: "Every month", body: "New leads booked into a first class, ready for your team to sign up." },
+    ],
+    terms: "Flat monthly fee.",
+    href: "/services#always-on",
+  },
+];
+
 const timelineSteps = [
   { title: "Kickoff call", when: "Day 1", body: "Target number, offer, timeline, and access to your studio software." },
   { title: "Brand immersion", when: "Week 1", body: "Voice, pricing, objections, and the local market." },
   { title: "Build", when: "Week 1–2", body: "Nurture sequences, call scripts, CRM pipelines, and reporting." },
-  { title: "A2P approval", when: "Up to 3 weeks", body: "10DLC registration for the texting number. Filed day one, runs in the background." },
+  {
+    title: "A2P approval",
+    when: "Up to 3 weeks",
+    body: "10DLC registration for the texting number. Filed day one, runs in the background.",
+  },
   { title: "Go live", when: "Week 2–3", body: "Leads hit the queue and the phones start." },
 ];
 
@@ -128,194 +151,58 @@ const faqItems = [
 
 const integrations = ["Mindbody", "ClubReady", "Glofox", "Hapana", "Zenoti"];
 
-function CTAPair({ placement }: { placement: string }) {
-  return (
-    <>
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <BookCallLink placement={placement}>
-          <Button
-            size="lg"
-            className="w-full sm:w-auto text-lg h-14 px-8 rounded-full font-bold active:scale-[0.98] transition-transform"
-            style={{ backgroundColor: "var(--mint)", color: "#000" }}
-          >
-            Book a 30-min call
-          </Button>
-        </BookCallLink>
-        <Link
-          href="/apply"
-          className="text-base font-semibold underline-offset-4 hover:underline transition-colors"
-          style={{ color: "var(--bone)" }}
-        >
-          Apply
-        </Link>
-      </div>
-      <p className="mt-4 text-sm" style={{ color: "var(--slate)" }}>
-        {CTA_MICROCOPY_DEFAULT}
-      </p>
-    </>
-  );
-}
-
 export default function Home() {
   useSEO(
     "Revryze | We sell memberships",
-    "Membership sales for boutique fitness, wellness, and recovery locations opening soon or already open. US-based closers, flat fee, and no revenue share."
+    "Facebook and Instagram ads and membership sales for boutique fitness, wellness, and recovery locations opening soon or already open. US-based closers, flat fee, and no revenue share.",
   );
 
   const [paused, setPaused] = useState(false);
+  const [plug, setPlug] = useState<number | null>(null);
+  const phoneRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const rise = (delay = 0) => ({
+    initial: reducedMotion ? false : { opacity: 0, y: 20 },
+    animate: { opacity: 1, y: 0 },
+    transition: { delay },
+  });
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.15 }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
       <Layout>
-        {/* 1. HERO */}
-        <section className="relative pt-24 pb-24 overflow-hidden" style={{ backgroundColor: "var(--ink)" }}>
-          {!reducedMotion && (
-            <motion.div
-              className="absolute inset-0 pointer-events-none"
-              style={{
-                background: "radial-gradient(ellipse 60% 40% at 80% 50%, rgba(43,240,166,0.06) 0%, transparent 70%)",
-              }}
-              animate={{ opacity: [0.6, 1, 0.6] }}
-              transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-            />
-          )}
-
-          <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              <motion.h1
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="text-5xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                Rooms don't fill<br />
-                themselves.
-              </motion.h1>
-              <motion.p
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 }}
-                className="text-xl mb-10 leading-relaxed max-w-3xl mx-auto"
-                style={{ color: "var(--slate)" }}
-              >
-                Revryze sells memberships for boutique fitness, wellness, and recovery. US-based closers work every lead on a real phone, before you open and every month after. Flat fee, no percentage of what we sell.
-              </motion.p>
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 }}
-              >
-                <CTAPair placement="hero" />
-              </motion.div>
-
-              {/* Trust strip */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.3 }}
-                className="mt-10 mx-auto max-w-3xl rounded-2xl border px-6 py-4"
-                style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-              >
-                <p className="text-sm md:text-base font-semibold leading-relaxed" style={{ color: "var(--bone)" }}>
-                  Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 3 minutes. Miss the number and we keep working until we hit it.
-                </p>
-              </motion.div>
-
-              {/* Hero stats: high contrast, no count-up so they never read 0 */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="mt-12 grid grid-cols-2 lg:grid-cols-4 auto-rows-fr gap-4"
-              >
-                {heroStats.map((item) => (
-                  <div
-                    key={item.label}
-                    className="rounded-2xl p-6 border text-center min-w-0 h-full flex flex-col items-center justify-center"
-                    style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                    aria-label={`${item.value} ${item.label}`}
+        {/* 1. HERO: the phone, its cord, and the call it runs into */}
+        <section className="relative overflow-hidden">
+          <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+          <div className={`${WRAP} relative pt-12 md:pt-16 lg:pt-10 pb-20 md:pb-28`}>
+            <div className="relative pt-24 pb-24 sm:pt-0 sm:pb-32 lg:pb-72">
+              <div className="grid lg:grid-cols-2 gap-10 lg:gap-8">
+                <motion.div {...rise()} className="self-center relative z-10 pr-9 sm:pr-64 lg:pr-0">
+                  <h1
+                    className="text-[2.75rem] sm:text-6xl xl:text-7xl font-normal tracking-tight leading-[1.02] text-balance mb-6"
+                    style={display}
                   >
-                    <div
-                      className="font-mono font-bold tracking-tight mb-2 min-w-0 text-center whitespace-nowrap origin-center scale-x-[0.64]"
-                      style={{
-                        color: "var(--mint)",
-                        fontVariantNumeric: "tabular-nums",
-                        fontSize: "clamp(1.75rem, 3.2vw, 2.75rem)",
-                        whiteSpace: "nowrap",
-                        overflowWrap: "normal",
-                      }}
-                    >
-                      {item.value}
-                    </div>
-                    <div className="text-xs font-bold tracking-widest uppercase" style={{ color: "#B7C4BE" }}>
-                      {item.label}
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="mt-8 grid md:grid-cols-2 gap-4 text-left"
-              >
-                {[
-                  {
-                    eyebrow: "OPENING A NEW LOCATION",
-                    title: "Pre-launch",
-                    line: "We sell your founding memberships during the 12 to 16 week build. Member count guaranteed in writing.",
-                    href: "/services#pre-launch",
-                    cta: "See Pre-launch →",
-                  },
-                  {
-                    eyebrow: "ALREADY OPEN",
-                    title: "Always On",
-                    line: "We work every lead you generate, answer in under 3 minutes, and book them into a first class. First three months free.",
-                    href: "/services#always-on",
-                    cta: "See Always On →",
-                  },
-                ].map((product) => (
-                  <article
-                    key={product.title}
-                    className="rounded-2xl border p-6 flex flex-col"
-                    style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                  >
-                    <p className="text-xs font-bold tracking-widest mb-3" style={{ color: "var(--mint)" }}>
-                      {product.eyebrow}
-                    </p>
-                    <h2 className="text-2xl font-bold mb-3" style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}>
-                      {product.title}
-                    </h2>
-                    <p className="leading-relaxed mb-5 flex-1" style={{ color: "var(--slate)" }}>
-                      {product.line}
-                    </p>
-                    <Link href={product.href} className="font-bold" style={{ color: "var(--bone)" }}>
-                      {product.cta}
-                    </Link>
-                  </article>
-                ))}
-              </motion.div>
+                    Your next member is on the line.
+                  </h1>
+                  <p className="text-lg leading-relaxed mb-8 max-w-lg" style={{ color: "var(--slate)" }}>
+                    Whether you're opening soon or already open, Revryze fills your boutique fitness, wellness, or
+                    recovery studio. We run the Facebook and Instagram ads, and US-based closers call, text, and email
+                    every lead. Flat fee, no percentage of what we sell.
+                  </p>
+                  <CTAPair placement="hero" />
+                </motion.div>
+                <HeroPhone boxRef={phoneRef} />
+              </div>
+              <PhoneCord phoneRef={phoneRef} onPlug={setPlug} />
             </div>
+            <HeroCall plug={plug} />
           </div>
         </section>
 
         {/* 2. LOGO CAROUSEL */}
-        <Section
-          className="py-10 overflow-hidden border-y"
-          style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-        >
-          <div className="container mx-auto px-4 text-center mb-6">
-            <p className="text-xs font-bold tracking-widest uppercase" style={{ color: "var(--slate)" }}>
-              Trusted by leading franchise brands
-            </p>
-          </div>
+        <Section className="pb-20 md:pb-28 overflow-hidden">
+          <p className="text-sm text-center mb-8 px-5" style={{ color: "var(--slate)" }}>
+            Trusted by leading franchise brands
+          </p>
           <div
             className="overflow-hidden relative group"
             onMouseEnter={() => setPaused(true)}
@@ -332,9 +219,18 @@ export default function Home() {
               {logos.concat(logos).map((logo, index) => (
                 <div key={index} className="flex-shrink-0 px-12 flex items-center justify-center">
                   {logo.src ? (
-                    <img src={logo.src} alt={logo.name} className="carousel-logo" style={logo.height ? { height: logo.height } : undefined} loading="lazy" />
+                    <img
+                      src={logo.src}
+                      alt={logo.name}
+                      className="carousel-logo"
+                      style={logo.height ? { height: logo.height } : undefined}
+                      loading="lazy"
+                    />
                   ) : (
-                    <span className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors" style={{ color: "var(--slate)" }}>
+                    <span
+                      className="text-xl md:text-2xl font-bold whitespace-nowrap transition-colors"
+                      style={{ color: "var(--slate)" }}
+                    >
                       {logo.name}
                     </span>
                   )}
@@ -344,27 +240,134 @@ export default function Home() {
           </div>
         </Section>
 
-        {/* 3. THE PROBLEM + 4. COST STATS */}
-        <Section className="py-32 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16">
-              <div className="max-w-3xl mx-auto mb-10">
-                <p
-                  className="text-3xl md:text-4xl font-bold leading-snug mb-6"
-                  style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-                >
-                  You finally get your certificate of occupancy.<br />
-                  Your team is fired up. You unlock the doors.<br />
-                  And no one walks in.<br />
-                  <span style={{ color: "var(--slate)", fontWeight: 400 }}>That is how most studios open.</span>
-                </p>
-                <p className="text-lg" style={{ color: "var(--slate)" }}>
-                  The numbers behind that quiet opening:
-                </p>
-              </div>
-            </div>
+        {/* WHAT THE CALL LEADS TO */}
+        <StudioClip />
 
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-16">
+        {/* THE TWO OFFERS, each from ad to outcome */}
+        <Section className="pb-24 md:pb-32">
+          <div className={WRAP}>
+            <h2 className={`${H2} max-w-4xl mb-12 md:mb-16`}>
+              Opening soon or already open, we bring in the leads and work every one.
+            </h2>
+            <div className="grid lg:grid-cols-2 gap-3 md:gap-4">
+              {offers.map((offer) => (
+                <div
+                  key={offer.title}
+                  className="rounded-2xl border-t-4 p-6 md:p-10 flex flex-col"
+                  style={{ borderColor: offer.accent, backgroundColor: "var(--carbon)" }}
+                >
+                  <h3 className="text-4xl md:text-5xl font-normal tracking-tight mb-3" style={display}>
+                    {offer.title}
+                  </h3>
+                  <p className="text-lg mb-10">{offer.who}</p>
+                  <dl className="flex-1 mb-8">
+                    {offer.steps.map((step) => (
+                      <div
+                        key={step.label}
+                        className="border-t py-5 grid sm:grid-cols-[9.5rem_1fr] gap-1 sm:gap-6"
+                        style={{ borderColor: "var(--border-subtle)" }}
+                      >
+                        <dt className="font-semibold">{step.label}</dt>
+                        <dd className="leading-relaxed" style={{ color: "var(--slate)" }}>
+                          {step.body}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="flex flex-col items-start gap-5">
+                    <p>{offer.terms}</p>
+                    <PillLink href={offer.href} label={`See ${offer.title}`}>
+                      See {offer.title}
+                    </PillLink>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 5. PROVEN RESULTS */}
+        <Section className="pb-24 md:pb-32">
+          <div className={WRAP}>
+            <SplitHeading title="Proven results">Real openings, not projections.</SplitHeading>
+            <div className="grid sm:grid-cols-2 gap-3 md:gap-4 mb-10">
+              {resultCards.map((cs) => (
+                <div
+                  key={cs.brand + cs.stat}
+                  className="p-6 md:p-8 rounded-2xl border"
+                  style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}
+                >
+                  <h3 className="text-base font-medium mb-8" style={{ color: "var(--mint)" }}>
+                    {cs.brand}
+                  </h3>
+                  <div className="text-5xl md:text-6xl tracking-tight mb-2" style={display}>
+                    <RollingNumber value={cs.stat} />
+                  </div>
+                  <p className="text-lg mb-4">{cs.label}</p>
+                  <p className="leading-relaxed" style={{ color: "var(--slate)" }}>
+                    {cs.detail}
+                  </p>
+                </div>
+              ))}
+            </div>
+            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+              <p className="max-w-xl">
+                100+ pre-launches run on one methodology across boutique fitness, recovery, and beauty.
+              </p>
+              <PillLink href="/results">See all results</PillLink>
+            </div>
+          </div>
+        </Section>
+
+        {/* STATS */}
+        <Section className="pb-24 md:pb-32">
+          <div className={WRAP}>
+            <p className="text-2xl md:text-4xl leading-snug tracking-tight max-w-4xl mb-12 md:mb-16" style={display}>
+              Member count guaranteed in writing. Flat fee, no rev share. US-based closers answer every lead in under 3
+              minutes.{" "}
+              <span style={{ color: "var(--slate)" }}>Miss the number and we keep working until we hit it.</span>
+            </p>
+
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 md:gap-4">
+              {heroStats.map((item) => (
+                <div
+                  key={item.label}
+                  className="rounded-2xl border p-4 md:p-6 min-w-0"
+                  style={
+                    item.value === "Guaranteed"
+                      ? { borderColor: "var(--lilac)", backgroundColor: "var(--lilac)", color: "var(--ink)" }
+                      : { borderColor: "var(--mint)" }
+                  }
+                >
+                  <div
+                    className="tracking-tight whitespace-nowrap mb-3 text-[1.375rem] sm:text-4xl lg:text-[1.75rem] xl:text-4xl"
+                    style={{ ...display, color: item.value === "Guaranteed" ? "var(--ink)" : "var(--mint)" }}
+                  >
+                    <RollingNumber value={item.value} />
+                  </div>
+                  <div className="text-sm leading-snug">{item.label}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Section>
+
+        {/* 3. THE PROBLEM + 4. COST STATS */}
+        <Section className="py-24 md:py-32 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className={WRAP}>
+            <p className="text-3xl md:text-5xl leading-[1.2] tracking-tight mb-14 md:mb-20" style={display}>
+              You finally get your certificate of occupancy.
+              <br />
+              Your team is fired up. You unlock the doors.
+              <br />
+              And no one walks in.
+              <br />
+              <span style={{ color: "var(--slate)" }}>That is how most studios open.</span>
+            </p>
+            <p className="text-lg mb-6" style={{ color: "var(--slate)" }}>
+              The numbers behind that quiet opening:
+            </p>
+            <div className="grid md:grid-cols-3 gap-3 md:gap-4 mb-16 md:mb-24">
               {[
                 { value: "6–12", label: "months of burn before break-even" },
                 { value: "$40K–$80K", label: "lost in the first year of operations" },
@@ -372,327 +375,206 @@ export default function Home() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="rounded-2xl p-8 border transition-all duration-200 hover:-translate-y-1"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                  className="rounded-2xl overflow-hidden"
+                  style={{ backgroundColor: "var(--carbon)" }}
                 >
-                  <div
-                    className="font-mono text-4xl font-bold mb-4"
-                    style={{ color: "var(--failure-red)", fontVariantNumeric: "tabular-nums" }}
-                  >
-                    {item.value}
-                  </div>
-                  <div className="text-lg font-medium" style={{ color: "var(--bone)" }}>
-                    {item.label}
+                  <div className="h-1" style={{ backgroundColor: "var(--failure-red)" }} />
+                  <div className="p-6 md:p-8">
+                    <div
+                      className="text-4xl md:text-5xl tracking-tight mb-4"
+                      style={{ ...display, color: "var(--failure-red)" }}
+                    >
+                      <RollingNumber value={item.value} />
+                    </div>
+                    <div>{item.label}</div>
                   </div>
                 </div>
               ))}
             </div>
-
-            <div className="text-center">
-              <p
-                className="text-2xl md:text-3xl font-bold max-w-3xl mx-auto"
-                style={{ color: "var(--bone)", fontFamily: "var(--app-font-display)" }}
-              >
-                "A weak prelaunch means you pay to stay open."
-              </p>
-            </div>
+            <p
+              className="text-3xl md:text-5xl leading-tight tracking-tight text-center text-balance max-w-3xl mx-auto"
+              style={display}
+            >
+              "A weak prelaunch means you pay to stay open."
+            </p>
           </div>
         </Section>
 
-        {/* 5. PROVEN RESULTS */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16">
-              <h2
-                className="text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                Proven results
-              </h2>
-              <p className="text-xl" style={{ color: "var(--slate)" }}>
-                Real openings, not projections.
-              </p>
-            </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto mb-10">
-              {resultCards.map((cs) => (
-                <div
-                  key={cs.brand + cs.stat}
-                  className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                >
-                  <h3
-                    className="text-lg font-bold mb-4"
-                    style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-                  >
-                    {cs.brand}
-                  </h3>
-                  <div
-                    className="font-mono text-3xl font-bold mb-1"
-                    style={{ color: "var(--mint)", fontVariantNumeric: "tabular-nums" }}
-                    aria-label={`${cs.stat} ${cs.label}`}
-                  >
-                    {cs.stat}
-                  </div>
-                  <p className="text-sm font-bold uppercase tracking-widest mb-3" style={{ color: "#B7C4BE" }}>
-                    {cs.label}
-                  </p>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
-                    {cs.detail}
-                  </p>
-                </div>
-              ))}
-            </div>
-            <p className="text-center text-base font-semibold mb-8" style={{ color: "var(--bone)" }}>
-              100+ pre-launches run on one methodology across boutique fitness, recovery, and beauty.
-            </p>
-            <div className="text-center">
-              <Link
-                href="/results"
-                className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
-                style={{ color: "var(--mint)" }}
-              >
-                See all results →
-              </Link>
-            </div>
+        {/* MIKE'S VIDEO */}
+        <Section className="pb-24 md:pb-32">
+          <div className={`${WRAP} grid lg:grid-cols-2 gap-8 lg:gap-16 items-center`}>
+            <h2 className={H2}>
+              Your team coaches. <span style={{ color: "var(--mint)" }}>We sell memberships.</span>
+            </h2>
+            <FounderVideo />
           </div>
         </Section>
 
         {/* 6. THE GUARANTEE */}
-        <Section className="py-24 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-            <div className="text-center mb-12 max-w-3xl mx-auto">
-              <h2
-                className="text-3xl md:text-5xl font-bold mb-6 leading-tight"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+        <Section className="pb-24 md:pb-32">
+          <div className={WRAP}>
+            <div
+              className="rounded-[2rem] p-2 md:p-2.5"
+              style={{
+                background: "linear-gradient(150deg, var(--bone) 0%, var(--mint) 40%, var(--lilac) 100%)",
+              }}
+            >
+              <div
+                className="rounded-[1.5rem] px-6 py-14 md:px-14 md:py-24"
+                style={{ backgroundColor: "var(--carbon)" }}
               >
-                We carry the number. Every other vendor sells you effort and hands you the risk.
-              </h2>
-              <p className="text-xl leading-relaxed" style={{ color: "var(--slate)" }}>
-                We agree on your member count before we start and write it into the agreement. Flat fee. No revenue share, no per-lead cost. If we miss it, that is our problem to fix. Your number is our number.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-6">
-              {[
-                { title: "Guaranteed in writing", body: "The member count goes in the agreement before we start." },
-                { title: "Flat fee", body: "No revenue share. No per-lead cost. No percentage of what we sell." },
-                { title: "We keep going", body: "Miss the number by opening day and we keep working until we hit it." },
-              ].map((item) => (
-                <div
-                  key={item.title}
-                  className="rounded-2xl p-8 border"
-                  style={{ backgroundColor: "var(--ink)", borderColor: "var(--mint)" }}
+                <h2 className="text-center tracking-tight leading-[1.05] text-balance max-w-5xl mx-auto mb-8 font-normal">
+                  <span className="block text-5xl md:text-7xl mb-4" style={display}>
+                    We carry the number.
+                  </span>
+                  <span
+                    className="block text-2xl md:text-4xl leading-[1.2]"
+                    style={{ ...display, color: "var(--mint)" }}
+                  >
+                    Every other vendor sells you effort and hands you the risk.
+                  </span>
+                </h2>
+                <p
+                  className="text-lg leading-relaxed text-center max-w-2xl mx-auto mb-16 md:mb-20"
+                  style={{ color: "var(--slate)" }}
                 >
-                  <h3 className="text-lg font-bold mb-2" style={{ color: "var(--mint)" }}>
-                    {item.title}
-                  </h3>
-                  <p className="text-sm leading-relaxed" style={{ color: "var(--bone)" }}>
-                    {item.body}
-                  </p>
+                  We agree on your member count before we start and write it into the agreement. Flat fee. No revenue
+                  share, no per-lead cost. If we miss it, that is our problem to fix. Your number is our number.
+                </p>
+                <div className="grid md:grid-cols-3 gap-8 md:gap-10">
+                  {[
+                    { title: "Guaranteed in writing", body: "The member count goes in the agreement before we start." },
+                    { title: "Flat fee", body: "No revenue share. No per-lead cost. No percentage of what we sell." },
+                    {
+                      title: "We keep going",
+                      body: "Miss the number by opening day and we keep working until we hit it.",
+                    },
+                  ].map((item, i) => (
+                    <div key={item.title} className="border-t-2 pt-5" style={{ borderColor: blend(i, 3) }}>
+                      <h3 className="text-2xl font-normal tracking-tight mb-2" style={display}>
+                        {item.title}
+                      </h3>
+                      <p className="leading-relaxed" style={{ color: "var(--slate)" }}>
+                        {item.body}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
             </div>
           </div>
         </Section>
 
         {/* 7. HOW IT WORKS */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16">
-              <h2
-                className="text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                How it works
-              </h2>
-              <p className="text-xl" style={{ color: "var(--slate)" }}>
-                A disciplined, staged approach to acquiring recurring revenue before you open.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-3 gap-8 max-w-5xl mx-auto mb-12">
+        <Section className="py-24 md:py-32 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className={WRAP}>
+            <SplitHeading title="How it works">
+              A disciplined, staged approach to acquiring recurring revenue before you open.
+            </SplitHeading>
+            <ol className="grid md:grid-cols-3 gap-3 md:gap-4 mb-12">
               {[
-                { n: 1, title: "Pre-sell during construction", body: "We run the ads and make the calls while you manage the build-out." },
-                { n: 2, title: "Open at break-even", body: "Doors open with enough recurring revenue to cover fixed costs immediately." },
-                { n: 3, title: "Scale the playbook", body: "Take the proven system and apply it to every new location you open." },
+                {
+                  n: 1,
+                  title: "Pre-sell during construction",
+                  body: "We run the ads and make the calls while you manage the build-out.",
+                },
+                {
+                  n: 2,
+                  title: "Open at break-even",
+                  body: "Doors open with enough recurring revenue to cover fixed costs immediately.",
+                },
+                {
+                  n: 3,
+                  title: "Scale the playbook",
+                  body: "Take the proven system and apply it to every new location you open.",
+                },
               ].map((card) => (
-                <div
-                  key={card.n}
-                  className="p-8 border rounded-3xl relative transition-all duration-200 hover:-translate-y-1"
-                  style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}
-                >
-                  <div
-                    className="text-5xl font-extrabold absolute top-4 right-6 select-none"
-                    style={{ color: "var(--border-subtle)", fontFamily: "var(--app-font-display)" }}
+                <li key={card.n} className="rounded-2xl p-6 md:p-8" style={{ backgroundColor: "var(--carbon)" }}>
+                  <span
+                    className="w-10 h-10 rounded-full flex items-center justify-center mb-12"
+                    style={{ ...display, backgroundColor: blend(card.n - 1, 3), color: "var(--ink)" }}
                   >
                     {card.n}
-                  </div>
-                  <h3 className="text-xl font-bold mb-3 relative z-10" style={{ color: "var(--bone)" }}>
+                  </span>
+                  <h3 className="text-2xl font-normal tracking-tight mb-3" style={display}>
                     {card.title}
                   </h3>
-                  <p className="relative z-10" style={{ color: "var(--slate)" }}>
+                  <p className="leading-relaxed" style={{ color: "var(--slate)" }}>
                     {card.body}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
-            <div className="text-center">
-              <Link
-                href="/funnel"
-                className="font-bold text-lg inline-flex items-center gap-2 transition-colors"
-                style={{ color: "var(--mint)" }}
-              >
-                See inside the funnel →
-              </Link>
-            </div>
-          </div>
-        </Section>
-
-        {/* 8. SERVICES TEASER */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16">
-              <h2
-                className="text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                Services
-              </h2>
-            </div>
-            <div className="grid md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-12">
-              {[
-                {
-                  title: "Pre-launch",
-                  sub: "Founding membership sales before you open.",
-                  body: "We run the offer, the media, the follow-up, and every phone and text presale from day one through opening plus thirty days. The member count at opening is guaranteed in writing.",
-                },
-                {
-                  title: "Always On",
-                  sub: "Monthly lead handling for locations already open.",
-                  body: "Every lead contacted in under 3 minutes and followed up for weeks, until they're booked into a first class. Your team closes in the room.",
-                },
-              ].map((service) => (
-                <div
-                  key={service.title}
-                  className="p-8 rounded-2xl border transition-all duration-200 hover:-translate-y-1 flex flex-col"
-                  style={{
-                    backgroundColor: "var(--ink)",
-                    borderColor: "var(--border-subtle)",
-                  }}
-                >
-                  <h3
-                    className="text-2xl font-bold mb-3"
-                    style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-                  >
-                    {service.title}
-                  </h3>
-                  <p className="mb-5 text-lg font-semibold" style={{ color: "var(--bone)" }}>
-                    {service.sub}
-                  </p>
-                  <p className="mb-8 leading-relaxed flex-1" style={{ color: "var(--slate)" }}>
-                    {service.body}
-                  </p>
-                  <Link href="/services">
-                    <Button
-                      className="w-full active:scale-[0.98] transition-transform"
-                      style={{ backgroundColor: "transparent", border: "1px solid var(--border-subtle)", color: "var(--bone)" }}
-                    >
-                      Learn more →
-                    </Button>
-                  </Link>
-                </div>
-              ))}
-            </div>
+            </ol>
+            <PillLink href="/funnel">See inside the funnel</PillLink>
           </div>
         </Section>
 
         {/* 9. SELLING INSIDE THREE WEEKS */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="text-center mb-16 max-w-3xl mx-auto">
-              <h2
-                className="text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-              >
-                Selling inside three weeks
-              </h2>
-              <p className="text-xl" style={{ color: "var(--slate)" }}>
-                Kickoff to first pre-sale conversation runs one to three weeks. Every day of that window is build, not waiting.
-              </p>
-            </div>
-            <div className="grid md:grid-cols-5 gap-4 max-w-6xl mx-auto">
+        <Section className="py-24 md:py-32 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className={WRAP}>
+            <SplitHeading title="Selling inside three weeks">
+              Kickoff to first pre-sale conversation runs one to three weeks. Every day of that window is build, not
+              waiting.
+            </SplitHeading>
+            <ol className="grid sm:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-0">
               {timelineSteps.map((stepItem, i) => (
-                <div
+                <li
                   key={stepItem.title}
-                  className="rounded-2xl p-6 border relative"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
+                  className="border-t-2 pt-5 lg:pr-6"
+                  style={{ borderColor: blend(i, timelineSteps.length) }}
                 >
-                  <div
-                    className="text-xs font-bold tracking-widest uppercase mb-1"
-                    style={{ color: "var(--mint)" }}
-                  >
-                    {i + 1}. {stepItem.when}
-                  </div>
-                  <h3 className="text-base font-bold mb-2" style={{ color: "var(--bone)" }}>
+                  <p className="text-sm mb-6" style={{ color: "var(--mint)" }}>
+                    {stepItem.when}
+                  </p>
+                  <h3 className="text-xl font-normal tracking-tight mb-2" style={display}>
                     {stepItem.title}
                   </h3>
                   <p className="text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
                     {stepItem.body}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </div>
         </Section>
 
         {/* 10. WORKS INSIDE YOUR SYSTEM */}
-        <Section className="py-20 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6 max-w-4xl text-center">
-            <h2
-              className="text-3xl md:text-4xl font-bold mb-6"
-              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-            >
-              Works alongside your system
-            </h2>
-            <p className="text-lg mb-10 max-w-3xl mx-auto leading-relaxed" style={{ color: "var(--slate)" }}>
-              Outreach runs in our CRM. When a lead becomes a member, the outcome gets written into yours, so your front desk sees it like a walk-in. No parallel spreadsheet, no double entry.
-            </p>
-            <div className="flex flex-wrap justify-center gap-4">
+        <Section className="py-24 md:py-32 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className={WRAP}>
+            <SplitHeading title="Works alongside your system">
+              Outreach runs in our CRM. When a lead becomes a member, the outcome gets written into yours, so your front
+              desk sees it like a walk-in. No parallel spreadsheet, no double entry.
+            </SplitHeading>
+            <ul className="flex flex-wrap gap-3">
               {integrations.map((name) => (
-                <span
+                <li
                   key={name}
-                  className="px-6 py-3 rounded-full border text-base font-semibold"
-                  style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)", color: "var(--bone)" }}
+                  className="px-6 py-3 md:px-8 md:py-4 rounded-full border text-lg md:text-xl"
+                  style={{ ...display, borderColor: "var(--border-subtle)", backgroundColor: "var(--carbon)" }}
                 >
                   {name}
-                </span>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
         </Section>
 
         {/* 11. FAQ */}
-        <Section className="py-24 border-b" style={{ borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6 max-w-3xl">
-            <h2
-              className="text-4xl font-bold mb-12 text-center"
-              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-            >
+        <Section className="py-24 md:py-32 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+          <div className={`${WRAP} grid lg:grid-cols-[2fr_3fr] gap-10 lg:gap-16`}>
+            <h2 className={H2} style={display}>
               The questions every operator asks
             </h2>
-            <Accordion type="single" collapsible className="space-y-4">
+            <Accordion type="single" collapsible>
               {faqItems.map((item, i) => (
-                <AccordionItem
-                  key={i}
-                  value={`faq-${i}`}
-                  className="rounded-2xl border px-6"
-                  style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-                >
-                  <AccordionTrigger
-                    className="text-left text-lg font-bold hover:no-underline"
-                    style={{ color: "var(--bone)" }}
-                  >
+                <AccordionItem key={i} value={`faq-${i}`} style={{ borderColor: "var(--border-subtle)" }}>
+                  <AccordionTrigger className="text-left text-lg md:text-xl font-normal py-6 hover:no-underline hover:text-[#2BF0A6]">
                     {item.q}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base leading-relaxed" style={{ color: "var(--slate)" }}>
+                  <AccordionContent
+                    className="text-base leading-relaxed pb-6 max-w-xl"
+                    style={{ color: "var(--slate)" }}
+                  >
                     {item.a}
                   </AccordionContent>
                 </AccordionItem>
@@ -702,49 +584,53 @@ export default function Home() {
         </Section>
 
         {/* 12. LAUNCH LAB CTA */}
-        <Section className="py-24 border-b" style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}>
-          <div className="container mx-auto px-4 md:px-6 max-w-4xl text-center">
-            <h2
-              className="text-4xl md:text-5xl font-bold mb-4"
-              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
-            >
-              Stress-test your numbers before you sign.
-            </h2>
-            <p className="text-lg font-semibold mb-8" style={{ color: "var(--mint)" }}>
-              Not ready to apply? Run your numbers first.
-            </p>
+        <Section className="pb-24 md:pb-32">
+          <div className={WRAP}>
             <div
-              className="rounded-3xl p-8 md:p-12 border mb-8 inline-block w-full max-w-2xl transition-all duration-200 hover:-translate-y-1"
-              style={{ backgroundColor: "var(--ink)", borderColor: "var(--border-subtle)" }}
+              className="rounded-[2rem] p-2 md:p-2.5"
+              style={{
+                background: "linear-gradient(120deg, var(--lilac) 0%, var(--mint) 60%, var(--bone) 100%)",
+              }}
             >
-              <p className="text-xl mb-8" style={{ color: "var(--slate)" }}>
-                Calculate your exact break-even, per-location impact, and network annual burn. Then survive the launch simulator.
-              </p>
-              <Link href="/launch-lab">
-                <Button
-                  className="w-full sm:w-auto h-14 px-8 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
-                  style={{ backgroundColor: "var(--mint)", color: "#000" }}
-                >
-                  Open the Launch Lab
-                </Button>
-              </Link>
+              <div
+                className="rounded-[1.5rem] p-7 md:p-14 grid lg:grid-cols-2 gap-8 lg:gap-16 lg:items-end"
+                style={{ backgroundColor: "var(--carbon)" }}
+              >
+                <h2 className={H2} style={display}>
+                  Stress-test your numbers before you sign.
+                </h2>
+                <div>
+                  <p className="text-lg mb-3" style={{ color: "var(--mint)" }}>
+                    Not ready to apply? Run your numbers first.
+                  </p>
+                  <p className="text-lg leading-relaxed mb-8" style={{ color: "var(--slate)" }}>
+                    Calculate your exact break-even, per-location impact, and network annual burn.
+                    {SHOW_SIMULATOR && " Then survive the launch simulator."}
+                  </p>
+                  <PillLink href="/launch-lab">Open the Launch Lab</PillLink>
+                </div>
+              </div>
             </div>
           </div>
         </Section>
 
         {/* 13. FINAL CTA */}
-        <Section className="py-32 text-center">
-          <div className="container mx-auto px-4 md:px-6">
+        <Section
+          className="relative py-28 md:py-40 text-center border-t overflow-hidden"
+          style={{ borderColor: "var(--border-subtle)" }}
+        >
+          <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+          <div className={`${WRAP} relative`}>
             <h2
-              className="text-4xl md:text-6xl font-bold tracking-tight mb-6"
-              style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
+              className="text-5xl md:text-7xl font-normal tracking-tight leading-[1.05] text-balance mb-5"
+              style={display}
             >
-              Stop paying to stay open.
+              Full on day 1 and day 1000.
             </h2>
-            <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: "var(--slate)" }}>
+            <p className="text-xl md:text-2xl mb-10" style={{ ...display, color: "var(--mint)" }}>
               We only win when you open full.
             </p>
-            <CTAPair placement="final_cta" />
+            <CTAPair placement="final_cta" centered />
           </div>
         </Section>
       </Layout>

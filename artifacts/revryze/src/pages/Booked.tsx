@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Link } from "wouter";
 import { Layout } from "@/components/layout/Layout";
-import { Button } from "@/components/ui/button";
+import { Frame, PILL_MINT } from "@/components/site";
 import { useSEO } from "@/hooks/use-seo";
 
 declare global {
@@ -13,10 +13,7 @@ declare global {
 let appointmentScheduledFired = false;
 
 export default function Booked() {
-  useSEO(
-    "You're booked! | Revryze",
-    "Your call with Revryze is confirmed. We'll see you on the call.",
-  );
+  useSEO("You're booked! | Revryze", "Your call with Revryze is confirmed. We'll see you on the call.");
 
   useEffect(() => {
     let robotsMeta = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
@@ -55,10 +52,7 @@ export default function Booked() {
         style={{ backgroundColor: "var(--ink)" }}
       >
         <div className="container mx-auto px-4 md:px-6 max-w-2xl">
-          <div
-            className="rounded-3xl border px-8 py-14 md:px-12 md:py-16 text-center"
-            style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-          >
+          <Frame className="px-8 py-14 md:px-12 md:py-16 text-center">
             <div
               className="mx-auto mb-6 flex h-16 w-16 items-center justify-center rounded-full text-3xl font-bold"
               style={{ backgroundColor: "rgba(43, 240, 166, 0.14)", color: "var(--mint)" }}
@@ -75,16 +69,10 @@ export default function Booked() {
             <p className="text-lg md:text-xl leading-relaxed mb-10" style={{ color: "var(--slate)" }}>
               We&apos;ll see you on the call. A confirmation email is on its way.
             </p>
-            <Link href="/">
-              <Button
-                size="lg"
-                className="h-14 px-10 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
-                style={{ backgroundColor: "var(--mint)", color: "var(--ink)" }}
-              >
-                Back to homepage
-              </Button>
+            <Link href="/" className={PILL_MINT}>
+              Back to homepage
             </Link>
-          </div>
+          </Frame>
         </div>
       </section>
     </Layout>

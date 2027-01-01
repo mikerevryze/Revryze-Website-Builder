@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { AnimatePresence } from "framer-motion";
 
+import { ScrollManager } from "@/components/ScrollManager";
 import Home from "@/pages/Home";
 import Services from "@/pages/Services";
 import CaseStudies from "@/pages/CaseStudies";
@@ -79,6 +80,7 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
         <WouterRouter base={import.meta.env.BASE_URL.replace(/\/$/, "")}>
+          <ScrollManager />
           <Router />
         </WouterRouter>
         <Toaster />

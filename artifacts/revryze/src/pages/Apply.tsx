@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { BookCallLink } from "@/components/BookCallLink";
 import { Layout } from "@/components/layout/Layout";
+import { PILL_MINT, WRAP, slate } from "@/components/site";
 import { Button } from "@/components/ui/button";
 import { useSEO } from "@/hooks/use-seo";
 import { track } from "@/lib/analytics";
@@ -89,7 +90,7 @@ function RadioGroup({
 
   return (
     <fieldset aria-describedby={error ? errorId : undefined}>
-      <legend className="font-semibold" style={{ color: "var(--bone)" }}>
+      <legend className="font-medium" style={{ color: "var(--bone)" }}>
         {legend} <span style={{ color: "var(--mint)" }}>*</span>
       </legend>
       <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -203,34 +204,23 @@ export default function Apply() {
 
   return (
     <Layout>
-      <main className="min-h-screen py-20 md:py-28" style={{ backgroundColor: "var(--ink)" }}>
-        <div className="container mx-auto max-w-4xl px-4">
-          <header className="mb-12 text-center">
-            <h1
-              className="text-4xl font-bold tracking-tight md:text-6xl"
-              style={{ color: "var(--bone)", fontFamily: "var(--app-font-display)" }}
-            >
-              Let's fill your room.
-            </h1>
-            <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed" style={{ color: "var(--slate)" }}>
+      <section className="relative overflow-hidden">
+        <div className="hero-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+        <div className={`${WRAP} relative pt-12 md:pt-20 pb-24 md:pb-32 grid lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-start`}>
+          <header className="lg:sticky lg:top-32">
+            <h1 className="text-[2.75rem] sm:text-6xl leading-[1.04] text-balance mb-6">Let's fill your room.</h1>
+            <p className="text-lg leading-relaxed mb-8" style={slate}>
               Tell us where you are now. We will follow up within one business day.
             </p>
-            <BookCallLink
-              placement="apply_top"
-              className="mt-8 inline-flex h-14 items-center justify-center rounded-full px-8 text-lg font-bold transition-transform active:scale-[0.98]"
-              style={{ backgroundColor: "var(--mint)", color: "#000" }}
-            >
+            <BookCallLink placement="apply_top" className={PILL_MINT}>
               Book a 30-min call
             </BookCallLink>
-            <p className="mt-4 font-medium" style={{ color: "var(--slate)" }}>
+            <p className="mt-4" style={slate}>
               Or apply below.
             </p>
           </header>
 
-          <section
-            className="rounded-3xl border p-6 md:p-10"
-            style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
-          >
+          <div className="rounded-2xl border border-[#1c2821] bg-[#101513] p-6 md:p-10">
             {isSubmitted ? (
               <div className="py-16 text-center" aria-live="polite">
                 <div
@@ -249,7 +239,7 @@ export default function Apply() {
             ) : (
               <form onSubmit={handleSubmit} noValidate>
                 <div className="grid gap-6 md:grid-cols-2">
-                  <label className="font-semibold" style={{ color: "var(--bone)" }}>
+                  <label className="font-medium" style={{ color: "var(--bone)" }}>
                     Name <span style={{ color: "var(--mint)" }}>*</span>
                     <input
                       name="name"
@@ -265,7 +255,7 @@ export default function Apply() {
                     <FieldError id="name-error" message={errors.name} />
                   </label>
 
-                  <label className="font-semibold" style={{ color: "var(--bone)" }}>
+                  <label className="font-medium" style={{ color: "var(--bone)" }}>
                     Work email <span style={{ color: "var(--mint)" }}>*</span>
                     <input
                       name="email"
@@ -281,7 +271,7 @@ export default function Apply() {
                     <FieldError id="email-error" message={errors.email} />
                   </label>
 
-                  <label className="font-semibold" style={{ color: "var(--bone)" }}>
+                  <label className="font-medium" style={{ color: "var(--bone)" }}>
                     Phone <span style={{ color: "var(--mint)" }}>*</span>
                     <input
                       name="phone"
@@ -297,7 +287,7 @@ export default function Apply() {
                     <FieldError id="phone-error" message={errors.phone} />
                   </label>
 
-                  <label className="font-semibold" style={{ color: "var(--bone)" }}>
+                  <label className="font-medium" style={{ color: "var(--bone)" }}>
                     Brand / company <span style={{ color: "var(--mint)" }}>*</span>
                     <input
                       name="company"
@@ -354,16 +344,16 @@ export default function Apply() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="mt-8 h-14 w-full rounded-full text-lg font-bold active:scale-[0.99] md:w-auto md:px-10"
+                  className="mt-8 h-13 w-full rounded-full text-base font-semibold active:scale-[0.99] md:w-auto md:px-10"
                   style={{ backgroundColor: "var(--mint)", color: "#000" }}
                 >
                   {isSubmitting ? "Submitting..." : "Submit application"}
                 </Button>
               </form>
             )}
-          </section>
+          </div>
         </div>
-      </main>
+      </section>
     </Layout>
   );
 }

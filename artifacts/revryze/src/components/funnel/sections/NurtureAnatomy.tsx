@@ -77,11 +77,11 @@ export default function NurtureAnatomy() {
   );
 
   return (
-    <section id="nurture" className="px-6 md:px-12 py-32 bg-background border-y border-border/50">
-      <div className="max-w-4xl mx-auto">
+    <section id="nurture" className="px-5 md:px-12 py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto">
         <div className="mb-20">
-          <p className="text-xs font-bold tracking-widest uppercase text-primary mb-4">The life of a lead</p>
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-4">
+          <p className="text-sm text-primary mb-4">The life of a lead</p>
+          <h2 className="text-4xl md:text-5xl leading-[1.1] text-balance tracking-tight mb-4">
             From first text to founding member, including the leads that take 80 days to say yes.
           </h2>
         </div>

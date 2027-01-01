@@ -92,10 +92,10 @@ export default function Timeline() {
   const [activeOffer, setActiveOffer] = useState<number | null>(null);
 
   return (
-    <section id="timeline" className="px-6 md:px-12 py-32 bg-card/20">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-4xl md:text-6xl font-bold mb-4 tracking-tight">The campaign, week by week.</h2>
-        <blockquote className="border-l-2 border-muted-foreground pl-4 text-xl italic text-muted-foreground mb-16 max-w-2xl">
+    <section id="timeline" className="px-5 md:px-12 py-20 md:py-28 border-t border-border">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-4xl md:text-5xl leading-[1.1] text-balance mb-4 tracking-tight">The campaign, week by week.</h2>
+        <blockquote className="text-xl md:text-2xl text-primary font-display mb-16 max-w-2xl">
           "Cash flow before the doors even open."
         </blockquote>
 
@@ -127,32 +127,32 @@ export default function Timeline() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="bg-card border border-border rounded-2xl p-8 md:p-12 shadow-xl mb-16"
+            className="bg-card border border-border rounded-2xl p-8 md:p-12 mb-16"
           >
             <div className="flex flex-col gap-8">
               <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-8">
                 <div className="flex-1 space-y-3">
-                  <div className="text-xs font-bold tracking-widest uppercase text-muted-foreground">{activePhase.sub}</div>
+                  <div className="text-sm text-muted-foreground">{activePhase.sub}</div>
                   <h3 className="text-3xl font-bold text-foreground">{activePhase.name}</h3>
                   <p className="text-xl text-muted-foreground leading-relaxed">{activePhase.desc}</p>
                 </div>
                 <div className="w-full md:w-1/3 bg-background/50 rounded-xl p-6 border border-border/50 flex flex-col justify-center shrink-0">
-                  <div className="text-xs uppercase tracking-widest text-primary mb-2 font-bold">Key metric</div>
+                  <div className="text-sm text-primary mb-2">Key metric</div>
                   <div className="text-foreground font-medium">{activePhase.metric}</div>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-border pt-8">
                 <div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold">What's running</div>
+                  <div className="text-sm text-muted-foreground mb-2">What's running</div>
                   <p className="text-sm text-foreground/80 leading-relaxed">{activePhase.what}</p>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold">The member sees</div>
+                  <div className="text-sm text-muted-foreground mb-2">The member sees</div>
                   <p className="text-sm text-foreground/80 leading-relaxed">{activePhase.memberSees}</p>
                 </div>
                 <div>
-                  <div className="text-xs uppercase tracking-widest text-muted-foreground mb-2 font-bold">The owner does</div>
+                  <div className="text-sm text-muted-foreground mb-2">The owner does</div>
                   <p className="text-sm text-foreground/80 leading-relaxed">{activePhase.ownerDoes}</p>
                 </div>
               </div>
@@ -161,7 +161,7 @@ export default function Timeline() {
         </AnimatePresence>
 
         <div className="mt-8 border border-border rounded-2xl p-8 bg-card/50">
-          <div className="text-xs font-bold tracking-widest uppercase text-primary mb-6">Offer arc</div>
+          <div className="text-sm text-primary mb-6">Offer arc</div>
           
           <div className="flex flex-wrap gap-3 mb-6 relative">
             <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-px bg-border/50 z-0"></div>

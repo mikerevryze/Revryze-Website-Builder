@@ -8,14 +8,14 @@ export function Footer() {
       className="pt-16 pb-8 border-t"
       style={{ backgroundColor: "var(--carbon)", borderColor: "var(--border-subtle)" }}
     >
-      <div className="container mx-auto px-4 md:px-6">
+      <div className="max-w-6xl mx-auto px-5 md:px-8">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
           <div className="md:col-span-2">
             <h3 className="text-xl font-bold mb-4" style={{ color: "var(--mint)", fontFamily: "var(--app-font-display)" }}>
               Revryze
             </h3>
             <p className="mb-4 max-w-sm text-sm leading-relaxed" style={{ color: "var(--slate)" }}>
-              We sell memberships. Founding members before you open, and every lead after. US-based closers, flat fee, no percentage of what we sell.
+              We sell memberships. Founding members if you're opening soon, and every new lead if you're already open. US-based closers, flat fee, no percentage of what we sell.
             </p>
             <div className="space-y-2 text-sm" style={{ color: "var(--slate)" }}>
               <p>9820 Northcross Center Ct<br />Huntersville, NC 28078</p>
@@ -37,7 +37,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-sm tracking-widest uppercase" style={{ color: "var(--bone)" }}>
+            <h4 className="font-medium mb-4 text-sm" style={{ color: "var(--bone)" }}>
               Company
             </h4>
             <ul className="space-y-3 text-sm" style={{ color: "var(--slate)" }}>
@@ -49,7 +49,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h4 className="font-semibold mb-4 text-sm tracking-widest uppercase" style={{ color: "var(--bone)" }}>
+            <h4 className="font-medium mb-4 text-sm" style={{ color: "var(--bone)" }}>
               Interactive
             </h4>
             <ul className="space-y-3 text-sm" style={{ color: "var(--slate)" }}>

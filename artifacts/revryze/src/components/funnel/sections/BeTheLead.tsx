@@ -402,10 +402,10 @@ export default function BeTheLead() {
   const callsReceived = messages.filter((m) => m.kind === "call").length + 1;
 
   return (
-    <section id="bethelead" className="px-6 md:px-12 py-32 border-y border-border">
+    <section id="bethelead" className="px-5 md:px-12 py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto">
         <div className="mb-16">
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4 text-foreground">Be the lead.</h2>
+          <h2 className="text-4xl md:text-5xl leading-[1.1] text-balance tracking-tight mb-4 text-foreground">Be the lead.</h2>
           <p className="text-xl text-muted-foreground max-w-2xl">Experience the funnel as a consumer. Select an entry path.</p>
         </div>
 
@@ -429,10 +429,10 @@ export default function BeTheLead() {
           </div>
 
           <div className="flex-1 flex flex-col pt-8 lg:pt-20">
-            <div className="text-sm font-mono text-primary mb-4 tracking-widest uppercase flex items-center gap-2">
+            <div className="text-sm font-display tabular-nums text-primary mb-4 tracking-widest uppercase flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-primary animate-pulse" /> Mission Control
             </div>
-            <div className="bg-card border border-border p-8 rounded-xl shadow-2xl min-h-[200px]">
+            <div className="bg-card border border-border p-6 md:p-8 rounded-2xl min-h-[200px]">
               <p className="text-xl md:text-2xl text-foreground leading-relaxed transition-all duration-500">{mc}</p>
             </div>
 
@@ -457,12 +457,12 @@ export default function BeTheLead() {
                   32% of real founding members closed inside 24 hours. You took {days} {days === 1 ? "day" : "days"}. The machine waited.
                 </p>
                 <div className="flex gap-4">
-                  <button onClick={reset} className="bg-secondary text-foreground px-6 py-3 rounded-lg font-bold hover:bg-secondary/80 transition">
+                  <button onClick={reset} className="bg-secondary text-foreground px-6 py-3 rounded-full font-semibold hover:bg-secondary/80 transition">
                     Run it again
                   </button>
                   <button
                     onClick={() => document.getElementById("data")?.scrollIntoView({ behavior: "smooth" })}
-                    className="bg-primary text-black px-6 py-3 rounded-lg font-bold shadow-[0_0_15px_rgba(43,240,166,0.3)] hover:scale-105 transition"
+                    className="bg-primary text-black px-6 py-3 rounded-full font-semibold hover:brightness-110 transition"
                   >
                     See the data →
                   </button>

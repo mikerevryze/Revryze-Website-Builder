@@ -71,7 +71,7 @@ _Populate as you build — explicit user instructions worth remembering across s
 - The `@assets` alias in Vite config points to `attached_assets/` at the monorepo root
 - Headshot is at `artifacts/revryze/public/mike-prince.jpg` — used in About (3:4 portrait card, objectPosition 50% 12%) and Funnel (circular 48px, objectPosition 50% 10%)
 - Logo carousel order: Strong Pilates, Drybar, HOTWORX, Beem Light Sauna, The Tox, Swet Studio, Health Hax, Delta Crown, Voda, Phenomenal (text placeholders — no logo files uploaded)
-- The real call recording is at `artifacts/revryze/public/real-call.wav` (21MB). The audio player in `/funnel` references `/real-call.wav` and `/real-call.mp3` (drop an MP3 in public/ for mobile Safari). Missing-file state is handled gracefully.
+- The home page hero plays `artifacts/revryze/public/home-call-clip.m4a`, a 1:45 edited highlight. Use only this edited clip.
 - All sample-data references on `/funnel` are labeled "sample slice from live prelaunches" per data accuracy rules.
 
 ## Pointers

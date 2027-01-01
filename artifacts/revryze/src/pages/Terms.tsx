@@ -38,16 +38,16 @@ export default function Terms() {
 
   return (
     <Layout>
-      <section className="py-24" style={{ backgroundColor: "var(--ink)" }}>
-        <div className="container mx-auto px-4 md:px-6 max-w-3xl">
+      <section className="pt-12 md:pt-20 pb-24 md:pb-32" style={{ backgroundColor: "var(--ink)" }}>
+        <div className="max-w-3xl mx-auto px-5 md:px-8">
           <p
-            className="text-xs font-bold tracking-widest uppercase mb-6"
+            className="text-sm mb-6"
             style={{ color: "var(--slate)" }}
           >
             Last updated: June 2026
           </p>
           <h1
-            className="text-4xl md:text-5xl font-bold tracking-tight mb-6"
+            className="text-[2.75rem] sm:text-6xl leading-[1.04] mb-8"
             style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
           >
             Terms &amp; Conditions
@@ -62,7 +62,7 @@ export default function Terms() {
             {sections.map((s) => (
               <div key={s.heading}>
                 <h2
-                  className="text-xl font-bold mb-3"
+                  className="text-2xl mb-3"
                   style={{ fontFamily: "var(--app-font-display)", color: "var(--bone)" }}
                 >
                   {s.heading}

@@ -20,20 +20,20 @@ export default function TheMachine() {
   };
 
   return (
-    <section id="machine" className="px-6 md:px-12 py-32">
-      <div className="max-w-5xl mx-auto">
-        <h2 className="text-4xl md:text-6xl font-bold mb-6 tracking-tight">Two channels. One engine. One outcome.</h2>
-        <blockquote className="border-l-2 border-muted-foreground pl-4 text-xl italic text-muted-foreground mb-16 max-w-2xl">
+    <section id="machine" className="px-5 md:px-12 py-20 md:py-28">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-4xl md:text-5xl leading-[1.1] text-balance mb-6 tracking-tight">Two channels. One engine. One outcome.</h2>
+        <blockquote className="text-xl md:text-2xl text-primary font-display mb-16 max-w-2xl">
           "Nothing matters more to cash flow than the opening."
         </blockquote>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 mb-24 relative">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-4">
 
-          <div className="space-y-12 relative">
+          <div className="space-y-3 md:space-y-4">
             <Tooltip>
               <TooltipTrigger asChild>
                 <div
-                  className="bg-card p-8 rounded-xl border border-border hover:border-primary/50 transition-colors cursor-pointer"
+                  className="bg-card p-6 md:p-8 rounded-2xl border border-border hover:border-primary/50 transition-colors cursor-pointer"
                   onClick={() => setActiveNode(activeNode === 'paid' ? null : 'paid')}
                 >
                   <h3 className="text-2xl font-bold text-foreground mb-3">{nodes.paid.title}</h3>
@@ -50,7 +50,7 @@ export default function TheMachine() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <div
-                  className="bg-card p-8 rounded-xl border border-border hover:border-primary/50 transition-colors cursor-pointer"
+                  className="bg-card p-6 md:p-8 rounded-2xl border border-border hover:border-primary/50 transition-colors cursor-pointer"
                   onClick={() => setActiveNode(activeNode === 'cdl' ? null : 'cdl')}
                 >
                   <h3 className="text-2xl font-bold text-foreground mb-3">{nodes.cdl.title}</h3>
@@ -68,17 +68,17 @@ export default function TheMachine() {
             </Tooltip>
           </div>
 
-          <div className="flex flex-col justify-center items-start md:pl-12 border-l-0 md:border-l border-border/50 pt-12 md:pt-0">
-            <div className="bg-primary/5 p-8 rounded-xl border border-primary/30 w-full">
+          <div className="flex">
+            <div className="bg-card p-6 md:p-10 rounded-2xl border border-primary w-full">
               <h3 className="text-3xl font-bold text-foreground mb-4 text-primary">{nodes.engine.title}</h3>
               <p className="text-lg text-foreground/80 leading-relaxed mb-8">
                 {nodes.engine.desc}
               </p>
               <div className="space-y-4">
-                <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
+                <blockquote className="text-lg text-primary font-display">
                   "Be the mayor of your town."
                 </blockquote>
-                <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
+                <blockquote className="text-lg text-primary font-display">
                   "Raffle leads want giveaways. Community leads want a membership."
                 </blockquote>
               </div>

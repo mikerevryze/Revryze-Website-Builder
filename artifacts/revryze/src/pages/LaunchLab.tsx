@@ -8,6 +8,8 @@ import { Layout } from "@/components/layout/Layout";
 import { useSEO } from "@/hooks/use-seo";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { track } from "@/lib/analytics";
+import { SHOW_SIMULATOR } from "@/config/site";
+import { BAND, H2, PILL_MINT, PageHero, Section } from "@/components/site";
 
 const INK = "#060807";
 const CARBON = "#101513";
@@ -159,21 +161,18 @@ function Calculator() {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto">
-      <div className="grid lg:grid-cols-2 gap-8">
+    <div>
+      <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
         {/* Inputs */}
         <div className="space-y-8">
           {inputs.map((inp) => (
             <div key={inp.id}>
               <div className="flex items-baseline justify-between mb-3 gap-2">
-                <label
-                  className="text-xs font-bold tracking-widest uppercase"
-                  style={{ color: SLATE }}
-                >
+                <label className="text-sm" style={{ color: SLATE }}>
                   {inp.label}
                 </label>
                 <span
-                  className="font-mono font-bold text-xl flex-shrink-0"
+                  className="font-display tabular-nums text-xl flex-shrink-0"
                   style={{ color: BONE, fontVariantNumeric: "tabular-nums" }}
                 >
                   {inp.display}
@@ -196,15 +195,12 @@ function Calculator() {
         {/* Outputs */}
         <div className="space-y-4">
           {/* MRR */}
-          <div
-            className="rounded-2xl p-6 border"
-            style={{ backgroundColor: INK, borderColor: BORDER }}
-          >
-            <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: SLATE }}>
+          <div className="rounded-2xl p-6 border" style={{ backgroundColor: INK, borderColor: BORDER }}>
+            <div className="text-sm mb-2" style={{ color: SLATE }}>
               Monthly recurring revenue
             </div>
             <div
-              className="font-mono font-bold text-4xl sm:text-5xl break-all"
+              className="font-display tabular-nums text-4xl sm:text-5xl break-all"
               style={{ color: BONE, fontVariantNumeric: "tabular-nums" }}
             >
               {fmt(mrr)}
@@ -220,24 +216,21 @@ function Calculator() {
             style={{
               backgroundColor: INK,
               borderColor: atBreakEven ? AMBER : isSurplus ? MINT : RED,
-              boxShadow: atBreakEven
-                ? `0 0 20px ${AMBER}18`
-                : isSurplus
-                ? `0 0 20px ${MINT}18`
-                : `0 0 20px ${RED}18`,
+              boxShadow: atBreakEven ? `0 0 20px ${AMBER}18` : isSurplus ? `0 0 20px ${MINT}18` : `0 0 20px ${RED}18`,
             }}
           >
-            <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: SLATE }}>
+            <div className="text-sm mb-2" style={{ color: SLATE }}>
               Monthly net {isSurplus ? "(surplus)" : "(burn)"}
             </div>
             <div
-              className="font-mono font-bold text-4xl sm:text-5xl break-all"
+              className="font-display tabular-nums text-4xl sm:text-5xl break-all"
               style={{
                 color: atBreakEven ? AMBER : isSurplus ? MINT : RED,
                 fontVariantNumeric: "tabular-nums",
               }}
             >
-              {isSurplus ? "+" : "−"}{fmt(Math.abs(monthlyNet))}
+              {isSurplus ? "+" : "−"}
+              {fmt(Math.abs(monthlyNet))}
             </div>
             <div className="text-xs mt-1" style={{ color: SLATE }}>
               {fmt(mrr)} MRR − {fmt(fixedCosts)} fixed costs
@@ -245,21 +238,19 @@ function Calculator() {
           </div>
 
           {/* Per-opening annual impact */}
-          <div
-            className="rounded-2xl p-6 border"
-            style={{ backgroundColor: CARBON, borderColor: BORDER }}
-          >
-            <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: SLATE }}>
+          <div className="rounded-2xl p-6 border" style={{ backgroundColor: CARBON, borderColor: BORDER }}>
+            <div className="text-sm mb-2" style={{ color: SLATE }}>
               Per-opening annual impact
             </div>
             <div
-              className="font-mono font-bold text-3xl sm:text-4xl break-all"
+              className="font-display tabular-nums text-3xl sm:text-4xl break-all"
               style={{
                 color: annualPerOpening >= 0 ? BONE : RED,
                 fontVariantNumeric: "tabular-nums",
               }}
             >
-              {annualPerOpening >= 0 ? "+" : "−"}{fmt(Math.abs(annualPerOpening))}
+              {annualPerOpening >= 0 ? "+" : "−"}
+              {fmt(Math.abs(annualPerOpening))}
             </div>
             <div className="text-xs mt-1" style={{ color: SLATE }}>
               Monthly net × 12 months
@@ -275,17 +266,18 @@ function Calculator() {
                 borderColor: annualNetwork >= 0 ? `${MINT}60` : `${RED}60`,
               }}
             >
-              <div className="text-xs font-bold tracking-widest uppercase mb-2" style={{ color: SLATE }}>
+              <div className="text-sm mb-2" style={{ color: SLATE }}>
                 Network annual impact ({openings} locations)
               </div>
               <div
-                className="font-mono font-bold text-3xl sm:text-4xl break-all"
+                className="font-display tabular-nums text-3xl sm:text-4xl break-all"
                 style={{
                   color: annualNetwork >= 0 ? MINT : RED,
                   fontVariantNumeric: "tabular-nums",
                 }}
               >
-                {annualNetwork >= 0 ? "+" : "−"}{fmt(Math.abs(annualNetwork))}
+                {annualNetwork >= 0 ? "+" : "−"}
+                {fmt(Math.abs(annualNetwork))}
               </div>
               <div className="text-xs mt-1" style={{ color: SLATE }}>
                 Per-opening impact × {openings} openings
@@ -299,8 +291,8 @@ function Calculator() {
               className="rounded-xl p-4 text-sm"
               style={{ backgroundColor: `${RED}12`, border: `1px solid ${RED}40`, color: RED }}
             >
-              <span className="font-bold">Burning {fmt(Math.abs(monthlyNet))}/mo.</span>{" "}
-              You need {Math.ceil(fixedCosts / avgValue)} members to break even. You're{" "}
+              <span className="font-bold">Burning {fmt(Math.abs(monthlyNet))}/mo.</span> You need{" "}
+              {Math.ceil(fixedCosts / avgValue)} members to break even. You're{" "}
               {Math.ceil(fixedCosts / avgValue) - members} members short.
             </div>
           )}
@@ -309,23 +301,16 @@ function Calculator() {
               className="rounded-xl p-4 text-sm"
               style={{ backgroundColor: `${MINT}10`, border: `1px solid ${MINT}40`, color: MINT }}
             >
-              <span className="font-bold">Opening at surplus.</span>{" "}
-              {members - Math.ceil(fixedCosts / avgValue)} members above break-even.{" "}
-              This is what we engineer for every client.
+              <span className="font-bold">Opening at surplus.</span> {members - Math.ceil(fixedCosts / avgValue)}{" "}
+              members above break-even. This is what we engineer for every client.
             </div>
           )}
         </div>
       </div>
 
       {/* Email capture */}
-      <div
-        className="mt-10 rounded-2xl border p-6"
-        style={{ backgroundColor: INK, borderColor: BORDER }}
-      >
-        <label
-          className="block text-xs font-bold tracking-widest uppercase mb-3"
-          style={{ color: SLATE }}
-        >
+      <div className="mt-10 rounded-2xl border p-6" style={{ backgroundColor: INK, borderColor: BORDER }}>
+        <label className="block text-sm mb-3" style={{ color: SLATE }}>
           Email me my numbers
         </label>
         {sent ? (
@@ -333,11 +318,7 @@ function Calculator() {
             Sent. Check your inbox.
           </p>
         ) : (
-          <form
-            onSubmit={handleEmailSubmit}
-            noValidate
-            className="flex flex-col sm:flex-row gap-3"
-          >
+          <form onSubmit={handleEmailSubmit} noValidate className="flex flex-col sm:flex-row gap-3">
             <Input
               type="email"
               placeholder="you@yourfranchise.com"
@@ -345,7 +326,7 @@ function Calculator() {
               onChange={(e) => handleEmailChange(e.target.value)}
               aria-invalid={Boolean(emailError)}
               aria-describedby={emailError ? "launch-lab-email-error" : undefined}
-              className="flex-1 rounded-xl border text-sm"
+              className="flex-1 h-11 rounded-full border px-5 text-sm"
               style={{
                 backgroundColor: INK,
                 borderColor: BORDER,
@@ -355,7 +336,7 @@ function Calculator() {
             <Button
               type="submit"
               disabled={isSending}
-              className="rounded-xl font-bold px-6 active:scale-[0.98] transition-transform"
+              className="rounded-full font-semibold px-6 h-11 active:scale-[0.98] transition-transform"
               style={{ backgroundColor: MINT, color: INK }}
             >
               {isSending ? "Sending…" : "Email me my numbers"}
@@ -375,14 +356,8 @@ function Calculator() {
       </div>
 
       <div className="mt-10 text-center">
-        <Link href="/apply">
-          <Button
-            size="lg"
-            className="h-14 px-10 rounded-full font-bold text-lg active:scale-[0.98] transition-transform"
-            style={{ backgroundColor: MINT, color: INK }}
-          >
-            Apply to work with us
-          </Button>
+        <Link href="/apply" className={PILL_MINT}>
+          Apply to work with us
         </Link>
       </div>
     </div>
@@ -399,10 +374,38 @@ function SimulatorTab() {
   const [members, setMembersState] = useState(0);
   const [budget, setBudget] = useState(10000);
 
-  const strategies: { key: Strategy; label: string; sub: string; weeklySpend: number; leadRate: number; closeRate: number }[] = [
-    { key: "DIY", label: "DIY", sub: "You run the ads and make the calls. Low cost, low conversion.", weeklySpend: 400, leadRate: 4, closeRate: 0.07 },
-    { key: "Agency", label: "Marketing/Ad Firm", sub: "They run the ads. You still make the calls. Better leads, same close rate.", weeklySpend: 1200, leadRate: 9, closeRate: 0.07 },
-    { key: "Revryze", label: "Pre-launch", sub: "We run the ads and close the members. Highest conversion.", weeklySpend: 2200, leadRate: 14, closeRate: 0.20 },
+  const strategies: {
+    key: Strategy;
+    label: string;
+    sub: string;
+    weeklySpend: number;
+    leadRate: number;
+    closeRate: number;
+  }[] = [
+    {
+      key: "DIY",
+      label: "DIY",
+      sub: "You run the ads and make the calls. Low cost, low conversion.",
+      weeklySpend: 400,
+      leadRate: 4,
+      closeRate: 0.07,
+    },
+    {
+      key: "Agency",
+      label: "Marketing/Ad Firm",
+      sub: "They run the ads. You still make the calls. Better leads, same close rate.",
+      weeklySpend: 1200,
+      leadRate: 9,
+      closeRate: 0.07,
+    },
+    {
+      key: "Revryze",
+      label: "Pre-launch",
+      sub: "We run the ads and close the members. Highest conversion.",
+      weeklySpend: 2200,
+      leadRate: 14,
+      closeRate: 0.2,
+    },
   ];
 
   const FIXED = 1200;
@@ -430,8 +433,14 @@ function SimulatorTab() {
     setBudget(newBudget);
     setWeek(newWeek);
 
-    if (newMembers >= TARGET) { setPhase("win"); return; }
-    if (newBudget <= 0 || newWeek >= MAX_WEEKS) { setPhase("lose"); return; }
+    if (newMembers >= TARGET) {
+      setPhase("win");
+      return;
+    }
+    if (newBudget <= 0 || newWeek >= MAX_WEEKS) {
+      setPhase("lose");
+      return;
+    }
   }
 
   function reset() {
@@ -443,10 +452,7 @@ function SimulatorTab() {
   const pct = Math.min(100, Math.round((members / TARGET) * 100));
 
   return (
-    <div
-      className="rounded-3xl border overflow-hidden"
-      style={{ backgroundColor: INK, borderColor: BORDER }}
-    >
+    <div className="rounded-3xl border overflow-hidden" style={{ backgroundColor: INK, borderColor: BORDER }}>
       <div
         className="px-6 py-4 border-b flex items-center gap-3"
         style={{ borderColor: BORDER, backgroundColor: CARBON }}
@@ -454,20 +460,20 @@ function SimulatorTab() {
         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: RED }} />
         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: AMBER }} />
         <div className="w-3 h-3 rounded-full" style={{ backgroundColor: MINT }} />
-        <span className="text-xs font-mono ml-2" style={{ color: SLATE }}>
+        <span className="text-xs font-display tabular-nums ml-2" style={{ color: SLATE }}>
           launch_simulator.exe
         </span>
       </div>
 
-      <div className="p-6 md:p-10 font-mono min-h-[400px]">
+      <div className="p-6 md:p-10 font-display tabular-nums min-h-[400px]">
         {phase === "pick" && (
           <div>
             <div className="text-xs mb-6" style={{ color: MINT }}>
               &gt; CONFIGURE LAUNCH STRATEGY
             </div>
             <p className="text-sm mb-8" style={{ color: SLATE }}>
-              You have $10,000 and 16 weeks. Target: 100 founding members before you run out of runway.
-              Fixed costs: $1,200/wk. Choose your go-to-market strategy.
+              You have $10,000 and 16 weeks. Target: 100 founding members before you run out of runway. Fixed costs:
+              $1,200/wk. Choose your go-to-market strategy.
             </p>
             <div className="space-y-4">
               {strategies.map((opt) => (
@@ -478,7 +484,9 @@ function SimulatorTab() {
                   style={{ backgroundColor: CARBON, borderColor: BORDER, color: BONE }}
                 >
                   <div className="font-bold mb-1">{opt.label}</div>
-                  <div className="text-xs" style={{ color: SLATE }}>{opt.sub}</div>
+                  <div className="text-xs" style={{ color: SLATE }}>
+                    {opt.sub}
+                  </div>
                 </button>
               ))}
             </div>
@@ -492,14 +500,20 @@ function SimulatorTab() {
             </div>
             <div className="grid grid-cols-2 gap-4 mb-8">
               <div className="rounded-xl p-4" style={{ backgroundColor: CARBON }}>
-                <div className="text-xs mb-1" style={{ color: SLATE }}>Members</div>
+                <div className="text-xs mb-1" style={{ color: SLATE }}>
+                  Members
+                </div>
                 <div className="text-3xl font-bold" style={{ color: MINT, fontVariantNumeric: "tabular-nums" }}>
                   {members}
-                  <span className="text-sm font-normal ml-1" style={{ color: SLATE }}>/ {TARGET}</span>
+                  <span className="text-sm font-normal ml-1" style={{ color: SLATE }}>
+                    / {TARGET}
+                  </span>
                 </div>
               </div>
               <div className="rounded-xl p-4" style={{ backgroundColor: CARBON }}>
-                <div className="text-xs mb-1" style={{ color: SLATE }}>Runway</div>
+                <div className="text-xs mb-1" style={{ color: SLATE }}>
+                  Runway
+                </div>
                 <div
                   className="text-3xl font-bold"
                   style={{ color: budget > 2000 ? BONE : RED, fontVariantNumeric: "tabular-nums" }}
@@ -511,7 +525,8 @@ function SimulatorTab() {
 
             <div className="mb-6">
               <div className="flex justify-between text-xs mb-2" style={{ color: SLATE }}>
-                <span>Progress</span><span>{pct}%</span>
+                <span>Progress</span>
+                <span>{pct}%</span>
               </div>
               <div className="h-2 rounded-full overflow-hidden" style={{ backgroundColor: BORDER }}>
                 <div
@@ -523,7 +538,7 @@ function SimulatorTab() {
 
             <button
               onClick={advanceWeek}
-              className="w-full py-3 rounded-xl font-bold transition-all active:scale-[0.98]"
+              className="w-full py-3 rounded-full font-semibold transition-all active:scale-[0.98]"
               style={{ backgroundColor: MINT, color: INK }}
             >
               Advance to Week {week + 1} →
@@ -584,34 +599,12 @@ function SimulatorTab() {
   );
 }
 
-function Section({
-  children,
-  className = "",
-  style,
-}: {
-  children: React.ReactNode;
-  className?: string;
-  style?: React.CSSProperties;
-}) {
-  const reducedMotion = usePrefersReducedMotion();
-  return (
-    <motion.section
-      initial={reducedMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-100px" }}
-      transition={{ duration: 0.4 }}
-      className={className}
-      style={style}
-    >
-      {children}
-    </motion.section>
-  );
-}
-
 export default function LaunchLab() {
   useSEO(
     "Launch Lab | Revryze",
-    "Stress-test your franchise launch before you sign anything. Break-even calculator and launch simulator."
+    SHOW_SIMULATOR
+      ? "Stress-test your franchise launch before you sign anything. Break-even calculator and launch simulator."
+      : "Stress-test your franchise launch before you sign anything. Break-even calculator.",
   );
 
   const [activeTab, setActiveTab] = useState<"math" | "sim">("math");
@@ -622,55 +615,45 @@ export default function LaunchLab() {
   ];
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.15 }}
-    >
+    <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.15 }}>
       <Layout>
         {/* Header */}
-        <Section
-          className="py-24 border-b"
-          style={{ backgroundColor: INK, borderColor: BORDER }}
-        >
-          <div className="container mx-auto px-4 md:px-6 max-w-5xl">
-            <div
-              className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-widest uppercase mb-8"
-              style={{ backgroundColor: `${MINT}14`, color: MINT, border: `1px solid ${MINT}30` }}
-            >
-              Launch Lab
-            </div>
-            <h1
-              className="text-5xl md:text-7xl font-bold tracking-tight mb-6 leading-[1.05]"
-              style={{ fontFamily: "var(--app-font-display)", color: BONE }}
-            >
+        <PageHero
+          title={
+            <>
               Stress-test your launch
               <br />
               before you sign anything.
-            </h1>
-            <p className="text-xl max-w-2xl" style={{ color: SLATE }}>
-              Run your real numbers in the calculator, then survive the simulator.
-              Know exactly what you're walking into.
-            </p>
-          </div>
-        </Section>
-
-        {/* Tab bar */}
-        <div
-          className="sticky top-20 z-40 border-b"
-          style={{ backgroundColor: CARBON, borderColor: BORDER }}
+            </>
+          }
         >
-          <div className="container mx-auto px-4 md:px-6">
-            <div className="flex gap-0">
+          <p className="mb-4" style={{ color: MINT }}>
+            Launch Lab
+          </p>
+          <p>
+            {SHOW_SIMULATOR
+              ? "Run your real numbers in the calculator, then survive the simulator."
+              : "Run your real numbers in the calculator."}{" "}
+            Know exactly what you're walking into.
+          </p>
+        </PageHero>
+
+        {/* Tab bar: only needed when there is more than one tool */}
+        {SHOW_SIMULATOR && (
+          <div className="sticky top-24 z-30 px-5 flex justify-center">
+            <div
+              className="flex gap-1 p-1.5 rounded-full border"
+              style={{ backgroundColor: CARBON, borderColor: BORDER, boxShadow: "0 12px 32px rgba(0,0,0,0.35)" }}
+            >
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className="relative px-6 py-4 text-sm font-bold transition-colors"
+                  aria-pressed={activeTab === tab.id}
+                  className="rounded-full px-5 h-11 text-sm font-semibold whitespace-nowrap transition-colors"
                   style={{
-                    color: activeTab === tab.id ? MINT : SLATE,
-                    borderBottom: activeTab === tab.id ? `2px solid ${MINT}` : "2px solid transparent",
+                    color: activeTab === tab.id ? INK : BONE,
+                    backgroundColor: activeTab === tab.id ? MINT : "transparent",
                   }}
                 >
                   {tab.label}
@@ -678,42 +661,26 @@ export default function LaunchLab() {
               ))}
             </div>
           </div>
-        </div>
+        )}
 
         {/* Tab content */}
         {activeTab === "math" && (
-          <Section
-            className="py-24 border-b"
-            style={{ backgroundColor: INK, borderColor: BORDER }}
-          >
-            <div className="container mx-auto px-4 md:px-6">
-              <h2
-                className="text-3xl md:text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: BONE }}
-              >
-                Break-even calculator.
-              </h2>
+          <Section className={SHOW_SIMULATOR ? "py-16 md:py-24" : BAND}>
+            <div className="max-w-6xl mx-auto px-5 md:px-8">
+              <h2 className={`${H2} mb-4`}>Break-even calculator.</h2>
               <p className="text-lg mb-16 max-w-2xl" style={{ color: SLATE }}>
-                Set your inputs. See your exact monthly surplus or burn, per-location and across your
-                entire network. No guessing.
+                Set your inputs. See your exact monthly surplus or burn, per-location and across your entire network. No
+                guessing.
               </p>
               <Calculator />
             </div>
           </Section>
         )}
 
-        {activeTab === "sim" && (
-          <Section
-            className="py-24 border-b"
-            style={{ backgroundColor: INK, borderColor: BORDER }}
-          >
-            <div className="container mx-auto px-4 md:px-6">
-              <h2
-                className="text-3xl md:text-4xl font-bold mb-4"
-                style={{ fontFamily: "var(--app-font-display)", color: BONE }}
-              >
-                Survival simulator.
-              </h2>
+        {SHOW_SIMULATOR && activeTab === "sim" && (
+          <Section className="py-16 md:py-24">
+            <div className="max-w-6xl mx-auto px-5 md:px-8">
+              <h2 className={`${H2} mb-4`}>Survival simulator.</h2>
               <p className="text-lg mb-12 max-w-2xl" style={{ color: SLATE }}>
                 $10,000. 16 weeks. 100-member target. Pick a strategy and find out if you make it.
               </p>
@@ -725,25 +692,14 @@ export default function LaunchLab() {
         )}
 
         {/* Closer */}
-        <Section className="py-32 text-center">
-          <div className="container mx-auto px-4 md:px-6">
-            <h2
-              className="text-4xl md:text-5xl font-bold tracking-tight mb-8"
-              style={{ fontFamily: "var(--app-font-display)", color: BONE }}
-            >
-              The numbers don't lie.
-            </h2>
+        <Section className={`${BAND} text-center`}>
+          <div className="max-w-6xl mx-auto px-5 md:px-8">
+            <h2 className="text-5xl md:text-7xl leading-[1.05] text-balance mb-6">The numbers don't lie.</h2>
             <p className="text-xl mb-12 max-w-2xl mx-auto" style={{ color: SLATE }}>
               If you can't reach break-even on day one without us, talk to us now, not six months in.
             </p>
-            <Link href="/apply">
-              <Button
-                size="lg"
-                className="h-16 px-10 rounded-full font-bold text-xl shadow-xl active:scale-[0.98] transition-transform"
-                style={{ backgroundColor: MINT, color: INK }}
-              >
-                Apply to work with us
-              </Button>
+            <Link href="/apply" className={PILL_MINT}>
+              Apply to work with us
             </Link>
           </div>
         </Section>

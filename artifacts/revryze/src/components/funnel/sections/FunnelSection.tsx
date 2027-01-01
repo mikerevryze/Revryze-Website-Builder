@@ -13,7 +13,7 @@ const stages = [
     body: (
       <div className="space-y-6">
         <p>Two sources feed this number. Paid social campaigns targeted to the trade area, and community leads the owner generates at popup events and through local business partnerships.</p>
-        <blockquote className="border-l-2 border-muted-foreground pl-4 text-lg italic text-muted-foreground">
+        <blockquote className="text-lg text-primary font-display">
           "You supply the ad creative. We supply the direction: what to shoot, which angles convert, what to kill. Every asset gets your approval before it runs. Your brand stays in your hands."
         </blockquote>
         <p>Paid campaigns start on day one of the engagement. Budget ramps daily based on close rate, not impressions. Typical cost per lead lands between $16 and $20.</p>
@@ -144,14 +144,14 @@ export default function FunnelSection() {
   const active = stages.find(s => s.id === activeStageId)!;
 
   return (
-    <section id="funnel" className="px-6 md:px-12 py-32 bg-card/20">
+    <section id="funnel" className="px-5 md:px-12 py-20 md:py-28 border-t border-border">
       <div className="max-w-6xl mx-auto">
         <div className="mb-16">
-          <p className="text-xs font-bold tracking-widest uppercase text-primary mb-4">The funnel, quantified</p>
-          <h2 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
+          <p className="text-sm text-primary mb-4">The funnel, quantified</p>
+          <h2 className="text-4xl md:text-5xl leading-[1.1] text-balance tracking-tight mb-4">
             One location.<br />Before the doors open.
           </h2>
-          <blockquote className="border-l-2 border-muted-foreground pl-4 text-xl italic text-muted-foreground max-w-2xl">
+          <blockquote className="text-xl md:text-2xl text-primary font-display max-w-2xl">
             "Until the doors open, they're buying air. Our job is to make air feel tangible."
           </blockquote>
         </div>
@@ -225,7 +225,7 @@ export default function FunnelSection() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.2 }}
-                className="bg-card border border-border rounded-2xl p-8 md:p-10 shadow-xl"
+                className="bg-card border border-border rounded-2xl p-8 md:p-10"
               >
                 <h3 className="text-3xl font-bold text-foreground mb-8">{active.heading}</h3>
                 <div className="text-lg text-muted-foreground leading-relaxed">

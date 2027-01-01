@@ -185,7 +185,7 @@ export default function Simulator() {
 
   return (
     <div
-      className="min-h-screen font-mono flex flex-col p-4 md:p-8"
+      className="min-h-screen font-display tabular-nums flex flex-col p-4 md:p-8"
       style={{ backgroundColor: ink, color: bone }}
     >
       {/* Header */}
@@ -232,7 +232,7 @@ export default function Simulator() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Operator name"
-                className="rounded-none font-mono"
+                className="rounded-none font-display tabular-nums"
                 style={{ backgroundColor: ink, borderColor: border, color: bone } as React.CSSProperties}
               />
               <Input
@@ -249,7 +249,7 @@ export default function Simulator() {
                 type="email"
                 aria-invalid={Boolean(emailError)}
                 aria-describedby={emailError ? "simulator-email-error" : undefined}
-                className="rounded-none font-mono"
+                className="rounded-none font-display tabular-nums"
                 style={{ backgroundColor: ink, borderColor: border, color: bone } as React.CSSProperties}
               />
               <Button
@@ -562,9 +562,9 @@ export default function Simulator() {
                 <div className="text-6xl font-bold mb-4" style={{ color: mint }}>OPENED PROFITABLE.</div>
                 <div className="border p-8 inline-block text-left mb-8" style={{ backgroundColor: carbon, borderColor: border }}>
                   <div className="text-sm tracking-widest uppercase mb-4" style={{ color: slate }}>Final stats</div>
-                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>Members: <span style={{ color: mint }}>{members}</span></div>
-                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>MRR: <span style={{ color: mint }}>${currentMRR.toLocaleString()}</span></div>
-                  <div className="font-mono text-2xl" style={{ color: bone }}>Cash remaining: ${Math.floor(cash).toLocaleString()}</div>
+                  <div className="font-display tabular-nums text-2xl mb-2" style={{ color: bone }}>Members: <span style={{ color: mint }}>{members}</span></div>
+                  <div className="font-display tabular-nums text-2xl mb-2" style={{ color: bone }}>MRR: <span style={{ color: mint }}>${currentMRR.toLocaleString()}</span></div>
+                  <div className="font-display tabular-nums text-2xl" style={{ color: bone }}>Cash remaining: ${Math.floor(cash).toLocaleString()}</div>
                 </div>
                 <p className="text-xl" style={{ color: bone }}>You beat the odds. Want this outcome without the dice rolls? Revryze guarantees it.</p>
               </>
@@ -573,9 +573,9 @@ export default function Simulator() {
                 <div className="text-6xl font-bold mb-4" style={{ color: red }}>BANKRUPT.</div>
                 <div className="border p-8 inline-block text-left mb-8" style={{ backgroundColor: carbon, borderColor: border }}>
                   <div className="text-sm tracking-widest uppercase mb-4" style={{ color: slate }}>Final stats</div>
-                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>Members: {members}</div>
-                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>MRR: ${currentMRR.toLocaleString()}</div>
-                  <div className="font-mono text-2xl" style={{ color: red }}>Cash remaining: $0</div>
+                  <div className="font-display tabular-nums text-2xl mb-2" style={{ color: bone }}>Members: {members}</div>
+                  <div className="font-display tabular-nums text-2xl mb-2" style={{ color: bone }}>MRR: ${currentMRR.toLocaleString()}</div>
+                  <div className="font-display tabular-nums text-2xl" style={{ color: red }}>Cash remaining: $0</div>
                 </div>
                 <p className="text-xl" style={{ color: bone }}>This is how most launches actually go. The difference is, this one was only a simulation.</p>
               </>
@@ -584,9 +584,9 @@ export default function Simulator() {
                 <div className="text-6xl font-bold mb-4" style={{ color: red }}>OPENED EMPTY.</div>
                 <div className="border p-8 inline-block text-left mb-8" style={{ backgroundColor: carbon, borderColor: border }}>
                   <div className="text-sm tracking-widest uppercase mb-4" style={{ color: slate }}>Final stats</div>
-                  <div className="font-mono text-2xl mb-2" style={{ color: bone }}>Members: {members}</div>
-                  <div className="font-mono text-2xl mb-2" style={{ color: red }}>MRR: ${currentMRR.toLocaleString()}</div>
-                  <div className="font-mono text-2xl border-t mt-4 pt-4" style={{ color: red, borderColor: border }}>
+                  <div className="font-display tabular-nums text-2xl mb-2" style={{ color: bone }}>Members: {members}</div>
+                  <div className="font-display tabular-nums text-2xl mb-2" style={{ color: red }}>MRR: ${currentMRR.toLocaleString()}</div>
+                  <div className="font-display tabular-nums text-2xl border-t mt-4 pt-4" style={{ color: red, borderColor: border }}>
                     Monthly burn: -${(selectedStudio.opex - currentMRR).toLocaleString()}
                   </div>
                 </div>

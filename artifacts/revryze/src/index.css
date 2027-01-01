@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300..800&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -59,6 +59,9 @@
   --ink: #060807;
   --carbon: #101513;
   --mint: #2BF0A6;
+  --lilac: #C6B2FF; /* second accent: Always On, one stat per group, frames and lines. Never text or buttons. */
+  --brand-accent: var(--mint);
+  --brand-text: var(--mint);
   --bone: #F4F6F4;
   --slate: #8FA39A;
   --signal-amber: #F0B429;
@@ -73,27 +76,27 @@
   --elevate-2: rgba(255,255,255, .09);
 
   /* hsl mappings for shadcn tokens */
-  --background: 150 20% 4%;     /* ~#060807 ink */
-  --foreground: 150 8% 96%;     /* ~#F4F6F4 bone */
-  --border: 150 20% 13%;        /* ~#1c2821 */
-  --card: 150 15% 8%;           /* ~#101513 carbon */
-  --card-foreground: 150 8% 96%;
-  --card-border: 150 20% 13%;
-  --popover: 150 15% 8%;
-  --popover-foreground: 150 8% 96%;
-  --popover-border: 150 20% 13%;
-  --primary: 158 85% 56%;       /* ~#2BF0A6 mint */
+  --background: 150 14.3% 2.75%;     /* #060807 ink */
+  --foreground: 120 10% 96.1%;     /* #F4F6F4 bone */
+  --border: 145 17.6% 13.3%;        /* #1c2821 */
+  --card: 156 13.5% 7.25%;           /* #101513 carbon */
+  --card-foreground: 120 10% 96.1%;
+  --card-border: 145 17.6% 13.3%;
+  --popover: 156 13.5% 7.25%;
+  --popover-foreground: 120 10% 96.1%;
+  --popover-border: 145 17.6% 13.3%;
+  --primary: 157.5 86.8% 55.5%;       /* #2BF0A6 mint */
   --primary-foreground: 0 0% 0%;
   --secondary: 150 20% 13%;
   --secondary-foreground: 150 8% 96%;
   --muted: 150 15% 11%;
-  --muted-foreground: 157 14% 59%; /* ~#8FA39A slate */
+  --muted-foreground: 153 9.8% 60%; /* #8FA39A slate */
   --accent: 150 15% 11%;
   --accent-foreground: 150 8% 96%;
   --destructive: 0 84% 60%;     /* #ef4444 */
   --destructive-foreground: 0 0% 98%;
-  --input: 150 20% 13%;
-  --ring: 158 85% 56%;
+  --input: 145 17.6% 13.3%;
+  --ring: 157.5 86.8% 55.5%;
 
   --sidebar: 150 15% 8%;
   --sidebar-foreground: 150 8% 96%;
@@ -104,10 +107,10 @@
   --sidebar-accent-foreground: 150 8% 96%;
   --sidebar-ring: 158 85% 56%;
 
-  --app-font-sans: 'Inter', sans-serif;
-  --app-font-display: 'Space Grotesk', sans-serif;
+  --app-font-sans: 'Public Sans', sans-serif;
+  --app-font-display: 'Public Sans', sans-serif;
   --app-font-serif: Georgia, serif;
-  --app-font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --app-font-mono: var(--app-font-display); /* one brand font: swap it in the two lines above */
   --radius: 0.5rem;
 }
 
@@ -123,6 +126,22 @@
   h1, h2, h3, .font-display {
     font-family: var(--app-font-display);
   }
+}
+
+/* One headline and number style site-wide. Unlayered so it wins over utilities. */
+h1, h2, h3, .font-display {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+/* Faint ruled backdrop, fading out toward the bottom */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, var(--border-subtle) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border-subtle) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 90%);
 }
 
 @keyframes marquee {
@@ -145,4 +164,74 @@
 @keyframes rail-pulse {
   0%, 100% { opacity: 0.6; transform: scale(1); box-shadow: 0 0 8px 2px #2BF0A6; }
   50% { opacity: 1; transform: scale(1.4); box-shadow: 0 0 16px 4px #2BF0A6; }
+}
+
+/* Lines, frames and icons inside turn lilac. Text never does: it goes white. */
+.accent-lilac { --brand-accent: var(--lilac); --brand-text: var(--bone); }
+
+/* Hero handset: nudged from its photo green toward brand mint, with one short ring on load. */
+.hero-phone, .hero-cord {
+  filter: hue-rotate(24deg) brightness(1.12);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-phone { animation: phone-ring 4s ease-in-out 0.9s infinite; }
+}
+/* Two shakes, then about two and a half seconds of rest, like an incoming call. */
+@keyframes phone-ring {
+  0%, 13.5%, 21%, 34.5%, 100% { transform: rotate(0); }
+  1.5%, 4.5%, 7.5%, 10.5%, 22.5%, 25.5%, 28.5%, 31.5% { transform: rotate(-1.6deg); }
+  3%, 6%, 9%, 12%, 24%, 27%, 30%, 33% { transform: rotate(1.6deg); }
+}
+
+/* The ring sends a spark down the cord, then around the call player. These run on every third ring: 12s against the ring's 4s. */
+.cord-spark, .frame-spark { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cord-spark {
+    display: block;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: clamp(36px, 5vw, 60px);
+    aspect-ratio: 1;
+    opacity: 0;
+    offset-rotate: 0deg;
+    background: radial-gradient(circle, #fff 0%, rgb(43 240 166 / 0.75) 22%, transparent 68%);
+    mix-blend-mode: screen;
+    animation: cord-spark 12s linear 0.9s infinite;
+  }
+  .frame-spark { display: block; filter: drop-shadow(0 0 6px var(--mint)) drop-shadow(0 0 18px var(--mint)); }
+  .frame-spark path { stroke-dashoffset: calc(var(--spark) * 1px); animation: frame-spark 12s linear 0.9s infinite; }
+  .frame-color { animation: frame-color 12s linear 0.9s infinite both; }
+}
+@keyframes cord-spark {
+  0%, 2.67% { offset-distance: 0%; opacity: 0; }
+  3.33% { opacity: 1; }
+  7.00% { opacity: 1; }
+  7.33%, 100% { offset-distance: 100%; opacity: 0; }
+}
+@keyframes frame-spark {
+  0%, 7.17% { stroke-dashoffset: calc(var(--spark) * 1px); animation-timing-function: cubic-bezier(0.35, 0, 0.5, 1); }
+  17.33%, 100% { stroke-dashoffset: calc((var(--spark) - 150) * 1px); }
+}
+@keyframes frame-color {
+  0%, 100% { opacity: 0.85; }
+  7.17% { opacity: 0.55; }
+  15% { opacity: 1; }
+  33.33% { opacity: 0.85; }
+}
+
+/* Below lg the hero handset hangs off the right edge. Its cord starts where the handset is cut and runs to the player. */
+@media (max-width: 1023px) {
+  .hero-handset, .hero-cord-run { --phone: 13.5rem; }
+  .hero-handset { width: var(--phone); right: calc(var(--phone) * -0.252 + 0.6rem); }
+  .hero-cord-run { top: calc(var(--phone) * 1.0695 - 2rem); }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  .hero-handset, .hero-cord-run { --phone: 18rem; }
+}
+/* On desktop the handset shrinks with the window height so all of it, and the start of the cord, shows on load. */
+@media (min-width: 1024px) {
+  .hero-handset, .hero-cord-run { --phone: clamp(16rem, min(50vw - 3.5rem, (100svh - 12rem) / 1.0695), 34rem); }
+  .hero-handset { width: var(--phone); }
+  .hero-cord-run { top: calc(var(--phone) * 1.0695); }
 }
